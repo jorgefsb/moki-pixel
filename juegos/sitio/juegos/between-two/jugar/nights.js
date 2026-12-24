@@ -29,7 +29,7 @@ const NT={
 const SILLY=/^(c5_why|c5_nights)$/;
 /* what one finished night leaves behind. Both languages are kept, so the page can switch */
 function nightNote(k){const j=N.joke&&JOKE[N.joke],both=a=>[0,1].map(i=>{const s=(a&&a[i])||"";return j?s.replace(/\{joke\}/g,j[i]):s.replace(/,? ?\{joke\}/g,"")});
- if(!sv.nt||typeof sv.nt!=="object")sv.nt={};sv.nt[CH.n]={k,log:N.log.map(o=>{const b=BEATS.find(x=>x.id===o.id);return b?{w:b.w,c:o.cleared?1:0,f:o.fun||SILLY.test(o.id)?1:0,s:b.who?1:0,h:both(o.fun&&FUN[b.id]?FUN[b.id].h:b.h),t:both(b.t)}:null}).filter(Boolean)};
+ if(!sv.nt||typeof sv.nt!=="object")sv.nt={};sv.nt[CH.n]={k,log:N.log.map(o=>{const b=BEATS.find(x=>x.id===o.id);return b?{w:b.w,c:o.cleared?1:0,a:o.paid==null?null:o.paid,f:o.fun||SILLY.test(o.id)?1:0,s:b.who?1:0,h:both(o.fun&&FUN[b.id]?FUN[b.id].h:b.h),t:both(b.t)}:null}).filter(Boolean)};
  /* lines already cleared up stay, even if that night is played again and goes differently */
  const seen={};sv.fr=[...sv.nt[CH.n].log.filter(o=>o.c&&!o.s),...(Array.isArray(sv.fr)?sv.fr:[])].filter(o=>!seen[o.t[0]]&&(seen[o.t[0]]=1)).slice(0,60)}
 /* nights played: with a note, or only an ending if they come from an older version */
@@ -40,7 +40,7 @@ const nextNight=()=>{const d=nightsDone();return d.length?[2,3,4,5].find(n=>capO
 const fill=(t,a,b)=>T(t).replace(/#/g,a).replace("@",b);
 const nightTitle=n=>T(CHAPTERS[n-1].t);
 let nUrl="";const nightsOff=()=>{if(nUrl)URL.revokeObjectURL(nUrl);nUrl=""};
-function nightsPage(p){const done=nightsDone(),five=done.length===5,logs=done.flatMap(n=>(note(n)||{log:[]}).log),all=done.every(note),hers=logs.filter(o=>!o.s),ok=hers.filter(o=>o.c).length;
+function nightsPage(p){const done=nightsDone(),five=done.length===5,logs=done.flatMap(n=>(note(n)||{log:[]}).log),all=done.every(note),hers=logs.filter(o=>!o.s),/* asking is something you did, so a joke she cleared up by herself is not in here */ok=hers.filter(o=>o.a==null?o.c:o.a).length;
  if(!five)p.append(mk("p","s",fill(NT.of,done.length)));
  if(five){const say=!all||!hers.length?"finX":!ok?"fin0":ok*3<hers.length?"fin1":"fin",mute=say==="fin0",t=say!=="fin"||still||!TAKES.fin5?null:loc(TAKES.fin5),fg=mk("div","fin5"),im=mk("img"),q=mk("p","fq",T(NT[say]));im.src="img/"+(mute?"seria":"base")+".jpg";im.alt="";fg.append(im);
   if(t){const v=mk("video"),b=mk("button","sec",T(NT.play));v.playsInline=true;v.setAttribute("playsinline","");v.src=t.f;v.muted=!S.on;q.classList.add("wait");
