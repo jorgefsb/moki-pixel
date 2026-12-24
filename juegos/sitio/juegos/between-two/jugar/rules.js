@@ -14,7 +14,7 @@ function look(n,id,spot){const first=!n.looks,noticed=!!spot.away||!first;n.look
 /* holding her gaze costs a minute; from the third time on she wonders where you are */
 function breathe(n){n.min=Math.min(RIDE,n.min+1);n.breaths++;if(n.breaths>=3){n.o--;return true}return false}
 function overhold(n){n.stare++;n.o--}
-function apply(n,c,b,cleared,rushed){let o=c.o||0;if(rushed&&b.slow&&o>0)o=0;n.o+=o;n.h+=c.h||0;n.r+=c.r||0;n.l+=c.l||0;n.x+=c.x||0;n.p+=c.p||0;if(c.k&&!n.k.includes(c.k))n.k.push(c.k);if(c.j&&!n.joke)n.joke=c.j;if(c.z)(n.heard=n.heard||[]).push({b:b.id,y:c.t,s:c.z});if(bent(n,b)){n.log.push({id:b.id,cleared:cleared||!!c.y,fun:n.fun===b.id?1:0});if(n.fun!==b.id&&!n.learned.includes(b.w))n.learned.push(b.w)}
+function apply(n,c,b,cleared,rushed){let o=c.o||0;if(rushed&&b.slow&&o>0)o=0;n.o+=o;n.h+=c.h||0;n.r+=c.r||0;n.l+=c.l||0;n.x+=c.x||0;n.p+=c.p||0;if(c.k&&!n.k.includes(c.k))n.k.push(c.k);if(c.j&&!n.joke)n.joke=c.j;if(c.z)(n.heard=n.heard||[]).push({b:b.id,y:c.t,s:c.z});if(bent(n,b)){n.log.push({id:b.id,cleared:cleared||!!c.y,paid:cleared?1:0,fun:n.fun===b.id?1:0});if(n.fun!==b.id&&!n.learned.includes(b.w))n.learned.push(b.w)}
  n.path.push({id:b.id,g:c.h||c.x||c.p||o<0?-1:o>0||c.l?1:0,s:c===b.s?1:0,e:c.s?1:0})}
 function next(n,beats){n.min++;n.i++;n.looks=0;if(n.min>=RIDE)n.i=beats.length-1;return n.i}
 function ending(n,e){const lost=n.breaths>=5||n.away>=5,warm=n.o>=4&&n.h<=1&&n.r>0&&n.l>0&&n.p<2&&!lost;
