@@ -172,3 +172,5 @@ footer{padding-bottom:110px}}
 .mas summary{margin-top:8px}.mas .arch{margin-top:18px}
 @media(max-width:820px){.toma{grid-template-columns:minmax(0,1fr)}.voz{aspect-ratio:1;max-height:none}.lleva .foto{margin:0}.carta.lleva .foto img{aspect-ratio:4/5;object-position:62% 30%}.carta.b.lleva .foto img{object-position:46% 20%}.lleva::after{background:linear-gradient(180deg,transparent 30%,rgba(7,8,12,.9) 74%)}.lleva .pie{right:20px}.cel{grid-auto-columns:minmax(270px,78%)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;scroll-behavior:auto!important}@view-transition{navigation:none}}
+
+.papel+.cine{padding-top:clamp(48px,7vw,88px)}
