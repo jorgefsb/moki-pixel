@@ -1,5 +1,6 @@
 // Portal de juegos de Moki Studio. Sólo atiende las rutas de wrangler.jsonc.
 // Moki Jump (/juegos/un-salto-mas/), la bitácora, /pixel y /hd siguen en sus propios Workers.
+import MENU_PRUEBA from './menu-de-prueba.json';
 const SITIO = 'https://moki.jorgesuarez.com.mx';
 const JUEGOS = [
   { id: 'juegos-todos', es: 'Todos los juegos', en: 'All games', href: '/juegos/portal/', actualizado: '2026-12-24' },
@@ -10,7 +11,9 @@ const JUEGOS = [
 // El menú de todo el sitio sale de /menu.json. Aquí sólo se le suman las páginas de juegos:
 // lo que ya traía se queda. Si algo no cuadra, sale el menú original tal cual.
 async function menu(request) {
-  const res = await fetch(SITIO + '/menu.json');
+  // La dirección de prueba no puede leer el menú de verdad (la ruta es de este mismo Worker): usa una copia.
+  const prueba = new URL(request.url).hostname.endsWith('.workers.dev');
+  const res = prueba ? Response.json(MENU_PRUEBA) : await fetch(SITIO + '/menu.json');
   if (!res.ok || request.method !== 'GET') return res;
   const texto = await res.text();
   let cuerpo = texto;
