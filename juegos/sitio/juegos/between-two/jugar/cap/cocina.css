@@ -26,3 +26,6 @@
 @media(max-aspect-ratio:1/1) and (max-height:700px){.c3 #coach{top:108px;bottom:auto}.c3 #toast{top:108px}.c3 #talk:has(#det s) #det s{display:none}}
 @media(max-width:360px){.c3 #verbs{gap:5px}.c3 #verbs button{padding:8px 7px;font-size:14px;white-space:nowrap}}
 @media(max-height:500px) and (min-aspect-ratio:1/1){.c3.c3ask #coach{top:84px;bottom:auto}.c3 #det{white-space:nowrap}}
+/* photos this bright need the small line to hold its own */
+.c3 #det{color:#f1e6d6;text-shadow:0 0 7px #0b0909,0 1px 3px #0b0909}
+.c3 #det b,.c3 #det i,.c3 #det s{text-shadow:none}

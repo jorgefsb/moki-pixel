@@ -24,7 +24,25 @@ const MINE={here:["Dinner's on the table","Ya está servida la cena"],look:()=>M
  cmp2:["What you said and what was heard","Lo que dijiste y lo que se oyó"],cmp2D:["Other people mishear too. You just couldn't see it.","Los demás también oyen mal. Nada más que tú no lo veías."],
  cmp:["What you heard and what was said","Lo que oíste y lo que te dijeron"],never:["You never found out what was really said.","Nunca supiste qué te dijeron."],clean:["Tonight you heard everything.","Esta noche oíste todo bien."],treeD:["It fills in with what her family says and what you ask her.","Se destapa con lo que cuenta su familia y con lo que le preguntas a ella."]};
 const POT='<svg viewBox="0 0 34 18" aria-hidden="true"><path d="M5 7h24v6.2a3.6 3.6 0 0 1-3.6 3.6H8.6A3.6 3.6 0 0 1 5 13.200zM1.500 8.200h3v2.400h-3zM29.500 8.200h3v2.400h-3zM4 4.600h26v1.700H4zM15.300 2.400h3.400v1.700h-3.400z"/></svg>';
-let btn,CAR,set=0,st="",sel="",cards=[],amb=null,lastHeard=0;
+let btn,CAR,set=0,st="",sel="",cards=[],amb=null,lastHeard=0,saying="";
+
+/* ---------- filmed takes: her photos and her silent takes, moved from the roof to the patio ---------- */
+const PIC={base:"c3_base",seria:"c3_seria",risa:"c3_risa",manos:"c3_manos",tel:"c3_tel",ciudad:"c3_ciudad",gana:"c3_oye",pierde:"c3_ciudad"};
+const has3=id=>typeof TAKES!=="undefined"&&TAKES[id];
+/* which take goes with this moment. Another chapter may have put its own rule on the same names, so this is checked on every visit */
+const RULE={i_listen:()=>has3("c3_i_listen"),i_ease:()=>has3("c3_i_listen"),i_closed:()=>has3("c3_i_closed"),r_laugh:()=>has3("c3_r_laugh"),r_moved:()=>has3(saying)||has3("c3_r_moved"),r_hurt:()=>has3("c3_r_hurt"),r_street:()=>undefined,
+ c3_told:own=>N&&N.told?has3("c3_out"):own,c3_later:own=>N&&N.told?has3("c3_plan"):own};
+function takes(){if(typeof TAKES==="undefined")return;for(const k in RULE){const d=Object.getOwnPropertyDescriptor(TAKES,k);if(d&&d.get&&d.get.c3)continue;const was=d&&d.get?d.get:()=>d&&d.value,get=()=>CH.n===3?RULE[k](was()):was();get.c3=1;Object.defineProperty(TAKES,k,{configurable:true,enumerable:true,get})}}
+/* one filmed sentence, from the first word to the last frame. When a film can't play, the photo stays and the words run on a clock */
+async function filmed(id,pic,txt,r,when){show(pic);const t=play(id,{});if(!t)return;S.duck(1);await wait(Math.max(200,(t.a-.25)*1000));if(r!==run)return;const l=$("#line");kar(l,T(txt));await follow(t,p=>{if(r!==run)return false;lit(l,p)});if(r!==run)return;lit(l,1);S.duck(0);if(when)when();
+ const t0=clk();while(r===run&&film===t.v&&!t.v.ended&&clk()-t0<9000)await wait(80)}
+/* the three good endings are acted, so they get the time they need. Afterwards the usual ending runs at once and saves the night */
+async function acted(k,e,name,was){const r=run,id={under:"c3_e_under",nine:"c3_e_nine",herself:"c3_e_herself"}[k];await near4(id);if(r!==run)return;if(!has(id))return was(k);
+ setPhase("out");cut();cam();$("#talk").className="wait";const say=name;name=i=>{say(i);G.classList.add("c3in")};const l=$("#line");
+ if(k==="under"){show("c3_cuca");name(0);kar(l,T(e.pre));let fast=0;skip=()=>fast=1;await follow(null,p=>{if(r!==run||fast)return false;lit(l,p)});if(r!==run)return;lit(l,1);await wait(1700);if(r!==run)return;l.className="out";name(1);await filmed(id,"c3_oye",e.a,r,()=>{S.muff(false);[150,1900].forEach((t,i)=>setTimeout(()=>on()&&r===run&&taps(.3+i*.14,.92),t))});await wait(1700)}
+ else if(k==="nine"){name(0);await filmed(id,"c3_sentada",e.pre,r);if(r!==run)return;await wait(500);if(r!==run)return;cut();show("c3_nico");name(1);l.className="out";await wait(500);if(r!==run)return;kar(l,T(e.a));await follow(null,p=>{if(r!==run)return false;lit(l,p)});if(r!==run)return;lit(l,1);await wait(2600)}
+ else{name(0);await filmed(id,"c3_sentada",e.a,r);await wait(1100)}
+ if(r!==run)return;$("#talk").className="wait";const f=window.__fast;window.__fast=true;try{await was(k)}finally{window.__fast=f}}
 
 /* ---------- sound: Lala's three taps ---------- */
 const knock=(v,f)=>{const k=f||1;S.tone(410*k,.11,.3*v,"triangle",330*k);S.tone(1180*k,.05,.09*v,"sine",900*k)};
@@ -37,8 +55,11 @@ function once(){if(set)return;set=1;
  wrap("idle",was=>{if(!inside())return was();cut();show(here().f)});
  wrap("effect",(was,c,b,q)=>c.m?[c.m,c.x||c.h||c.o<0?1:0]:was(c,b,q));
  wrap("teach",was=>{was();const can=st===""&&phase==="ask"&&!!here().ask&&!N.ask[here().id]&&!off();btn.hidden=!can;btn.classList.remove("hey");btn.classList.toggle("warn",C().asked(N)>=2);if(can&&!sv.tut.ask&&(N.taught=(N.taught||0)+1)<3){coach(X.tAsk);btn.classList.add("hey");$("#vL").classList.remove("hey")}});
+ {const was=window.show;window.show=f=>was(on()&&PIC[f]||f)}
+ wrap("spots",was=>{if(inside()&&here().f!=="c3_mesa")show("c3_cocina");was()});
+ wrap("look2",was=>{was();if(phase==="ask"&&inside())show(here().f)});
  wrap("away",async(was,r)=>{if(lastHeard){lastHeard=0;if(!still){setPhase("cut");G.classList.remove("c3in");cut();show("seria");cam(.51,.37,1.25);toast(X.heard,1);S.tone(95,.35,.5,"sine",48);setTimeout(()=>S.tone(210,.08,.2,"triangle",120),60);await wait(2100);if(r!==run)return}}return was(r)});
- wrap("finish",(was,k)=>{const e=ENDS[k],r=run,W=C().WHO,name=i=>{const d=$("#det");d.textContent=T(W[e.by[i]].n);d.className="";G.classList.toggle("c3in",e.by[i]!=="her")};G.classList.remove("c3in");
+ wrap("finish",(was,k)=>{const e=ENDS[k],r=run,W=C().WHO,name=i=>{const d=$("#det");d.textContent=T(W[e.by[i]].n);d.className="";G.classList.toggle("c3in",e.by[i]!=="her")};G.classList.remove("c3in");if(!still&&!window.__fast&&["under","nine","herself"].includes(k)&&has3("c3_e_"+k))return acted(k,e,name,was);
   /* two people speak at the end: each one is on screen for their own line */
   if(e.by){let s=0;const go=()=>{if(r!==run||phase!=="out")return;const t=$("#line").textContent;if(e.pre&&s===0&&t===T(e.pre)){s=1;name(0)}else if(t===T(e.a)){if(e.f2){cut();show(e.f2)}name(1);return}setTimeout(go,50)};setTimeout(go,60)}
   if(k==="under"){S.muff(false);[5200,7300,9400].forEach((t,i)=>setTimeout(()=>on()&&taps(.16+i*.1,.92),window.__fast?20:t))}return was(k)});
@@ -76,10 +97,10 @@ const place=()=>{G.classList.toggle("c3in",inside());S.muff(false)};
 function ambient(){clearTimeout(amb);amb=setTimeout(()=>{if(!on()||$("#hud").hidden)return;if(inside()&&!fz&&!document.hidden&&phase!=="hold")taps(.09,.96);ambient()},7000+Math.random()*6000)}
 
 (window.PROPS=window.PROPS||{})[3]={
- mount(n){once();n.ui=1;st="";G.classList.add("c3");["c3_cocina","c3_amparo","c3_amparo2","c3_nico","c3_cuca","c3_mesa"].forEach(f=>{need(f);if(pic[f].decode)pic[f].decode().catch(()=>{})});G.classList.remove("c3ask");lastHeard=0;if(!btn){btn=mk("button");btn.id="vA";btn.append(mk("kbd","","R"),mk("span"));btn.onclick=open;$("#verbs").insertBefore(btn,$("#vH"))}if(!CAR)CAR=$("#car").innerHTML;$("#car").innerHTML=POT;btn.hidden=true;this.lang()},
- beat(){st="";G.classList.remove("c3ask");btn.hidden=true;place();ambient()},
+ mount(n){once();takes();saying="";n.ui=1;st="";G.classList.add("c3");["c3_cocina","c3_amparo","c3_amparo2","c3_nico","c3_cuca","c3_mesa","c3_base","c3_seria"].forEach(f=>{need(f);if(pic[f].decode)pic[f].decode().catch(()=>{})});G.classList.remove("c3ask");lastHeard=0;if(!btn){btn=mk("button");btn.id="vA";btn.append(mk("kbd","","R"),mk("span"));btn.onclick=open;$("#verbs").insertBefore(btn,$("#vH"))}if(!CAR)CAR=$("#car").innerHTML;$("#car").innerHTML=POT;btn.hidden=true;this.lang()},
+ beat(){saying="";if(here().id==="c3_told")warm(["c3_dir"]);if(here().id==="c3_table")warm(["c3_e_under","c3_e_nine","c3_e_herself"]);st="";G.classList.remove("c3ask");btn.hidden=true;place();ambient()},
  before(n,c){btn.hidden=true},
- async chosen(n,c){if(c.told&&!c.e)lastHeard=1},
+ async chosen(n,c){saying=c.dir?"c3_dir":"";if(c.told&&!c.e)lastHeard=1},
  hud(n){if(M.up)$("#goalT").textContent=n.i<2?T(X.goal):""},
  lang(){if(!btn||!N)return;btn.lastChild.textContent=T(M.up?X.askS:X.ask);$("#vH span").textContent=T(UI.hold);$("#vL span").textContent=T(UI.look);if(st==="who")who();else if(st==="two"||st==="talk"){two();st="two"}else if(st==="took")return},
  off(){G.classList.remove("c3","c3ask","c3in");clearTimeout(amb);st="";if(btn)btn.hidden=true;if(CAR)$("#car").innerHTML=CAR},
