@@ -79,7 +79,7 @@ const BEATS=[
  {id:"c4_door",act:2,w:"leave",nb:1,f:"ciudad",hf:"ciudad",d:["On the recording, a door closes. She hits pause and looks at the one behind you.","En la grabación se cierra una puerta. Le pone pausa y voltea a ver la de atrás de ti."],
   t:["Hear the door? Minute twenty-seven. That's you leaving.","¿Oyes la puerta? Minuto veintisiete. Eres tú, saliéndote."],
   h:["There's the door. You always leave.","Ahí está la puerta. Siempre te vas."],ho:[],
-  to:[{t:["I held it shut so the noise wouldn't get in. And I missed your piece.","La atranqué con el pie para que no se metiera el ruido. Y me perdí tu pieza."],g:["I never left.","Nunca me fui."],a:["…You were right there? On the other side?","…¿Ahí estabas? ¿Del otro lado?"],f:"manos",o:2,r:1,k:"c4_side"},
+  to:[{t:["I held it shut so the noise wouldn't get in. And I missed your piece.","La atranqué con el pie para que no se metiera el ruido. Y me perdí tu pieza."],g:["I never left.","Nunca me fui."],a:["…You were right there? On the other side?","…¿Ahí estabas? ¿Del otro lado?"],take:"c4_side",f:"manos",o:2,r:1,k:"c4_side"},
       {t:["I'm sorry. It won't happen again.","Perdón. No vuelve a pasar."],a:["What won't?","¿Qué no vuelve a pasar?"],f:"seria",h:1,q:"later",z:["There won't be a next time.","No vuelvo."]},
       {t:["I just wanted it to go well for you.","Yo nada más quería que te saliera bien."],a:["Somebody always has to save my night.","Siempre hay alguien salvándome la noche."],f:"tel",h:1,x:1,q:"fix",z:["On your own it was going to go badly.","Sola no te iba a salir."]}],
   s:{t:["(silence)","(silencio)"],a:["You don't say anything on the recording either.","En la grabación tampoco dices nada."],f:"seria",z:["No comment.","Sin comentarios."]}},
@@ -90,7 +90,7 @@ const BEATS=[
       {t:["It's nothing.","No tengo nada."],a:["Nine days of nothing.","Nueve días de nada."],f:"seria",o:-1,q:"calm",z:["You'll just make it into a thing.","Vas a hacer un drama."]}],
   to:[{t:["I'll tell you later. Tonight is yours.","Luego te digo. Hoy es tu noche."],a:["Later.","Luego."],f:"seria",h:1,q:"later",z:["I'm never going to tell you.","Nunca te lo voy a decir."]},
       {t:["It's stupid. I don't want to ruin this.","Es una tontería. No te quiero amargar el rato."],a:["Okay. So I'm stupid for asking.","Bueno. Entonces llevo nueve días con una tontería."],f:"tel",h:1,q:"calm",z:["This whole thing is stupid.","Todo esto es una tontería."]},
-      {t:["I was furious. The ice guy, but not me?","Me dio coraje. Al del hielo sí y a mí no."],g:["I wanted you to say my name.","Quería que dijeras mi nombre."],a:["I was saving you for last. Then I looked at the chair.","Ibas al final. Vi tu silla vacía y se me fue la voz."],f:"manos",o:2,r:1,k:"c4_name"}],
+      {t:["I was furious. The ice guy, but not me?","Me dio coraje. Al del hielo sí y a mí no."],g:["I wanted you to say my name.","Quería que dijeras mi nombre."],a:["I was saving you for last. Then I looked at the chair.","Ibas al final. Vi tu silla vacía y se me fue la voz."],take:"c4_name",f:"manos",o:2,r:1,k:"c4_name"}],
   s:{t:["(silence)","(silencio)"],a:["I said ugly. I didn't say silent.","Dije feo. No dije callado."],f:"tel",z:["You already know.","Ya sabes qué."]}},
  {id:"c4_cut",act:2,w:"fix",nb:1,f:"tel",hf:"tel",d:["The empty kitchen comes next. Her finger is on play.","Lo que sigue es la cocina vacía. Tiene el dedo en el botón de seguir."],
   t:["It goes to the radio station tomorrow. I can cut the door out. Nobody would ever know. Cut it or leave it?","Mañana la mando a la radio. Puedo quitarle la puerta y nadie se entera. ¿La quito o la dejo?"],
@@ -158,7 +158,7 @@ const FILTERS=["later","calm","fix"];
 const BASE=BEATS.slice();
 const v4=N=>N.c4||(N.c4={said:[],hits:{later:0,calm:0,fix:0},echo:0,ph:[],cut:null,msg:null,side:0,old:"quote",q:null,noise:null});
 const CAP={
- n:4,key:"c4",title:["The silence","El silencio"],cover:"c4_silla",
+ n:4,key:"c4",roof:1,title:["The silence","El silencio"],cover:"c4_silla",
  clock:{start:50,ride:60,hour:23,label:["Tonight she played her recordings on the roof. The last one is four minutes of her late grandmother Lala's empty kitchen. You missed it.","Hoy puso sus grabaciones en la azotea. La última son cuatro minutos de la cocina vacía de Lala, su abuela, que ya murió. Tú no la oíste."]},
  goal:["Get her to hear what you meant","Que ella oiga lo que quisiste decir"],
  verb:{id:"echo",t:["Hear yourself","Oírte"],how:["Press and hold one of your own lines to hear how it reaches her. It costs 1 minute.","Deja el dedo puesto en una de tus frases y oyes cómo le llega a ella. Cuesta 1 minuto."]},

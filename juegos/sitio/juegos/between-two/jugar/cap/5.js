@@ -47,7 +47,7 @@ const WORD={
       {t:["It didn't, and I never warned you. That was on me.","No cumplí y tampoco te avisé. Eso fue culpa mía."],a:["That. That's all I wanted that day.","Eso. Nada más eso quería ese día."],f:"base",o:1,r:1,own:1},
       wr("before",["Before. Yes. Even if it's five minutes before.","Antes. Sí. Aunque sea cinco minutos antes."],{f:"base",o:1})],
   s:{a:["Okay. At least you didn't make something up.","Bueno. Por lo menos no inventaste nada."],f:"base"}},
- none:{id:"c5_word",w:"judge",f:"base",hf:"seria",d:["She's counting something on her fingers.","Está contando algo con los dedos."],
+ none:{id:"c5_word",w:"judge",f:"base",hf:"seria",d:["She's counting something on her fingers, low, where she thinks you can't see.","Está contando algo con los dedos, abajo, donde cree que no la ves."],
   t:["We work at night, you and me. I don't know if we work on Tuesdays.","Tú y yo funcionamos de noche. No sé si funcionamos en martes."],
   h:["We only work at night, you and me. In daylight, forget it.","Tú y yo nomás funcionamos de noche. De día, ni al caso."],
   ho:[{t:["Then let's leave it here.","Entonces hasta aquí."],a:["That was fast.","Qué rápido."],f:"seria",h:1},
@@ -65,7 +65,7 @@ const NEED={
  fix:wr("need_fix",["Right now: company. See? Easy.","Ahorita: compañía. ¿Ves qué fácil?"],{f:"base",o:1,r:1})};
 
 const BEATS=[
- {id:"c5_offer",w:"fix",f:"tel",hf:"seria",d:["She's holding the phone against her jacket. She won't put it down.","Trae el teléfono pegado a la chamarra. No lo suelta."],
+ {id:"c5_offer",w:"fix",f:"tel",hf:"seria",d:["She's been holding the phone against her jacket since before you got here.","Trae el teléfono pegado a la chamarra desde antes de que llegaras."],
   t:["I got the job. A year on an island. I've been happy and terrified for an hour.","Me dieron el trabajo. Un año en una isla. Llevo una hora feliz y muerta de miedo."],
   h:["I got the job. A year on an island. Get me out of this.","Me dieron el trabajo. Un año en una isla. Sácame de ésta."],
   ho:[{t:["Okay. What do we tell them?","A ver. ¿Qué les decimos?"],a:["We? I haven't even said what I want.","¿Les decimos? Ni siquiera te he dicho qué quiero."],f:"seria",h:1,x:1},
@@ -94,7 +94,7 @@ const BEATS=[
       {t:["You're not him.","Tú no eres él."],a:["He wasn't him either, when he left.","Él tampoco era así cuando se fue."],f:"ciudad"},
       {t:["What do you two talk about on Sundays?","¿De qué hablan los domingos?"],a:["The weather. His, then mine. Twenty-two years of weather.","Del clima. El de allá y luego el de acá. Veintidós años de clima."],f:"manos",o:2,l:1,k:"sundays"}],
   s:{a:["Yeah. That one doesn't need an answer.","Sí. Eso no hay que contestarlo."],f:"base",o:1,l:1}},
- {id:"c5_nights",w:"fix",f:"base",hf:"base",d:["She taps the headphones the way other people knock on wood.","Se toca los audífonos como quien toca madera."],
+ {id:"c5_nights",w:"fix",f:"base",hf:"base",d:["She says it like a deal. The last two words come with half a smile.","Lo dice como un trato. En lo último se le escapa media sonrisa."],
   t:["If I go, no calls. Send me ten minutes of wherever you are. No talking.","Si es de lejos, nada de llamadas. Mándame diez minutos de donde estés. Sin hablar."],
   h:["If I go, no calls. Send me ten mittens, wherever you are. No talking.","Si es de lejos, nada de llamadas. Mándame diez menudos de donde estés. Sin hablar."],
   ho:[{y:1,t:["I'm no good at long distance.","A mí de lejos no se me da."],a:["It's ten minutes. You don't even have to talk.","Son diez minutos. Y ni siquiera tienes que hablar."],f:"seria",o:-1},
@@ -252,7 +252,7 @@ const CAP={n:5,key:"c5",title:["Staying","Quedarse"],cover:"azotea",
  FRAME:{c5_why:[.51,.4,1.12],c5_father:[.55,.42,1.2],c5_nights:[.52,.5,1.14],c5_word:[.51,.37,1.3],c5_you:[.51,.36,1.42],c5_read:[.51,.42,1.16],c5_end:[.53,.5,1.2]},
  AWAY:{c5_why:["azotea",.33,.5,1.9],c5_father:["calle",.42,.45,1.35],c5_nights:["audifonos",.4,.5,1.5],c5_word:["azotea",.62,.62,1.6],c5_you:["pierde0",.12,.2,2],c5_read:["manos",.54,.84,2.2],c5_end:["pierde0",.86,.4,1.9]},
  /* what came before */
- load(N){const i=BEATS.findIndex(b=>b.id==="c5_word");BEATS[i]=WORD[N.word===true?"kept":N.word===false?"broken":"none"]},
+ load(N){const i=BEATS.findIndex(b=>b.id==="c5_word"),w=N.word===true?"kept":N.word===false?"broken":"none";BEATS[i]=WORD[w];/* one line, three takes */if(typeof TAKES!=="undefined"){const t=TAKES["c5_word_"+w];if(t)TAKES.c5_word=t;else delete TAKES.c5_word}},
  start(N,c){c=c||{};const p=c.prom||[],e=c.ends||{},won=k=>/_ok$|^(bus|phones|turn)$/.test(k||"")||!!(c.won&&c.won[k]);
   N.paper=[];N.known=[];N.dir=null;N.gone=null;N.own=0;
   N.word=p.some(x=>x.kept===false)?false:p.some(x=>x.kept===true)?true:null;
@@ -263,7 +263,7 @@ const CAP={n:5,key:"c5",title:["Staying","Quedarse"],cover:"azotea",
  options,apply,
  /* the refusal quotes the paper, so its last line is chosen here */
  ending(N,e){const k=ending(N,e);/* the end quotes what she really said behind a misheard line, so the summary shows it too */N.paper.forEach(i=>{const l=LINES[i];if(l.bad||l.fun)(N.log||[]).forEach(o=>{const m=l.is==="need"||!l.is?"c5_you":Object.keys(TEACH).find(b=>TEACH[b]===l.is)||"c5_you";if(o.id===m)o.cleared=true})});if(k==="no")CAP.ENDS.no.a=CAP.closing(N,k);return k},
- tray(N){return N.paper.map(i=>({t:LINES[i].t,on:!LINES[i].bad,own:LINES[i].of,heard:!!(LINES[i].bad||LINES[i].fun)}))},
+ tray(N){return N.paper.map(i=>({id:i,t:LINES[i].t,on:!LINES[i].bad,own:LINES[i].of,heard:!!(LINES[i].bad||LINES[i].fun)}))},
  finish(N,c,end){const ok=/_ok$/.test(end),d=N.dir,y=d?DIR[d].t:["…","…"],s=ok||!d?y:{stay:["I can't do it without you.","Sin ti no puedo."],far:["I'm tired of you.","Ya me cansé de ti."],along:["You won't manage alone.","Sola no vas a poder."],bye:["Finally.","Por fin."]}[d];
   return{...c,v:1,ends:{...(c.ends||{}),5:end},near:Math.max(-3,Math.min(6,N.o-N.h)),know:[...new Set([...(c.know||[]),...N.k])],heard:[...(c.heard||[]),...(d?[{b:"c5_read",y,s,ok:ok?1:0}]:[])],paper:N.paper.slice()}},
  /* one year later, line by line: g 1 it held, 0 it broke */

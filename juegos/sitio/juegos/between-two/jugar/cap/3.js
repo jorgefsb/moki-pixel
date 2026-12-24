@@ -4,15 +4,15 @@
    and you can only carry one of them back. What they saw helps you ask her. What they believe makes you tell her who she is. */
 const C3=(()=>{
 const WHO={
- amparo:{n:["Amparo, her mother","Amparo, su mamá"],s:["Amparo","Amparo"],x:21.5,y:15},
- nico:{n:["Nico, her brother","Nico, su hermano"],s:["Nico","Nico"],x:52.5,y:26},
+ amparo:{n:["Amparo, her mother","Amparo, su mamá"],s:["Amparo","Amparo"],x:15,y:17},
+ nico:{n:["Nico, her brother","Nico, su hermano"],s:["Nico","Nico"],x:47.5,y:24},
  her:{n:["Salomé","Salomé"]},lala:{n:["Lala, nine seconds","Lala, nueve segundos"]},
- cuca:{n:["Aunt Cuca","Tía Cuca"],s:["Aunt Cuca","Tía Cuca"],x:80.5,y:34}};
+ cuca:{n:["Aunt Cuca","Tía Cuca"],s:["Aunt Cuca","Tía Cuca"],x:93,y:38}};
 
 /* told: you gave her secret away. sup: the surprise is on. lie: you promised them the recording. dir: you asked her, not them. m: what the screen says about it */
 const BEATS=[
  {id:"c3_door",who:"amparo",w:"judge",f:"c3_amparo",hf:"c3_amparo",
-  d:["Amparo, her mother. She doesn't turn around. She points at a chair with the spoon.","Amparo, su mamá. No voltea. Te señala una silla con la cuchara."],
+  d:["Amparo, her mother. She points at a chair with the spoon.","Amparo, su mamá. Te señala una silla con la cuchara."],
   t:["So you're “{joke}.” That's how you're saved in my daughter's phone. Are you always this quiet, or only with mothers?","Así que tú eres «{joke}». Así te tiene mi hija en el teléfono. ¿Siempre hablas tan poco o nada más con las mamás?"],
   h:["So you're “{joke}.” My daughter talks about you a lot. I was expecting more.","Así que tú eres «{joke}». Mi hija habla mucho de ti. Yo me esperaba otra cosa."],
   ho:[{t:["Sorry to disappoint.","Perdón por la decepción."],a:["Who's disappointed? You haven't even eaten and you're already apologizing.","¿Cuál decepción? Ni has cenado y ya estás pidiendo perdón."],o:-1},
@@ -223,17 +223,17 @@ const ENDS={
   pre:["She hit it harder when you were recording, dear. She was showing off.","Le pegaba más fuerte cuando grababas, hija. Era bien presumida."],
   a:["This is the only one I have left. …Quiet, everyone. There's something under the rain.","Ésta es la única que me queda. …Cállense todos. Hay algo debajo de la lluvia."],
   w:["Nobody had ever asked Aunt Cuca.","Nadie le había preguntado a la tía Cuca."]},
- nine:{win:1,f:"base",by:["her","lala"],f2:"c3_nico",t:["Nine seconds","Nueve segundos"],
+ nine:{win:1,f:"c3_silla",by:["her","lala"],f2:"c3_nico",t:["Nine seconds","Nueve segundos"],
   pre:["You have her voice? …Wait. Let me sit down first.","¿Tienes su voz? …Espérate. Déjame sentarme."],
   a:["“Nico, did you eat? Call me.”","«Nico, ¿ya comiste? Márcame»."],
   w:["You asked her before anyone pressed play.","Le preguntaste a ella antes de que alguien le picara."]},
- herself:{win:1,f:"manos",by:["her","her"],t:["She said it herself","Lo dijo ella"],
+ herself:{win:1,f:"c3_sentada",by:["her","her"],t:["She said it herself","Lo dijo ella"],
   a:["I lost it, Mom. The whole thing. …Can I sit down?","Se me perdió, ma. Toda. …¿Me puedo sentar?"],
   w:["You could have said it for her. You stood next to her until she did.","Pudiste decirlo tú. Te quedaste a su lado hasta que lo dijo ella."]},
- told:{f:"pierde",t:["You said it for her","Lo dijiste por ella"],w:["Everything you said was true. It was hers to say.","Todo lo que dijiste era cierto. Le tocaba decirlo a ella."]},
+ told:{f:"c3_mesa",t:["You said it for her","Lo dijiste por ella"],w:["Everything you said was true. It was hers to say.","Todo lo que dijiste era cierto. Le tocaba decirlo a ella."]},
  fixed:{f:"pierde",t:["She went back out","Se volvió a salir"],w:["Someone pressed play before anyone asked her. She's counting the glasses again.","Pusieron a Lala sin preguntarle a ella. Otra vez está contando los vasos."]},
  notes:{f:"seria",t:["You know everything about her","Ya sabes todo de ella"],w:["They told you everything in the kitchen. She was out on the patio.","En la cocina te lo contaron todo. Ella estaba en el patio."]},
- hurt:{f:"seria",t:["She ate standing up","Cenó de pie"],w:["There was a chair next to you. She saw it.","Había una silla junto a ti. Sí la vio."]},
+ hurt:{f:"c3_silla",t:["She ate standing up","Cenó de pie"],w:["There was a chair next to you. She saw it.","Había una silla junto a ti. Sí la vio."]},
  gone:{f:"c3_mesa",t:["Your soup got cold","Se te enfrió la sopa"],w:["You drifted off so many times that someone cleared your plate.","Tanto te quedaste pensando, que te recogieron el plato."]},
  guest:{f:"c3_mesa",t:["A very polite guest","Una visita muy educada"],w:["Everyone liked you. She never came all the way in.","Les caíste bien a todos. Ella nunca acabó de entrar."]}};
 const LATER={
@@ -248,15 +248,15 @@ const LATER={
  guest:{who:"Amparo",at:["Monday, 9:05 AM","lunes, 9:05 AM"],t:["So polite. Next time, come hungry and complain about something.","Qué educación. Para la otra ven con hambre y quéjate de algo."]}};
 
 const SPOTS={
- pot:{x:15,y:78,img:"c3_cocina",n:["The spoon","La cuchara"],t:["A wooden spoon, worn flat on one side. It has hit a lot of pots.","Una cuchara de palo, ya chata de un lado. Le ha pegado a muchas ollas."]},
- papers:{x:84,y:86,img:"c3_cocina",n:["The papers","Los papeles"],t:["The papers for the house. Four pens on top. No signature.","Los papeles de la casa. Encima hay cuatro plumas. Ninguna firma."]},
- radio:{x:47,y:72,img:"c3_cocina",n:["The radio","El radio"],t:["Lala's radio, open on the table. Nothing's missing. There's one piece left over.","El radio de Lala, abierto en la mesa. No le falta ninguna pieza. Le sobra una."]},
- recorder:{x:30,y:62,img:"audifonos",n:["Her recorder","Su grabadora"],t:["One track left: “patio, rain.” You can hear how close the kitchen was.","Le queda una pista: «patio, lluvia». La cocina está a dos pasos."]},
- plants:{x:12,y:58,n:["The plants","Las plantas"],t:["Lala's plants. Eleven months, and someone is still watering them.","Las plantas de Lala. Once meses, y alguien las sigue regando."]},
+ pot:{x:8,y:36,img:"c3_cocina",n:["The spoon","La cuchara"],t:["A wooden spoon, worn flat on one side. It has hit a lot of pots.","Una cuchara de palo, ya chata de un lado. Le ha pegado a muchas ollas."]},
+ papers:{x:79,y:87,img:"c3_cocina",n:["The papers","Los papeles"],t:["The papers for the house. Four pens on top. No signature.","Los papeles de la casa. Encima hay cuatro plumas. Ninguna firma."]},
+ radio:{x:50,y:65,img:"c3_cocina",n:["The radio","El radio"],t:["Lala's radio, open on the table. Nothing's missing. There's one piece left over.","El radio de Lala, abierto en la mesa. No le falta ninguna pieza. Le sobra una."]},
+ recorder:{x:34,y:80,img:"audifonos",n:["Her recorder","Su grabadora"],t:["One track left: “patio, rain.” You can hear how close the kitchen was.","Le queda una pista: «patio, lluvia». La cocina está a dos pasos."]},
+ plants:{x:70,y:25,n:["The plants","Las plantas"],t:["Lala's plants. Eleven months, and someone is still watering them.","Las plantas de Lala. Once meses, y alguien las sigue regando."]},
  cable:{x:55,y:82,img:"manos",n:["Her hands","Sus manos"],t:["The cable from the drive. She brought it to dinner.","El cable del disco. Se lo trajo a la cena."]},
  phones:{x:54,y:72,n:["Her headphones","Sus audífonos"],t:["Around her neck. Tonight she left her ears free.","Colgados del cuello. Hoy trae los oídos libres."]},
- patio:{x:86,y:26,away:1,n:["The city","La ciudad"],t:["The city, from up on the hill. Someone's talking to you.","La ciudad, desde el cerro. Te están hablando."]},
- chair:{x:49,y:62,n:["The chair","La silla"],t:["One empty chair, already pulled out. Nobody says whose it was.","Una silla vacía, ya separada de la mesa. Nadie dice de quién era."]}};
+ patio:{x:92,y:31,away:1,n:["The city","La ciudad"],t:["The city, from up on the hill. Someone's talking to you.","La ciudad, desde el cerro. Te están hablando."]},
+ chair:{x:47,y:64,n:["The chair","La silla"],t:["One empty chair, already pulled out. Nobody says whose it was.","Una silla vacía, ya separada de la mesa. Nadie dice de quién era."]}};
 const LOOK={c3_door:["pot","radio"],c3_glasses:["recorder","plants","patio"],c3_asked:["papers","pot"],c3_radio:["radio","papers"],c3_later:["cable","plants","patio"],c3_told:["phones","patio"],c3_table:["chair"]};
 const SEEN={
  c3_door:{s:"pot",t:["Was that your mother's spoon?","¿Esa cuchara era de su mamá?"],a:["Forty years. Look, she wore it flat. She hit everything with it.","Cuarenta años. Mira, la dejó chata. A todo le pegaba con ella."],f:"c3_amparo",o:1,l:1,k:"c3_worn",m:["She let you hold it.","Te la prestó tantito."]},
