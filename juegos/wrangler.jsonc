@@ -1,0 +1,17 @@
+{
+  "name": "moki-juegos",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./sitio", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "run_worker_first": ["/juegos/*.mp4"] },
+  // Rutas exactas a propósito: /juegos/* taparía /juegos/un-salto-mas/.
+  "routes": [
+    { "pattern": "moki.jorgesuarez.com.mx/juegos", "zone_name": "jorgesuarez.com.mx" },
+    { "pattern": "moki.jorgesuarez.com.mx/juegos/", "zone_name": "jorgesuarez.com.mx" },
+    { "pattern": "moki.jorgesuarez.com.mx/juegos/portal/*", "zone_name": "jorgesuarez.com.mx" },
+    { "pattern": "moki.jorgesuarez.com.mx/juegos/between-two", "zone_name": "jorgesuarez.com.mx" },
+    { "pattern": "moki.jorgesuarez.com.mx/juegos/between-two/*", "zone_name": "jorgesuarez.com.mx" },
+    { "pattern": "moki.jorgesuarez.com.mx/juegos/moki-jump", "zone_name": "jorgesuarez.com.mx" },
+    { "pattern": "moki.jorgesuarez.com.mx/juegos/moki-jump/*", "zone_name": "jorgesuarez.com.mx" }
+  ],
+  "workers_dev": true
+}
