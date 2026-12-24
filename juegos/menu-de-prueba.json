@@ -1,0 +1,132 @@
+{
+ "version": 1,
+ "menu": [
+  {
+   "id": "inicio",
+   "es": "Inicio",
+   "en": "Home",
+   "href": "/"
+  },
+  {
+   "id": "juegos",
+   "es": "Juegos",
+   "en": "Games",
+   "href": "/#juegos",
+   "actualizado": "2026-12-06"
+  },
+  {
+   "id": "estudio",
+   "es": "Estudio",
+   "en": "Studio",
+   "hijos": [
+    {
+     "id": "progreso",
+     "es": "Progreso",
+     "en": "Progress",
+     "href": "/progreso/",
+     "actualizado": "2026-12-06"
+    },
+    {
+     "id": "termometro",
+     "es": "Dashboard de la diversión",
+     "en": "Fun dashboard",
+     "href": "/termometro/",
+     "actualizado": "2026-11-09"
+    },
+    {
+     "id": "ideas",
+     "es": "Ideas: vota lo que sigue",
+     "en": "Ideas: vote what's next",
+     "href": "/ideas/",
+     "actualizado": "2026-11-09"
+    },
+    {
+     "id": "equipo",
+     "es": "Equipo",
+     "en": "Team",
+     "href": "/equipo/",
+     "actualizado": "2026-10-31"
+    },
+    {
+     "id": "bitacora",
+     "es": "Bitácora",
+     "en": "Log",
+     "href": "/#bitacora",
+     "actualizado": "2026-12-06"
+    },
+    {
+     "id": "bitacora-viva",
+     "es": "Bitácora Viva: cómo lo contamos",
+     "en": "Bitácora Viva: how we tell it",
+     "href": "/metodo/#bitacora-viva",
+     "actualizado": "2026-11-10"
+    }
+   ]
+  },
+  {
+   "id": "moki",
+   "es": "Moki",
+   "en": "Moki",
+   "hijos": [
+    {
+     "id": "pixel",
+     "es": "Moki Pixel",
+     "en": "Moki Pixel",
+     "href": "/pixel/",
+     "actualizado": "2026-10-30"
+    },
+    {
+     "id": "hd",
+     "es": "Moki HD",
+     "en": "Moki HD",
+     "href": "/hd/",
+     "actualizado": "2026-11-01"
+    },
+    {
+     "id": "descargas",
+     "es": "Descargas",
+     "en": "Downloads",
+     "href": "/#descargas"
+    }
+   ]
+  },
+  {
+   "id": "lab",
+   "es": "Laboratorio",
+   "en": "Lab",
+   "hijos": [
+    {
+     "id": "js",
+     "es": "JorgeSuarez.com.mx",
+     "en": "JorgeSuarez.com.mx",
+     "href": "https://jorgesuarez.com.mx/"
+    },
+    {
+     "id": "metodo",
+     "es": "Método Moki",
+     "en": "Moki Method",
+     "href": "/metodo/",
+     "actualizado": "2026-12-05"
+    },
+    {
+     "id": "gamestory",
+     "es": "GameStory",
+     "en": "GameStory",
+     "href": "https://gamestory.jorgesuarez.com.mx/"
+    },
+    {
+     "id": "gamedev",
+     "es": "Gamedev",
+     "en": "Gamedev",
+     "href": "https://gamedev.jorgesuarez.com.mx/"
+    },
+    {
+     "id": "os",
+     "es": "PapacitoOS",
+     "en": "PapacitoOS",
+     "href": "https://os.jorgesuarez.com.mx/"
+    }
+   ]
+  }
+ ]
+}
