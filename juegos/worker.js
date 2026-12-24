@@ -10,7 +10,7 @@ const JUEGOS = [
 // El menú de todo el sitio sale de /menu.json. Aquí sólo se le suman las páginas de juegos:
 // lo que ya traía se queda. Si algo no cuadra, sale el menú original tal cual.
 async function menu(request) {
-  const res = await fetch(request.url.startsWith(SITIO) ? request : SITIO + '/menu.json');
+  const res = await fetch(SITIO + '/menu.json');
   if (!res.ok || request.method !== 'GET') return res;
   const texto = await res.text();
   let cuerpo = texto;
@@ -38,7 +38,7 @@ export default {
     if (res.status === 404 && url.hostname.endsWith('.workers.dev')) {
       return /^\/(menu\.(js|css)|favicon\.ico)$/.test(url.pathname) ? fetch(SITIO + url.pathname) : Response.redirect(SITIO + url.pathname + url.search, 302);
     }
-    if (!esVideo || res.status !== 200) return res;
+    if (!esVideo || res.status !== 200 || request.method !== 'GET') return res;
     // Safari sólo reproduce video si el servidor entrega pedazos (206).
     const h = new Headers(res.headers);
     h.set('Accept-Ranges', 'bytes');

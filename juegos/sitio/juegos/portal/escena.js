@@ -7,7 +7,7 @@ const reloj=()=>{$('#reloj').textContent='23:'+min;$('#reloj').classList.toggle(
 const estado=c=>{esc.className='escena jugada'+(c?' '+c:'')};
 const foto=f=>document.querySelectorAll('#fotos .f').forEach(x=>x.classList.toggle('on',x.dataset.f===f));
 const crea=(t,x,c)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-function linea(t){const l=$('#lin');l.className='lin';l.setAttribute('aria-label',t);l.replaceChildren(...t.split(' ').flatMap((w,n)=>{const s=crea('span',w);s.style.setProperty('--i',n);s.setAttribute('aria-hidden','true');return n?[' ',s]:[s]}))}
+function linea(t){const l=$('#lin');l.className='lin';l.replaceChildren(crea('span',t,'oculto'),...t.split(' ').flatMap((w,n)=>{const s=crea('span',w);s.style.setProperty('--i',n);s.setAttribute('aria-hidden','true');return n?[' ',s]:[s]}))}
 function pinta(){const e=E[i];vez++;foto(claro?e.foto:e.fotoOiste);estado(claro?'':'frio');$('#det').textContent=e.detalle;$('#eti').textContent=claro?'Eso fue lo que dijo':'Lo que oíste';linea(claro?e.dijo:e.oiste);
  $('#ops').replaceChildren(...(claro?e.bien:e.oi).map((c,n)=>{const b=crea('button');b.type='button';b.dataset.n=n+1;b.append(crea('span',c.t));b.onclick=()=>elige(c);return b}));
  $('#resp').hidden=claro;$('#resp').disabled=false;$('#otra').hidden=true;$('#paso').textContent=(i+1)+' de '+E.length;reloj()}
