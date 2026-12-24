@@ -3,7 +3,8 @@
 const $=s=>document.querySelector(s),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==="button")e.type="button";return e};
 const store={get(){try{return JSON.parse(localStorage.getItem(GAME.key))||{}}catch(e){return{}}},set(v){try{localStorage.setItem(GAME.key,JSON.stringify(v))}catch(e){}}};
 const sv=Object.assign({k:[],y:[],e:[],n:0,tut:{},cur:null},store.get());
-let L=sv.lang!=null?sv.lang:!/[?&]lang=en/.test(location.search)?1:0;const T=a=>nick(Array.isArray(a)?a[L]:a||"");/* {joke}: the nickname she gave you, or nothing */const nick=s=>s.includes("{joke}")?(j=>j?s.replace("{joke}",j[L]):s.replace(/,? ?\{joke\}/,""))(N&&JOKE[N.joke]):s;const hears=b=>N.fun===b.id?FUN[b.id].h:b.h;
+let L=sv.lang!=null?sv.lang:!/[?&]lang=en/.test(location.search)?1:0;const T=a=>nick(Array.isArray(a)?a[L]:a||"");/* {joke}: the nickname she gave you, or nothing */const C=k=>sv.calm&&UI[k+"C"]||UI[k];/* one tap or press and hold: the words follow the setting */
+const nick=s=>s.includes("{joke}")?(j=>j?s.replace("{joke}",j[L]):s.replace(/,? ?\{joke\}/,""))(N&&JOKE[N.joke]):s;const hears=b=>N.fun===b.id?FUN[b.id].h:b.h;
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches,G=$("#g"),cls=(c,on)=>G.classList.toggle(c,!!on);
 const save=()=>{sv.lang=L;store.set(sv)};
 
@@ -58,7 +59,7 @@ const SC=["#tick","#menu","#book","#arrive","#card","#talk","#end","#msg","#hud"
 let toT;function toast(t,bad){const e=$("#toast");e.textContent=T(t);e.className="on"+(bad?" bad":"");clearTimeout(toT);toT=setTimeout(()=>e.className=bad?"bad":"",3400)}
 function hud(){const q=Math.min(1,(N.min-START)/(RIDE-START)),p=`calc(18px + (100% - 36px)*${q})`;$("#clk").textContent="23:"+String(N.min).padStart(2,"0");$("#rd").style.width=p;$("#car").style.left=p;$("#hud").classList.toggle("hot",N.min>=56);$("#goalT").textContent=M.up&&N.i?"":T(M.up?UI.goalS:UI.goal);$("#nY").textContent=T(UI.you);const c=near(N);$("#near").style.setProperty("--c",c);$("#near").classList.toggle("in",c>.9);$("#near").setAttribute("aria-label",T(c>.75?UI.near3:c>.35?UI.near2:UI.near1))}
 const near=n=>Math.max(0,Math.min(1,(n.o-n.h*1.2-n.p*.6+1)/7));
-function hit(){const m=mk("b","minus",T(UI.minus));$("#car").append(m);setTimeout(()=>m.remove(),2200);const c=$("#clk");c.classList.remove("hit");void c.offsetWidth;c.classList.add("hit");hud()}
+function hit(atEnd){const m=mk("b","minus",T(atEnd?UI.waits:UI.minus));$("#car").append(m);setTimeout(()=>m.remove(),2200);const c=$("#clk");c.classList.remove("hit");void c.offsetWidth;c.classList.add("hit");hud()}
 
 /* ---------- title, album, arrival ---------- */
 function menu(){run++;inter=null;cut();S.muff(false);phase="menu";setPhase("menu");cls("bent",0);cls("back",0);only("#menu");show("azotea");$("#n1").textContent=GAME.name[0];$("#n2").textContent=GAME.name[1];$("#tag").textContent=T(UI.tag);$("#by").textContent=T(UI.by);$("#fic").textContent=T(UI.fic);const m=$("#mn");m.textContent="";const add=(t,f)=>{const b=mk("button","",T(t));b.onclick=f;m.append(b)};if(sv.cur)add(UI.cont,resume);add(sv.tut.done?UI.neu:UI.play1,()=>sv.cur?panel("fresh"):anew());add(UI.chap,()=>panel("chap"));add(UI.know,()=>panel("know"));add(UI.how,()=>panel("how"));add(UI.set,()=>panel("set"));const l=mk("button","",T(UI.lang));l.lang=L?"en":"es";l.onclick=flip;m.append(l)}
@@ -97,7 +98,7 @@ const can=v=>!N.first||N.i>={vH:1,vL:4,vQ:3}[v];
 function tagline(b,o,was){const d=$("#det");d.textContent="";if(o||!was)d.append(mk("span","",T(b.d)));else d.append(mk("s","",T(hears(b))));if(o||was)d.append(mk("b",o?"mine":"hers",T(o?UI.heard:UI.said)))}
 function coach(t,where){const c=$("#coach");c.hidden=!t;c.textContent=t?T(t):"";c.className=where||""}
 function teach(){const n=sv.tut;let t=null,w="";cls("lesson",0);["vL","vH","vQ"].forEach(v=>{const e=$("#"+v);e.classList.remove("hey");e.hidden=!can(v)||(v==="vH"&&!off())||(v==="vL"&&N.first&&!n.look&&off())});
- if(off()&&!n.hold){t=M.up||matchMedia("(pointer:coarse)").matches?UI.tHold:UI.tHoldK;w="eyes";if(N.first)cls("lesson",1);$("#vH").classList.add("hey")}
+ if(off()&&!n.hold){t=M.up||matchMedia("(pointer:coarse)").matches?C("tHold"):C("tHoldK");w="eyes";if(N.first)cls("lesson",1);$("#vH").classList.add("hey")}
  else if(N.first&&N.i===0&&!n.say)t=UI.tSay;
  else if(N.first&&N.i===1&&clear)t=UI.tNow;
  else if(!n.look&&can("vL")&&!off()){t=UI.tLook;$("#vL").classList.add("hey")}
@@ -106,7 +107,7 @@ function teach(){const n=sv.tut;let t=null,w="";cls("lesson",0);["vL","vH","vQ"]
 function paint(all){const b=B(),o=off(),l=$("#line"),op=$("#opts");if(all||clear){l.className=o?"h":"";l.textContent=T(o?hears(b):b.t)}tagline(b,o,clear&&bent(N,b));op.textContent="";op.className="";
  if(phase==="look"){cur=[];if(M.up||M.side)LOOK[b.id].forEach(id=>{const x=mk("button","spot",T(SPOTS[id].n));x.onclick=()=>peek(id);op.append(x)})}
  else{cur=options(N,b,clear,BOOK,SEEN,FUN);if(cur.length>3)op.className="four";cur.forEach((c,i)=>{const x=mk("button",c.lock?"lock":c.s||(clear&&bent(N,b))?"seen":""),s=mk("span","",T(c.lock?UI.lock:c.t));x.append(mk("kbd","",i+1));if(c.lock){const k=mk("i","lk");x.append(k)}x.append(s);x.onclick=()=>choose(c);if(c.lock)x.setAttribute("aria-label",T(UI.lockT));op.append(x)})}
- $("#vL span").textContent=T(phase==="look"?UI.back:UI.look);$("#vL").classList.toggle("on",phase==="look");$("#vH").style.visibility=held||phase==="look"?"hidden":"";$("#vQ").style.visibility=phase==="look"?"hidden":""}
+ $("#vL span").textContent=T(phase==="look"?UI.back:UI.look);$("#vL").classList.toggle("on",phase==="look");$("#vH span").textContent=T(N.min>=RIDE?UI.hold0:UI.hold);$("#vH").style.visibility=held||phase==="look"?"hidden":"";$("#vQ").style.visibility=phase==="look"?"hidden":""}
 function dark(){clearTimeout(fuseT);const f=$("#fuse");f.style.transition="none";f.style.transform="scaleX(0)"}
 function fuse(){dark();if(fz||sv.calm||window.__fast||N.first)return;const n=($("#line").textContent+" "+cur.map(c=>T(c.t)).join(" ")).split(" ").length,ms=Math.max(16000,8000+n*330)*(sv.n<2?1.5:1),f=$("#fuse"),r=run;f.style.transform="scaleX(1)";void f.offsetWidth;f.style.transition=`transform ${ms}ms linear`;f.style.transform="scaleX(0)";fuseT=setTimeout(()=>{if(r===run&&phase==="ask"){toast(UI.slow,1);choose(B().s,1)}},ms)}
 
@@ -118,10 +119,10 @@ async function peek(id){if(phase!=="look")return;const r=run,p=SPOTS[id],b=B();s
 
 /* hold her gaze: press, and stay until she has finished */
 let H=null;
-async function grab(){if(phase!=="ask"||held||!can("vH")||!off())return;const r=run,b=B(),h=H={paid:false,down:true,done:false,t0:performance.now()};dark();setPhase("hold");coach();cls("lesson",0);$("#hint").textContent=T(UI.keep);$("#talk").className="wait hol";$("#det").textContent="";cam(.51,.37,M.up?1.25:1.45);S.muff(true);S.beat();h.hb=setInterval(()=>{if(!fz)S.beat()},950);
- await wait(420);if(!h.down||r!==run||H!==h)return drop(h,r);h.paid=true;rushed=true;const late=breathe(N);h.late=late;hit();const was=bent(N,b);cls("bent",0);const l=$("#line");kar(l,T(b.t));const t=play(b.id,{from:Math.max(0,(TAKES_[b.id]||{a:0}).a-.3)});if(!t)show(b.f);const rg=$("#rg");
+async function grab(){if(phase!=="ask"||held||!can("vH")||!off())return;const r=run,b=B(),h=H={paid:false,down:true,done:false,t0:performance.now()};dark();setPhase("hold");coach();cls("lesson",0);$("#hint").textContent=T(C("keep"));$("#talk").className="wait hol";$("#det").textContent="";cam(.51,.37,M.up?1.25:1.45);S.muff(true);S.beat();h.hb=setInterval(()=>{if(!fz)S.beat()},950);
+ await wait(420);if(!h.down||r!==run||H!==h)return drop(h,r);h.paid=true;rushed=true;const atEnd=N.min>=RIDE,late=breathe(N);h.late=late;hit(atEnd);const was=bent(N,b);cls("bent",0);const l=$("#line");kar(l,T(b.t));const t=play(b.id,{from:Math.max(0,(TAKES_[b.id]||{a:0}).a-.3)});if(!t)show(b.f);const rg=$("#rg");
  const ok=await follow(t,p=>{if(!h.down||r!==run)return false;lit(l,p);rg.style.strokeDasharray=Math.max(0,Math.min(1,p))*289+" 289"});if(r!==run)return stopH(h);if(!ok)return drop(h,r);
- h.done=true;lit(l,1);sv.tut.hold=1;$("#hint").textContent=T(was?UI.rel:UI.same);tagline(b,false,was);S.good();if(sv.calm)h.down=false;const t1=performance.now();
+ h.done=true;lit(l,1);sv.tut.hold=1;$("#hint").textContent=T(was?C("rel"):UI.same);tagline(b,false,was);S.good();if(sv.calm)h.down=false;const t1=performance.now();
  while(h.down&&r===run){if(performance.now()-t1>(window.__fast?60:N.first?6000:2600)){h.over=true;overhold(N);cls("over",1);S.bad();break}await new Promise(q=>setTimeout(q,30))}
  if(r!==run)return stopH(h);stopH(h);held=clear=true;for(let i=N.talk.length-1;i>=0;i--)if(N.talk[i].id===b.id){N.talk[i]={a:b.t,h:0,id:b.id,was:was?1:0};break}
  setPhase("ask");idle();paint();$("#talk").className="";if(h.over)toast(UI.over,1);else if(h.late)toast(UI.where,1);else if(!was)toast(UI.same);save();fuse();if(h.over)await wait(3000);if(r===run&&phase==="ask")teach()}
@@ -133,7 +134,7 @@ const down=e=>{if(e.button)return;if(sv.calm){if(H)H.down=false;else{grab()}retu
 
 /* answer */
 function effect(c,b,quiet){if(c.x)return[UI.tx,1];if(c.h)return[UI.th,1];if(quiet&&c.o>0)return[UI.tq];if(c.p)return[UI.tp,1];if(c.r)return[UI.tr];if(c.k)return[UI.tk];if(c.l||c.o>1)return[UI.to2];if(c.o>0)return[UI.to];if(c.o<0)return[UI.tc,1];return[UI.tn,1]}
-async function choose(c,quiet){if(phase!=="ask")return;if(c.lock){toast(UI.lockT,1);S.bad();$("#vH").classList.add("hey");return}
+async function choose(c,quiet){if(phase!=="ask")return;if(c.lock){toast(C("lockT"),1);S.bad();$("#vH").classList.add("hey");return}
  const r=run,b=B();dark();coach();cls("lesson",0);setPhase("answer");sv.tut.say=1;if(c===b.s)sv.tut.quiet=1;S.tick();const c0=near(N);apply(N,c,b,clear,rushed);const q=quiet||c===b.s;$("#talk").className="wait";$("#hint").textContent="";$("#det").className="out";$("#line").className="out";const y=$("#you");y.textContent="";y.append(mk("small","",T(UI.you)+": "),q?"…":T(c.t));N.talk.push({b:q?["…","…"]:c.t});
  await wait(700);if(r!==run)return;$("#opts").textContent="";cls("bent",0);if(c.e){await wait(600);if(r===run)finish(ending(N,c.e));return}
  const base=c.a0&&!N.away?c.a0:c.a,sayit=rushed&&b.slow&&(c.o||0)>0?[b.slow[0]+" "+base[0],b.slow[1]+" "+base[1]]:base;N.talk.push({a:sayit,h:0});
@@ -174,7 +175,7 @@ function panel(k,from){back2=from||"";P=k;const p=$("#pan");freeze(1);cls("pan",
  if(k==="leave"){p.append(mk("p","s",T(UI.exitD)));const x=mk("div","exit");x.append(go("/juegos/",UI.gamesAll,"main"),go("/",UI.homeAll,"sec"));p.append(x)}
  if(k==="fresh"){p.append(mk("p","s",T(UI.freshD)));const x=mk("div","acts"),a=mk("button","main",T(UI.cont)),b=mk("button","sec",T(UI.freshY));a.onclick=()=>{closeP();resume()};b.onclick=()=>{closeP();anew()};x.append(a,b);p.append(x)}
  if(k==="pause"){it(UI.how,()=>panel("how","pause"));it(UI.log,()=>panel("log","pause"));it(UI.know,()=>panel("know","pause"));it(UI.replay,()=>panel("replay","pause"));it(UI.set,()=>panel("set","pause"));it(UI.quit,()=>{closeP();menu()},UI.saved);p.append(lst);const x=mk("div","exit");x.append(mk("h3","",T(UI.exit)),mk("p","s",T(UI.exitD)),go("/juegos/",UI.gamesAll,"sec"),go("/",UI.homeAll,"sec"));p.append(x)}
- if(k==="how"){const d=mk("div","how");UI.howL.forEach(h=>{const x=mk("div");x.append(mk("b","",T(h.t)),mk("span","",T(h.d)));d.append(x)});p.append(d)}
+ if(k==="how"){const d=mk("div","how");UI.howL.forEach(h=>{const x=mk("div");x.append(mk("b","",T(h.t)),mk("span","",T(sv.calm&&h===UI.howL[2]?UI.howHC:h.d)));d.append(x)});p.append(d)}
  if(k==="set"){const tg=(t,key,def,sm)=>it(t,()=>{sv[key]=(sv[key]==null?def:sv[key])?0:1;if(key==="snd"){if(S.on)S.start();else{if(S.c)S.c.suspend();vids.forEach(v=>v.muted=true)}}save();lang();panel("set",from)},sm,(sv[key]==null?def:sv[key])?UI.on:UI.off);tg(UI.snd,"snd",1,L?UI.voice:0);tg(UI.calm,"calm",0,UI.calmD);tg(UI.big,"big",0);it(UI.lang,()=>{flip();panel("set",from)});p.append(lst)}
  if(k==="log"){const d=mk("div","say");N.talk.forEach(t=>d.append(t.b?mk("p","b",T(t.b)):t.n?mk("p","s",T(t.n)):mk("p","a"+(t.h?" h":""),T(t.a))));p.append(d);setTimeout(()=>p.scrollTop=p.scrollHeight)}
  if(k==="know")p.append(mk("p","s",T(UI.treeD)),trees());
