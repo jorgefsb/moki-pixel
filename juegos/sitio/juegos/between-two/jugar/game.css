@@ -107,3 +107,12 @@ kbd{font:600 12px/1 var(--u);border:1px solid currentColor;border-radius:3px;pad
 #pics{transition:filter .7s,transform .9s var(--e)}.bent #pics{transform:rotate(-1.6deg) scale(1.06)}
 @media(max-aspect-ratio:1/1){#tick{bottom:38%}}
 #card.quick{animation-duration:1.6s}
+/* chapters: a verb of its own, and what you already said, in sight */
+#opts .pen{border-color:var(--lamp);color:#ffe3bb}#opts .pen span:before{content:"✎ ";color:var(--lamp)}
+#tray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}#tray[hidden]{display:none}#tray span{font:500 calc(14px*var(--k))/1.25 var(--u);padding:4px 10px;border:1px solid rgba(255,178,77,.55);border-radius:3px;color:#ffe3bb;background:rgba(24,18,22,.8)}#tray .off{text-decoration:line-through;opacity:.6}
+.anio{position:relative;max-width:560px;margin:12px 0}
+#card p{color:var(--dim);font-size:calc(18px*var(--k));max-width:30ch;text-align:center;margin-top:14px}#card p:empty{display:none}
+/* the smallest phones: the hint goes over the picture, never over her line, and the verbs shrink instead of colliding */
+@media(max-aspect-ratio:1/1) and (max-height:600px){#coach{top:72px}#goalT{display:none}}
+@media(max-width:350px){#verbs{gap:5px}#verbs button{padding-left:6px;padding-right:6px;font-size:13px;line-height:1.15;white-space:normal;min-width:0}}
+@media(max-height:480px){#arrive{gap:12px;padding:64px 20px 14px;overflow:auto;justify-content:safe center}#arrive .bub{max-width:640px}}
