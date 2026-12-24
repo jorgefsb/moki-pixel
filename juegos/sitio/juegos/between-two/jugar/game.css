@@ -101,7 +101,7 @@ kbd{font:600 12px/1 var(--u);border:1px solid currentColor;border-radius:3px;pad
 #near:before{content:"";position:absolute;left:0;right:0;top:6px;border-top:2px dotted rgba(247,239,227,.35)}#near i{width:14px;height:14px;top:0}
 @media(max-aspect-ratio:1/1){#goal{flex-direction:column;gap:3px}#goalT:not(:empty)~#duo>span:not(#near){display:inline}}
 @media(max-height:500px) and (min-aspect-ratio:1/1){#goal{justify-content:flex-end}#toast{top:84px}}
-@media(max-aspect-ratio:1/1) and (max-height:700px){#coach{top:33%}#toast{top:33%}}
+@media(max-aspect-ratio:1/1) and (max-height:700px){#coach{top:33%}#toast{top:98px}}
 @media(max-height:385px) and (min-aspect-ratio:1/1){#opts button{min-height:40px;padding:4px 12px}#det b{font-size:13px;white-space:nowrap}#opts button{font-size:14px;line-height:1.2}#opts{gap:4px}#line{font-size:calc(19px*var(--k));line-height:1.2}#verbs button{padding:4px 10px}}
 #tick{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;background:radial-gradient(closest-side,rgba(8,7,10,.55),transparent)}#tick[hidden]{display:none}#tick b{font:500 clamp(74px,15vw,170px)/1 Newsreader,serif;letter-spacing:-.03em;color:var(--ink);text-shadow:0 0 40px rgba(255,178,77,.45)}#tick span{font-size:clamp(18px,2.2vw,24px);color:var(--lamp);margin-top:6px}#tick.go b{animation:tk 1.7s var(--e) both}#tick.go span{animation:tk 1.7s .12s var(--e) both}@keyframes tk{0%{opacity:0;transform:translateY(26px)}22%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
 #pics{transition:filter .7s,transform .9s var(--e)}.bent #pics{transform:rotate(-1.6deg) scale(1.06)}

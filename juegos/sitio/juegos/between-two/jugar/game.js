@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==="button")e.type="button";return e};
 const store={get(){try{return JSON.parse(localStorage.getItem(GAME.key))||{}}catch(e){return{}}},set(v){try{localStorage.setItem(GAME.key,JSON.stringify(v))}catch(e){}}};
 const sv=Object.assign({k:[],y:[],e:[],n:0,tut:{},cur:null},store.get());
-let L=sv.lang!=null?sv.lang:!/[?&]lang=en/.test(location.search)?1:0;const T=a=>Array.isArray(a)?a[L]:a||"";
+let L=sv.lang!=null?sv.lang:!/[?&]lang=en/.test(location.search)?1:0;const T=a=>nick(Array.isArray(a)?a[L]:a||"");/* {joke}: the nickname she gave you, or nothing */const nick=s=>s.includes("{joke}")?(j=>j?s.replace("{joke}",j[L]):s.replace(/,? ?\{joke\}/,""))(N&&JOKE[N.joke]):s;const hears=b=>N.fun===b.id?FUN[b.id].h:b.h;
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches,G=$("#g"),cls=(c,on)=>G.classList.toggle(c,!!on);
 const save=()=>{sv.lang=L;store.set(sv)};
 
@@ -53,7 +53,7 @@ let N=null,run=0,phase="menu",clear=false,rushed=false,held=false,cur=[],skip=nu
 /* the game's own clock: it stands still while a panel is open, so a pause is really a pause */
 let fz=0,lost=0;const clk=()=>(fz||performance.now())-lost,freeze=on=>{const n=performance.now();if(on&&!fz)fz=n||1;else if(!on&&fz){lost+=n-fz;fz=0}};
 const wait=ms=>new Promise(r=>{let id,done=0;const end=()=>{if(done)return;done=1;clearTimeout(id);r()},to=clk()+(window.__fast?Math.min(ms,20):ms),go=()=>{const l=to-clk();if(!fz&&l<=1)end();else id=setTimeout(go,fz?80:l)};skip=end;go()});
-const B=()=>BEATS[N.i],off=()=>bent(N,B())&&!clear,setPhase=p=>{phase=p;["ask","look","hold"].forEach(c=>cls(c,c===p));cls("can",p==="ask"&&off()&&!held)};
+const AT=Object.fromEntries(BEATS.map(b=>[b.id,b.w])),B=()=>BEATS[N.i],off=()=>bent(N,B())&&!clear,setPhase=p=>{phase=p;["ask","look","hold"].forEach(c=>cls(c,c===p));cls("can",p==="ask"&&off()&&!held)};
 const SC=["#tick","#menu","#book","#arrive","#card","#talk","#end","#msg","#hud"];const only=(...a)=>{SC.forEach(s=>$(s).hidden=!a.includes(s));$("#toast").className="";G.classList.toggle("play",a.includes("#hud"));fit();if(!a.includes("#hud"))cam(0)};
 let toT;function toast(t,bad){const e=$("#toast");e.textContent=T(t);e.className="on"+(bad?" bad":"");clearTimeout(toT);toT=setTimeout(()=>e.className=bad?"bad":"",3400)}
 function hud(){const q=Math.min(1,(N.min-START)/(RIDE-START)),p=`calc(18px + (100% - 36px)*${q})`;$("#clk").textContent="23:"+String(N.min).padStart(2,"0");$("#rd").style.width=p;$("#car").style.left=p;$("#hud").classList.toggle("hot",N.min>=56);$("#goalT").textContent=M.up&&N.i?"":T(M.up?UI.goalS:UI.goal);$("#nY").textContent=T(UI.you);const c=near(N);$("#near").style.setProperty("--c",c);$("#near").classList.toggle("in",c>.9);$("#near").setAttribute("aria-label",T(c>.75?UI.near3:c>.35?UI.near2:UI.near1))}
@@ -74,7 +74,7 @@ function first(){run++;S.start();picks=[];warm(["rain","sit","i_listen","r_laugh
 function book(){run++;inter=null;S.start();cut();picks=[];pg=0;only("#book");show("album");setPhase("book");cls("bent",0);warm(["rain","i_listen","r_laugh","i_closed"]);page()}
 function page(){const p=BOOK[pg],b=$("#bo");b.textContent="";$("#bq").textContent=T(inter?(pg?UI.album2:UI.why):UI.album);p.o.forEach((o,i)=>{const x=mk("button","ph"),im=mk("img");im.src=`img/m${pg*2+i+1}.jpg`;im.alt="";x.append(im,mk("span","",T(o.t)));x.onclick=()=>{if(picks.length>pg)return;picks[pg]=i;[...b.children].forEach(c=>c.classList.add(c===x?"y":"n"));S.tone(330-pg*30,.6,.07,"triangle");const r=run;setTimeout(()=>{if(r!==run)return;pg++;pg<3?page():inter?inter():arrive()},window.__fast?20:1000)};b.append(x)})}
 function arrive(){const r=++run;setTimeout(morePics,400);only("#arrive");show("calle");setPhase("arrive");$("#arrive b").textContent=TEO.who;$("#arrive p").textContent=T(sv.tut.done?TEO.go2:TEO.go);$("#up").textContent=T(UI.up);S.car();$("#up").onclick=async()=>{if(r!==run)return;S.start();night()}}
-async function night(){const r=++run;N=newNight(picks,BOOK);N.snaps=[];if(!picks.length){N.w=["hide"];N.first=1;N.teo=0}sv.n++;N.nid=sv.n;save();only("#card");const c=$("#card");c.querySelector("small").textContent=(L?"Capítulo ":"Chapter ")+1;c.querySelector("h2").textContent=T(GAME.chapter);c.className="";void c.offsetWidth;c.className=N.first?"go quick":"go";show("pierde0");await wait(N.first?1100:1900);if(r!==run)return;beat()}
+async function night(){const r=++run;N=newNight(picks,BOOK);N.snaps=[];if(!picks.length){N.w=["hide"];N.first=1;N.teo=0}sv.n++;N.nid=sv.n;save();pickFun(N,FUN,AT);only("#card");const c=$("#card");c.querySelector("small").textContent=(L?"Capítulo ":"Chapter ")+1;c.querySelector("h2").textContent=T(GAME.chapter);c.className="";void c.offsetWidth;c.className=N.first?"go quick":"go";show("pierde0");await wait(N.first?1100:1900);if(r!==run)return;beat()}
 function resume(){S.start();N=JSON.parse(sv.cur);run++;$("#card").hidden=true;if(N.first&&!N.picks.length&&N.i>=2)why();else beat()}
 
 /* ---------- a moment ---------- */
@@ -90,11 +90,11 @@ async function beat(){const r=run;if(!N.snaps[N.i]){N.snaps[N.i]=1;const c=JSON.
  const b=B(),o=off();if(b.id==="end"){S.car();const l=mk("div","lights");G.append(l);setTimeout(()=>l.remove(),2700);warm(["e_phones","e_leaves","e_returns"])}
  await near4(b.id);await wait(1);if(r!==run)return;cls("bent",o);const t=play(b.id,{muf:o,end:()=>{if(r===run)idle()}});show(b.f);{const st=$("#st");st.style.transition="none";cam();void st.offsetWidth;st.style.transition=""}S.duck(1);tagline(b,o);$("#det").className="";
  await wait(t?Math.max(200,(t.a-.25)*1000):700);if(r!==run)return;
- const l=$("#line");if(o){l.className="out h";l.textContent=T(b.h);void l.offsetWidth;l.className="h";S.tone(92,2,.07,"triangle",58);await wait(t?(t.b-t.a)*1000+300:1500)}else{kar(l,T(b.t));let fast=false;skip=()=>fast=true;if(await follow(t,p=>{if(r!==run||fast)return false;lit(l,p)})===false&&r!==run)return;lit(l,1);await wait(350)}
- if(r!==run)return;S.duck(0);N.talk.push({a:o?b.h:b.t,h:o?1:0,id:b.id});setPhase("ask");paint();$("#talk").className="";teach();fuse()}
+ const l=$("#line");if(o){l.className="out h";l.textContent=T(hears(b));void l.offsetWidth;l.className="h";S.tone(92,2,.07,"triangle",58);await wait(t?(t.b-t.a)*1000+300:1500)}else{kar(l,T(b.t));let fast=false;skip=()=>fast=true;if(await follow(t,p=>{if(r!==run||fast)return false;lit(l,p)})===false&&r!==run)return;lit(l,1);await wait(350)}
+ if(r!==run)return;S.duck(0);N.talk.push({a:o?hears(b):b.t,h:o?1:0,id:b.id});setPhase("ask");paint();$("#talk").className="";teach();fuse()}
 const can=v=>!N.first||N.i>={vH:1,vL:4,vQ:3}[v];
 /* a line says whose version it is */
-function tagline(b,o,was){const d=$("#det");d.textContent="";if(o||!was)d.append(mk("span","",T(b.d)));else d.append(mk("s","",T(b.h)));if(o||was)d.append(mk("b",o?"mine":"hers",T(o?UI.heard:UI.said)))}
+function tagline(b,o,was){const d=$("#det");d.textContent="";if(o||!was)d.append(mk("span","",T(b.d)));else d.append(mk("s","",T(hears(b))));if(o||was)d.append(mk("b",o?"mine":"hers",T(o?UI.heard:UI.said)))}
 function coach(t,where){const c=$("#coach");c.hidden=!t;c.textContent=t?T(t):"";c.className=where||""}
 function teach(){const n=sv.tut;let t=null,w="";cls("lesson",0);["vL","vH","vQ"].forEach(v=>{const e=$("#"+v);e.classList.remove("hey");e.hidden=!can(v)||(v==="vH"&&!off())||(v==="vL"&&N.first&&!n.look&&off())});
  if(off()&&!n.hold){t=M.up||matchMedia("(pointer:coarse)").matches?UI.tHold:UI.tHoldK;w="eyes";if(N.first)cls("lesson",1);$("#vH").classList.add("hey")}
@@ -103,9 +103,9 @@ function teach(){const n=sv.tut;let t=null,w="";cls("lesson",0);["vL","vH","vQ"]
  else if(!n.look&&can("vL")&&!off()){t=UI.tLook;$("#vL").classList.add("hey")}
  else if(!n.quiet&&N.first&&N.i===3&&!N.looks){t=UI.tQuiet;$("#vQ").classList.add("hey")}
  coach(t,w)}
-function paint(all){const b=B(),o=off(),l=$("#line"),op=$("#opts");if(all||clear){l.className=o?"h":"";l.textContent=T(o?b.h:b.t)}tagline(b,o,clear&&bent(N,b));op.textContent="";op.className="";
+function paint(all){const b=B(),o=off(),l=$("#line"),op=$("#opts");if(all||clear){l.className=o?"h":"";l.textContent=T(o?hears(b):b.t)}tagline(b,o,clear&&bent(N,b));op.textContent="";op.className="";
  if(phase==="look"){cur=[];if(M.up||M.side)LOOK[b.id].forEach(id=>{const x=mk("button","spot",T(SPOTS[id].n));x.onclick=()=>peek(id);op.append(x)})}
- else{cur=options(N,b,clear,BOOK,SEEN);if(cur.length>3)op.className="four";cur.forEach((c,i)=>{const x=mk("button",c.lock?"lock":c.s||(clear&&bent(N,b))?"seen":""),s=mk("span","",T(c.lock?UI.lock:c.t));x.append(mk("kbd","",i+1));if(c.lock){const k=mk("i","lk");x.append(k)}x.append(s);x.onclick=()=>choose(c);if(c.lock)x.setAttribute("aria-label",T(UI.lockT));op.append(x)})}
+ else{cur=options(N,b,clear,BOOK,SEEN,FUN);if(cur.length>3)op.className="four";cur.forEach((c,i)=>{const x=mk("button",c.lock?"lock":c.s||(clear&&bent(N,b))?"seen":""),s=mk("span","",T(c.lock?UI.lock:c.t));x.append(mk("kbd","",i+1));if(c.lock){const k=mk("i","lk");x.append(k)}x.append(s);x.onclick=()=>choose(c);if(c.lock)x.setAttribute("aria-label",T(UI.lockT));op.append(x)})}
  $("#vL span").textContent=T(phase==="look"?UI.back:UI.look);$("#vL").classList.toggle("on",phase==="look");$("#vH").style.visibility=held||phase==="look"?"hidden":"";$("#vQ").style.visibility=phase==="look"?"hidden":""}
 function dark(){clearTimeout(fuseT);const f=$("#fuse");f.style.transition="none";f.style.transform="scaleX(0)"}
 function fuse(){dark();if(fz||sv.calm||window.__fast||N.first)return;const n=($("#line").textContent+" "+cur.map(c=>T(c.t)).join(" ")).split(" ").length,ms=Math.max(16000,8000+n*330)*(sv.n<2?1.5:1),f=$("#fuse"),r=run;f.style.transform="scaleX(1)";void f.offsetWidth;f.style.transition=`transform ${ms}ms linear`;f.style.transform="scaleX(0)";fuseT=setTimeout(()=>{if(r===run&&phase==="ask"){toast(UI.slow,1);choose(B().s,1)}},ms)}
@@ -144,21 +144,24 @@ async function choose(c,quiet){if(phase!=="ask")return;if(c.lock){toast(UI.lockT
 async function away(r){const p=AWAY[B().id];if(!p||still)return;setPhase("cut");cut();show(p[0]);const st=$("#st");st.style.transition="none";cam(p[1],p[2],p[3]);void st.offsetWidth;st.style.transition="transform 3.2s linear";cam(p[1]+.05,p[2],p[3]*1.08);
  const k=$("#tick");k.hidden=false;k.className="";void k.offsetWidth;k.className="go";const m=RIDE-N.min;k.querySelector("b").textContent="23:"+N.min;k.querySelector("span").textContent=m<1?T(UI.here):m===1?T(UI.left1):T(UI.left).replace("#",m);hud();if(m<2)S.car();else S.tick();await wait(1700);st.style.transition="";k.hidden=true}
 
-function why(){const r=run;picks=[];pg=0;cut();only("#book");show("album");setPhase("book");S.muff(true);inter=()=>{if(r!==run)return;inter=null;S.muff(false);N.picks=picks;N.w=picks.map((c,i)=>BOOK[i].o[c].w);only("#hud","#talk");beat()};page()}
+function why(){const r=run;picks=[];pg=0;cut();only("#book");show("album");setPhase("book");S.muff(true);inter=()=>{if(r!==run)return;inter=null;S.muff(false);N.picks=picks;N.w=picks.map((c,i)=>BOOK[i].o[c].w);pickFun(N,FUN,AT);only("#hud","#talk");beat()};page()}
 
 /* the friend who writes at the wrong time */
 function buzz(r){return new Promise(done=>{setPhase("buzz");$("#toast").className="";$("#talk").className="wait";const m=$("#msg");m.hidden=false;m.textContent="";const d=mk("div"),h=mk("b","",TEO.who),p=mk("span","","•••");d.append(h,p);const n=mk("nav"),end=async(t,bad)=>{toast(t,bad);await wait(bad?3600:700);if(r===run)m.hidden=true;done()};S.tone(74,.25,.25,"square",70);setTimeout(()=>S.tone(74,.25,.25,"square",70),330);
  const a=mk("button","",T(TEO.read)),b=mk("button","",T(TEO.leave));a.onclick=()=>{N.teo=1;N.away++;const t=TEO.tip[N.nid%2];p.textContent=T(t);n.remove();N.talk.push({n:["Teo: "+t[0],"Teo: "+t[1]]});end(TEO.r1,1)};b.onclick=()=>{N.teo=0;n.remove();end(TEO.r0)};n.append(a,b);m.append(d,n)})}
 
 /* ---------- how it ended ---------- */
-async function finish(k){const r=run;setPhase("out");E={...ENDS[k],key:k};sv.k=[...new Set([...sv.k,...N.k])];sv.y=[...new Set([...sv.y,...N.learned])];sv.e=[...new Set([...sv.e,k])];sv.cur=null;sv.tut.done=1;sv.last=JSON.stringify(N);save();
+/* what the next chapter gets to know about this night */
+function carry(k){return{v:1,w:[...N.w],picks:[...N.picks],ends:{1:k},near:Math.max(-3,Math.min(6,N.o-N.h)),know:[...sv.k],joke:N.joke||"misterio",heard:(N.heard||[]).slice(-3),prom:[],teo:N.teo===1?-1:N.teo===0?1:0,past:{picks:[...N.picks],c1:{e:k}}}}
+async function finish(k){const r=run;setPhase("out");E={...ENDS[k],key:k};sv.k=[...new Set([...sv.k,...N.k])];sv.y=[...new Set([...sv.y,...N.learned])];sv.e=[...new Set([...sv.e,k])];sv.cur=null;sv.tut.done=1;sv.carry=carry(k);sv.last=JSON.stringify(N);save();
  const c=E.win?(k==="turn"?"e_returns":"e_phones"):"e_leaves",l=$("#line");E.win?S.win():S.lose();const t=play(c,{});if(!t){cut();show(E.win?"gana":"pierde")}else show(k==="turn"?"risa":E.win?"gana":"pierde");
  const first=E.pre||E.a;if(first){if(t&&t.b){S.duck(1);await wait((t.a-.2)*1000)}else await wait(t?5200:900);if(r!==run)return;kar(l,T(first));lit(l,1);await wait(3300);S.duck(0);if(E.pre){if(r!==run)return;l.className="out";await wait(400);kar(l,T(E.a));lit(l,1);await wait(4600)}}else await wait(t?5600:2600);
  if(r!==run)return;setPhase("end");only("#end");$("#end").scrollTop=0;finale();$("#a1").focus({preventScroll:true})}
 function bub(m){const d=mk("div","bub");d.append(mk("b","",m.who+", "+T(m.at)),mk("span","",T(m.t)));return d}
 function finale(){const e=$("#end"),add=(...a)=>{e.append(...a);return a[0]};e.textContent="";add(mk("h2","",T(E.t)),mk("p","why",T(E.w)),bub(LATER[E.key]));const ac=mk("div","acts"),a1=mk("button","main",T(UI.retry)),a2=mk("button","sec",T(UI.again));a1.id="a1";a1.onclick=()=>{picks=N.picks;night()};a2.onclick=book;ac.append(a1,a2);add(ac);const wy=mk("p","ways");wy.append(go(GAME.page,UI.seen),go("/juegos/",UI.others));add(wy);
  const s=mk("section");s.append(mk("h3","",T(UI.map)+`. ${sv.e.length} ${T(UI.of)} ${Object.keys(ENDS).length} ${T(UI.ends)}`),mk("p","s",T(UI.mapD)),map());add(s);
- const q=mk("section");q.append(mk("h3","",T(UI.cmp)));if(N.log.length){const c=mk("div","cmp");N.log.forEach(o=>{const b=BEATS.find(x=>x.id===o.id),d=mk("div",o.cleared?"c":"");d.append(mk("p","h",T(b.h)));d.append(o.cleared?mk("p","",T(b.t)):mk("p","z",T(UI.never)));c.append(d)});q.append(c)}else q.append(mk("p","s",T(UI.clean)));add(q);
+ const q=mk("section");q.append(mk("h3","",T(UI.cmp)));if(N.log.length){const c=mk("div","cmp");N.log.forEach(o=>{const b=BEATS.find(x=>x.id===o.id),d=mk("div",o.cleared?"c":"");d.append(mk("p","h",T(o.fun?FUN[b.id].h:b.h)));d.append(o.cleared?mk("p","",T(b.t)):mk("p","z",T(UI.never)));c.append(d)});q.append(c)}else q.append(mk("p","s",T(UI.clean)));add(q);
+ const hz=(N.heard||[]).slice(-2);if(hz.length){const z=mk("section"),c=mk("div","cmp hers2");hz.forEach(o=>{const x=mk("div","c");x.append(mk("p","h",T(o.y)),mk("p","",T(o.s)));c.append(x)});z.append(mk("h3","",T(UI.cmp2)),mk("p","s",T(UI.cmp2D)),c);add(z)}
  const t=mk("section");t.append(mk("h3","",T(UI.know)),trees(),mk("p","s",T(UI.next)));add(t);const m=mk("section"),q2=mk("div","acts"),b=mk("button","main",T(UI.again)),b2=mk("button","sec",T(UI.quit));b.onclick=book;b2.onclick=menu;q2.append(b,b2,go(GAME.page,UI.seen,"sec"),go("/juegos/",UI.others,"sec"));m.append(mk("h3","",T(UI.then)),q2);add(m)}
 function map(){const m=mk("div");m.id="map";BEATS.forEach((b,i)=>{const p=N.path.find(x=>x.id===b.id),x=mk("button",p?p.g>0?"g":p.g<0?"b":"":"no");x.append(mk("i"),mk("u"),mk("u"));x.setAttribute("aria-label",`${i+1}. ${T(b.d)}`);x.title=T(b.d);if(p&&N.snaps[i])x.onclick=()=>rewind(i);else x.disabled=true;m.append(x)});return m}
 function rewind(i){const s=N.snaps.slice(0,i+1);const n=JSON.parse(s[i]);n.snaps=s;N=n;closeP();run++;S.start();beat()}
