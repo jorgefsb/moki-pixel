@@ -234,3 +234,16 @@ main [id]{scroll-margin-top:84px}#juegos{scroll-margin-top:52px}.entrada .eti{di
 .acto blockquote{margin:20px 0 6px;width:fit-content;max-width:min(30em,94%);background:var(--nar);color:var(--tinta);border-radius:20px 20px 20px 5px;padding:14px 20px 12px}.acto blockquote p{margin:0;font:700 21px/28px Outfit,sans-serif}.acto cite{font:500 15px/22px Inter,sans-serif;display:block;margin-top:4px}
 .acto .apre{border-left:3px solid var(--amb);padding-left:16px;margin-top:20px;color:var(--papel)}.acto .apre b{display:block;color:var(--amb);font-weight:600;font-size:16px;line-height:24px}
 @media(max-width:820px){.acto{grid-template-columns:1fr;padding:34px 0}.fo{order:-1}}
+
+/* Cambio de idioma */
+.idioma{flex:none;min-width:44px;font-size:15px;font-weight:600;line-height:44px;text-align:center;color:var(--papel);text-decoration:none;border-radius:99px}.idioma:hover{color:var(--nar)}
+
+[lang=en] .tira a>figure figcaption::after{content:"Play"}[lang=en] .salida .o::before{content:"You heard: "}[lang=en] .salida .d::before{content:"She said: "}
+@media(max-width:360px){.top{gap:6px}.idioma{min-width:36px}.bot.mini{padding-inline:12px}}
+
+/* Lo que viene */
+.pronto{display:inline-block;padding:4px 14px;border:1px solid var(--amb);border-radius:99px;color:var(--amb);font:600 15px/24px Outfit,sans-serif}
+.carta.prox{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:12px}.carta.prox .foto img{aspect-ratio:16/9;object-position:50% 50%}.carta.prox h3{margin-top:12px}.carta.prox small,.lam figcaption{display:block;margin-top:12px;font-size:15px;line-height:22px;color:var(--sec)}
+.lam h1{margin-top:14px}.lam figure{margin:28px 0 0}.lam figure img{display:block;width:100%;height:auto;border-radius:var(--r)}
+.hist.horas li{padding:18px 0;align-items:start}.hist.horas h3{font-size:21px}
+@media(max-width:820px){.carta.prox{grid-template-columns:minmax(0,1fr);gap:0}.carta.prox .pronto{margin-top:18px}}

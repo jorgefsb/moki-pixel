@@ -12,6 +12,8 @@
     { "pattern": "moki.jorgesuarez.com.mx/juegos/between-two/*", "zone_name": "jorgesuarez.com.mx" },
     { "pattern": "moki.jorgesuarez.com.mx/juegos/moki-jump", "zone_name": "jorgesuarez.com.mx" },
     { "pattern": "moki.jorgesuarez.com.mx/juegos/moki-jump/*", "zone_name": "jorgesuarez.com.mx" },
+    { "pattern": "moki.jorgesuarez.com.mx/juegos/la-lampara", "zone_name": "jorgesuarez.com.mx" },
+    { "pattern": "moki.jorgesuarez.com.mx/juegos/la-lampara/*", "zone_name": "jorgesuarez.com.mx" },
     // El menú de todo el sitio: el Worker lee el original y sólo le suma las páginas de juegos.
     { "pattern": "moki.jorgesuarez.com.mx/menu.json", "zone_name": "jorgesuarez.com.mx" }
   ],

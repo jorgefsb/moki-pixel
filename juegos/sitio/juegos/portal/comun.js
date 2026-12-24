@@ -16,3 +16,5 @@ document.querySelectorAll('[data-pausa]').forEach(b=>{const v=document.querySele
 // En celular, el botón de jugar sigue a la mano cuando el de arriba ya no se ve.
 const pega=document.querySelector('.pega');if(pega){const ve=new Set(),o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?ve.add(e.target):ve.delete(e.target));pega.classList.toggle('va',!ve.size)});document.querySelectorAll('main .bot.p,footer').forEach(x=>x!==pega&&o.observe(x))}
 })();
+// El idioma que escoges se recuerda, y es el mismo de la portada.
+document.querySelectorAll('[data-idioma]').forEach(a=>{const pon=()=>{try{localStorage.setItem('moki-language',a.dataset.idioma)}catch(e){}a.href=a.pathname+location.search+location.hash};a.addEventListener('click',pon);a.addEventListener('auxclick',pon)});
