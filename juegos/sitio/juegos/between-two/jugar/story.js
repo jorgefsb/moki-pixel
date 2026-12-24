@@ -19,7 +19,7 @@ const BOOK=[
   {w:"judge",t:["They gave you a list of everything that was wrong with you.","Te dio una lista de todo lo que estaba mal contigo."],say:["Someone once wrote me a list of what was wrong with me. I know it by heart.","Alguien me escribió una lista de lo que estaba mal conmigo. Me la sé de memoria."],re:["Don't tell me the list. I'll make my own.","No me la digas. Yo hago la mía."]}]}];
 
 /* o = how open she ends up, h = hurt, r = you gave something real, k = something you learned about her, p = you held on too tight */
-const BEATS=[
+let BEATS=[
  {id:"rain",w:"judge",f:"base",hf:"seria",d:["She was already smiling before she finished the sentence.","Ya venía sonriendo antes de terminar la frase."],
   t:["You've been staring at that speaker for five minutes. Is it that good, or are you hiding from the party?","Llevas cinco minutos viendo esa bocina. ¿Tan buena está, o te estás escondiendo de la fiesta?"],
   h:["Five minutes alone with a speaker. Nobody to talk to?","Cinco minutos a solas con una bocina. ¿No tienes con quién hablar?"],
@@ -71,10 +71,10 @@ const BEATS=[
   t:["That's me down there.","Ese de abajo es el mío."],
   h:["Well. That's it, then.","Bueno. Pues ya fue todo."],
   ho:[{t:["Goodbye, Salomé.","Adiós, Salomé."],e:"bye"},{t:["Stay. Five more minutes.","Quédate. Cinco minutos más."],p:1,e:"stay"}],
-  to:[{t:["I'd like to hear the rain one again. With you.","Me gustaría volver a oír la de la lluvia. Contigo."],q:["I'd like to hear what was on that speaker again. With you.","Me gustaría volver a oír lo de esa bocina. Contigo."],o:1,e:"ask"},{t:["Go. Tell me tomorrow if it lied.","Ve. Mañana me cuentas si mintió."],o:1,e:"free",z:["Go already.","Ya vete."]},{t:["Stay. Five more minutes.","Quédate. Cinco minutos más."],p:1,e:"stay"}],
+  to:[{t:["I'd like to hear the rain one again. With you.","Me gustaría volver a oír la de la lluvia. Contigo."],q:["I'd like to hear what was on that speaker again. With you.","Me gustaría volver a oír lo de esa bocina. Contigo."],o:1,e:"ask"},{t:["Go. Text me when you get home.","Ve. Me avisas cuando llegues."],o:1,e:"free",z:["Go already.","Ya vete."]},{t:["Stay. Five more minutes.","Quédate. Cinco minutos más."],p:1,e:"stay"}],
   s:{e:"quiet"}}];
 /* once a night the noise downstairs eats a word, and what you hear makes no sense at all. Answering it seriously is the joke */
-const FUN={
+let FUN={
  sit:{h:["Sit, it's only a little upset. So who are you when nobody needs anything from you?","Siéntate, nomás está tantito enojado. ¿Y quién eres cuando nadie te está pidiendo nada?"],
   ho:[{t:["Who's upset? The wall?","¿Quién está enojado? ¿La barda?"],a:["Wet. The wall is wet. Although, now that you mention it.","Mojado. Está mojado. Aunque, ahora que lo dices."],f:"risa",o:1,y:1},{t:["I'll sit down carefully, then.","Entonces me siento con cuidado."],a:["It's a wall. It forgives.","Es una barda. Perdona."],f:"risa"}]},
  ride:{h:["My ride says ten minotaurs. They always lie. Could be six, could be twenty.","La app dice que diez mininos. Siempre mienten. Pueden ser seis, pueden ser veinte."],
@@ -83,9 +83,9 @@ const FUN={
   ho:[{t:["When is the funeral?","¿Cuándo es el entierro?"],a:["For the drive? You know what? It should have one.","¿Del disco? ¿Sabes qué? Sí se merece uno."],f:"risa",o:1,l:1,y:1},{t:["How old was he?","¿Cuántos años tenía?"],a:["The drive? Eleven months. It had my whole year in it.","¿El disco? Once meses. Traía todo mi año."],f:"risa",o:1,l:1,y:1}]},
  city:{h:["You do this thing. When it gets real, you look for the kitty.","Tienes una maña. Cuando la cosa se pone seria, volteas a ver a la Trinidad."],
   ho:[{t:["There's a kitty?","¿Quién es Trinidad?"],a:["City. The city. And there, you just looked.","Ciudad. La ciudad. Y mira, ya volteaste."],f:"risa",o:1,y:1},{t:["I'd recognize it anywhere.","Yo la conozco."],a:["No, you wouldn't. The city. The one you're looking at.","No es cierto. La ciudad. La que estás viendo."],f:"risa",y:1}]}};
-const JOKE={bocinas:["speaker expert","especialista en bocinas"],escondite:["hiding colleague","colega de escondite"],lluvia:["tin-roof ears","oído de lámina"],rincon:["corner detective","detective de rincones"],misterio:["mystery","misterio"]};
-const FACTS={cable:["The cable belongs to the drive that died.","El cable es del disco que se murió."],rain:["She recorded the rain in the speaker.","Ella grabó la lluvia de la bocina."],hides:["She goes to parties and hides on the roof.","Va a las fiestas y se esconde en la azotea."],twenty:["She wanted it to be twenty minutes.","Quería que fueran veinte minutos."],kitchen:["Her grandmother's kitchen was on that drive.","En ese disco estaba la cocina de su abuela."],quiet:["She'd rather have quiet than advice.","Prefiere silencio a consejos."],phones:["The headphones are for keeping people out.","Los audífonos son para que nadie le hable."]};
-const ENDS={
+const JOKE={bocinas:["speaker expert","especialista en bocinas"],escondite:["hiding buddy","colega de escondite"],lluvia:["tin-roof ears","oído de lámina"],rincon:["corner detective","detective de rincones"],misterio:["mystery","misterio"]};
+let FACTS={cable:["The cable belongs to the drive that died.","El cable es del disco que se murió."],rain:["She recorded the rain in the speaker.","Ella grabó la lluvia de la bocina."],hides:["She goes to parties and hides on the roof.","Va a las fiestas y se esconde en la azotea."],twenty:["She wanted it to be twenty minutes.","Quería que fueran veinte minutos."],kitchen:["Her grandmother's kitchen was on that drive.","En ese disco estaba la cocina de su abuela."],quiet:["She'd rather have quiet than advice.","Prefiere silencio a consejos."],phones:["The headphones are for keeping people out.","Los audífonos son para que nadie le hable."]};
+let ENDS={
  bus:{win:1,t:["She let the ride go","Dejó ir el carro"],pre:["Here. This is the one that survived.","Toma. Esta es la que sobrevivió."],a:["Tomorrow at five I'm recording that bus again. Someone has to hold the microphone.","Mañana a las cinco grabo otra vez ese camión. Alguien tiene que detener el micrófono."],w:["You asked what she lost. Nobody else did.","Le preguntaste qué había perdido. Nadie más lo hizo."]},
  phones:{win:1,t:["She let the ride go","Dejó ir el carro"],a:["Here. This is the one that survived.","Toma. Esta es la que sobrevivió."],w:["The headphones are for keeping people out. She handed them to you.","Los audífonos son para que nadie le hable. Te los dio a ti."]},
  turn:{win:1,t:["She came back","Se regresó"],a:["You were supposed to ask me. Thursday. Bring ears.","Se supone que me ibas a preguntar. El jueves. Trae oídos."],w:["You gave up on it before she did.","Tú te rendiste antes que ella."]},
@@ -96,7 +96,7 @@ const ENDS={
  nice:{t:["She took the ride","Se fue en el carro"],w:["It was a nice chat. She has had a lot of those.","Fue una plática agradable. Ha tenido muchas."]},
  gone:{t:["She took the ride","Se fue en el carro"],w:["You drifted off so often she stopped waiting for you.","Te fuiste tantas veces a pensar que dejó de esperarte."]}};
 /* where you can look: x,y in % of the picture; img = close-up; away = looking at it is looking away from her */
-const SPOTS={
+let SPOTS={
  bulb:{x:11,y:19,n:["The bulb","El foco"],t:["It jumps with the bass. Downstairs they are still dancing.","Brinca con los bajos. Allá abajo siguen bailando."]},
  speaker:{x:32,y:48,img:"azotea",n:["The speaker","La bocina"],t:["A small old speaker on the wall. It isn't playing music. It's rain.","Una bocina vieja en la barda. No está tocando música. Es lluvia."]},
  phones:{x:54,y:72,n:["Her headphones","Sus audífonos"],t:["Around her neck. They are not plugged into anything.","Colgados del cuello. No están conectados a nada."]},
@@ -107,11 +107,11 @@ const SPOTS={
  city:{x:86,y:26,away:1,n:["The city","La ciudad"],t:["The city. Easier to look at than her.","La ciudad. Es más fácil verla que verla a ella."]}};
 SPOTS.stairs.img="pierde0";
 /* framing of each moment: x, y, zoom. AWAY: what you see while a minute goes by before it */
-const FRAME={sit:[.51,.4,1.12],ride:[.53,.5,1.1],loss:[.52,.5,1.18],city:[.51,.37,1.34],give:[.51,.42,1.18]};
-const AWAY={sit:["azotea",.33,.5,1.9],ride:["pierde0",.62,.3,1.9],loss:["manos",.54,.84,2.2],city:["pierde0",.12,.2,2],give:["azotea",.62,.62,1.6],end:["calle",.42,.45,1.35]};
-const LOOK={rain:["bulb","speaker","city"],sit:["phones","bulb","city"],ride:["phone","city"],loss:["cable","phone","city"],city:["phones","city"],give:["phones","cable","city"],end:["stairs","car"]};
+let FRAME={sit:[.51,.4,1.12],ride:[.53,.5,1.1],loss:[.52,.5,1.18],city:[.51,.37,1.34],give:[.51,.42,1.18]};
+let AWAY={sit:["azotea",.33,.5,1.9],ride:["pierde0",.62,.3,1.9],loss:["manos",.54,.84,2.2],city:["pierde0",.12,.2,2],give:["azotea",.62,.62,1.6],end:["calle",.42,.45,1.35]};
+let LOOK={rain:["bulb","speaker","city"],sit:["phones","bulb","city"],ride:["phone","city"],loss:["cable","phone","city"],city:["phones","city"],give:["phones","cable","city"],end:["stairs","car"]};
 /* noticing something opens an answer you didn't have */
-const SEEN={
+let SEEN={
  rain:{s:"bulb",t:["You found the only quiet corner.","Encontraste el único rincón callado."],a:["Took me an hour. Don't tell anyone. I'm Salomé.","Me tardé una hora. No le digas a nadie. Soy Salomé."],f:"risa",o:1,k:"hides",j:"rincon"},
  sit:{s:"phones",t:["Your headphones aren't plugged in.","Tus audífonos no están conectados."],a:["You're the first one to notice. They're so nobody talks to me.","Nadie se había dado cuenta. Son para que nadie me hable."],f:"risa",o:1,k:"phones"},
  ride:{s:"phone",t:["It buzzed three times and you didn't turn it over.","Vibró tres veces y no lo volteaste."],a:["It was a bad day. Ask me in a minute.","Fue un mal día. Pregúntame en un minuto."],f:"ciudad",o:1,k:"twenty"},
@@ -127,7 +127,7 @@ const TEO={who:"Teo",
  read:["Read it in front of her","Leerlo frente a ella"],leave:["Leave it in your pocket","Dejarlo guardado"],
  r1:["She waited for you to finish reading.","Esperó a que acabaras de leer."],r0:["She saw you let it buzz.","Vio que lo dejaste vibrar."]};
 /* a day later: what that night left behind */
-const LATER={
+let LATER={
  bus:{who:"Salomé",at:["Thursday, 4:31 AM","jueves, 4:31 AM"],t:["Corner of the bakery, {joke}. The bus won't wait. I might.","La esquina de la panadería, {joke}. El camión no espera. Yo a lo mejor sí."]},
  phones:{who:"Salomé",at:["Thursday, 7:10 PM","jueves, 7:10 PM"],t:["Track 9 has no name, {joke}. Tell me what you hear and I'll write it down.","La pista 9 no tiene nombre, {joke}. Dime qué oyes y se lo pongo."]},
  turn:{who:"Salomé",at:["Thursday, 6:02 PM","jueves, 6:02 PM"],t:["Still Thursday where you are, {joke}? Come down.","¿Allá también es jueves, {joke}? Baja."]},
@@ -138,7 +138,7 @@ const LATER={
  nice:{who:"Teo",at:["Thursday, 11:20 AM","jueves, 11:20 AM"],t:["I asked about you. She said: who? And then: oh, yes, nice.","Le pregunté por ti. Dijo: ¿quién? Y luego: ah, sí, amable."]},
  gone:{who:"Teo",at:["Thursday, 11:20 AM","jueves, 11:20 AM"],t:["She asked if you were okay. I told her you do that.","Me preguntó si estabas bien. Le dije que así te vas a veces."]}};
 const CHAPTERS=[{i:"azotea",t:["One night","Una noche"],d:["Seven moments on a roof before her ride comes.","Siete momentos en una azotea antes de que llegue su carro."]},{i:"audifonos",t:["Thursday","El jueves"],d:["Record the five o'clock bus. Someone is late.","Grabar el camión de las cinco. Alguien llega tarde."]},{i:"m2",t:["The kitchen","La cocina"],d:["You meet her family and fix something that wasn't yours.","Conoces a su familia y arreglas algo que no era tuyo."]},{i:"m3",t:["The silence","El silencio"],d:["The first fight, from both sides.","El primer pleito, desde los dos lados."]},{i:"calle",t:["Staying","Quedarse"],d:["A job far away. Ask her to stay, let her go, or go with her.","Un trabajo lejos. Pedir, soltar o irse también."]}];
-const SHORT={leave:["You hear goodbyes","Oyes despedidas"],judge:["You hear verdicts","Oyes sentencias"],hide:["You hear interrogations","Oyes interrogatorios"],fix:["You hear requests","Oyes encargos"],rain:["She recorded the rain","Grabó la lluvia"],hides:["She hides at parties","Se esconde en las fiestas"],twenty:["She wanted twenty minutes","Quería veinte minutos"],kitchen:["Her grandmother's kitchen","La cocina de su abuela"],quiet:["Quiet over advice","Silencio, no consejos"],phones:["Headphones, no music","Audífonos sin música"],cable:["The cable from the drive","El cable del disco"]};
+let SHORT={leave:["You hear goodbyes","Oyes despedidas"],judge:["You hear verdicts","Oyes sentencias"],hide:["You hear interrogations","Oyes interrogatorios"],fix:["You hear requests","Oyes encargos"],rain:["She recorded the rain","Grabó la lluvia"],hides:["She hides at parties","Se esconde en las fiestas"],twenty:["She wanted twenty minutes","Quería veinte minutos"],kitchen:["Her grandmother's kitchen","La cocina de su abuela"],quiet:["Quiet over advice","Silencio, no consejos"],phones:["Headphones, no music","Audífonos sin música"],cable:["The cable from the drive","El cable del disco"]};
 const UI={left:["# minutes left","Faltan # minutos"],left1:["1 minute left","Falta 1 minuto"],here:["Her ride is here","Ya llegó su carro"],
  cont:["Continue","Continuar"],neu:["New night","Noche nueva"],chap:["Chapters","Capítulos"],know:["What you know","Lo que sabes"],set:["Settings","Ajustes"],
  tag:["She says one thing. You hear another. Her ride comes in eight minutes.","Ella dice una cosa. Tú oyes otra. Su carro llega en ocho minutos."],play1:["Play","Jugar"],how:["How to play","Cómo se juega"],
@@ -165,7 +165,7 @@ const UI={left:["# minutes left","Faltan # minutos"],left1:["1 minute left","Fal
  big:["Large text","Texto grande"],calm:["No rush","Sin prisa"],calmD:["No timers. One tap is enough to hear her right.","Sin límite de tiempo. Con un toque basta para oír bien."],snd:["Sound","Sonido"],lang:["Español","English"],on:["On","Sí"],off:["Off","No"],
  voice:["Her voice is in English.","Su voz está en inglés, con texto en español."],
  you:["You","Tú"],her:["Salomé","Salomé"],fog:["Not yet","Todavía no"],treeD:["It fills in with what you notice and what you say.","Se destapa con lo que notas y lo que dices."],
- map:["Your night","Tu noche"],mapD:["Tap a moment to live it again.","Toca un momento para volver a vivirlo."],cmp2:["What you said and what she heard","Lo que dijiste y lo que ella oyó"],cmp2D:["She mishears too. You just couldn't see it.","Ella también oye mal. Nada más que tú no lo veías."],cmp:["What you heard and what she said","Lo que oíste y lo que dijo"],never:["You never found out what she said.","Nunca supiste qué dijo."],clean:["Tonight you heard all of it.","Esta noche la oíste completa."],
+ map:["Your night","Tu noche"],mapD:["Tap a moment to live it again.","Toca un momento para volver a vivirlo."],retryC:["Try this night again","Volver a intentar esta noche"],nextC:["Next chapter: #","Siguiente capítulo: #"],cmp2:["What you said and what she heard","Lo que dijiste y lo que ella oyó"],cmp2D:["She mishears too. You just couldn't see it.","Ella también oye mal. Nada más que tú no lo veías."],cmp:["What you heard and what she said","Lo que oíste y lo que dijo"],never:["You never found out what she said.","Nunca supiste qué dijo."],clean:["Tonight you heard all of it.","Esta noche la oíste completa."],
  ends:["endings","finales"],of:["of","de"],again:["Another night, other photos","Otra noche, otras fotos"],retry:["Same photos, one more try","Las mismas fotos, otro intento"],next:["Chapter 2 comes later.","El capítulo 2 viene después."],soon:["Coming later","Viene después"],play:["Play","Jugar"],best:["Endings found","Finales encontrados"],
  fic:["Salomé and everyone else here are fictional. The images and voice were made with AI.","Salomé y todo lo de aquí es inventado. Las imágenes y la voz se hicieron con IA."],by:["A Moki Studio game","Un juego de Moki Studio"]};
 if(typeof module!=="undefined")module.exports={GAME,W,FUN,JOKE,BOOK,BEATS,FACTS,ENDS,SPOTS,LOOK,SEEN,TEO,LATER,CHAPTERS,SHORT,UI};

@@ -1,6 +1,6 @@
 "use strict";
 /* Between Two: the rules, with no page attached. The game and the test players share this file. */
-const START=50,RIDE=58;
+let START=50,RIDE=58;
 function newNight(picks,book){return{w:picks.map((c,i)=>book[i].o[c].w),picks,i:0,min:START,o:0,h:0,r:0,l:0,x:0,p:0,breaths:0,away:0,stare:0,looks:0,seen:[],k:[],log:[],learned:[],talk:[],path:[],teo:null,joke:null,heard:[],fun:null}}
 function bent(n,b){return n.w.includes(b.w)||n.fun===b.id}
 /* the nonsense mishearing: one a night, on a moment your own past leaves alone */
