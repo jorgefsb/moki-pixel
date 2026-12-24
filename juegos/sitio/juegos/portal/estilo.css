@@ -176,12 +176,12 @@ footer{padding-bottom:110px}}
 .papel+.cine{padding-top:clamp(48px,7vw,88px)}
 
 /* pasada 3 */
-.hist li{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) minmax(0,540px);padding:30px 0;align-items:center}.hist li.solo{grid-template-columns:minmax(0,8.5em) minmax(0,1fr);padding:22px 0}.hist .t{align-self:start}.hist li>div{align-self:start}
-.hist h3{font-size:clamp(22px,2vw,27px);line-height:1.2;margin-bottom:6px}.hist img,.hist video{max-height:none;aspect-ratio:16/10;border-radius:var(--r);object-fit:cover}.hist img{object-position:30% 100%}.hist video{aspect-ratio:16/9}
+.hist li{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) minmax(0,540px);padding:30px 0;align-items:center}.hist li.sinfoto{grid-template-columns:minmax(0,8.5em) minmax(0,1fr);padding:22px 0}.hist .t{align-self:start}.hist li>div{align-self:start}
+.hist img[src*="b2-seis"]{aspect-ratio:16/11;object-position:50% 0}.hist h3{font-size:clamp(22px,2vw,27px);line-height:1.2;margin-bottom:6px}.hist img,.hist video{max-height:none;border-radius:var(--r);object-fit:cover}.hist img{height:auto;aspect-ratio:auto}.hist video{aspect-ratio:16/9}
 .vent{display:block;overflow:hidden;border-radius:var(--r)}.vent img{display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.hist li:hover .vent img{transform:scale(1.03)}
 .juega{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:8px;font:700 17px/24px Outfit,sans-serif;color:var(--papel);text-decoration-color:var(--nar);text-decoration-thickness:2px;text-underline-offset:6px}.juega::before{content:"";border:6px solid transparent;border-left:10px solid var(--nar);border-right:0}.juega:hover{color:var(--nar)}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px);margin-top:36px}.par figure{margin:0}.par img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:30% 100%;border-radius:var(--r)}.par figcaption{margin-top:10px;color:var(--sec)}.par b{font:700 18px/26px Outfit,sans-serif;color:var(--papel);margin-right:10px}
 .tira a>figure figcaption::after{content:"Jugar";display:inline-block;margin-top:4px;font:700 15px/22px Outfit,sans-serif;color:var(--nar)}.tira figcaption{display:grid}.tira figcaption::after{justify-self:start}
 .carta .foto{position:relative}.carta .foto video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;opacity:0;transition:opacity .45s}.carta.viva .foto video{opacity:1}
-@media(max-width:820px){.hist li,.hist li.solo{grid-template-columns:minmax(0,1fr);padding:26px 0}.par{gap:10px}.par figcaption{font-size:16px;line-height:22px}.par b{display:block}}
+@media(max-width:820px){.hist li,.hist li.sinfoto{grid-template-columns:minmax(0,1fr);padding:26px 0}.par{gap:10px}.par figcaption{font-size:16px;line-height:22px}.par b{display:block}}
 @media(prefers-reduced-motion:reduce){.vent img,.carta .foto video{transition:none}}
