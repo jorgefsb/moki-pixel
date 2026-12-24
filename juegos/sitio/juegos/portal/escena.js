@@ -25,8 +25,8 @@ $('#otra').onclick=()=>{i++;claro=false;if(i>=E.length)return acaba();pinta();$(
 $('#empezar').onclick=empieza;$('#repite').onclick=empieza;
 addEventListener('keydown',e=>{if(!/^[1-3]$/.test(e.key)||e.metaKey||e.ctrlKey||e.altKey||$('#jug').hidden)return;const r=esc.getBoundingClientRect();if(r.bottom<120||r.top>innerHeight-120)return;const b=$('#ops').children[+e.key-1];if(b&&b.matches('button:not(:disabled)'))b.click()});
 // Llovizna: pocas gotas, y sólo mientras la escena se ve.
-if(!quieto){const c=$('#lluvia'),g=c.getContext('2d');let W,H,on=false;const G=Array.from({length:80},()=>[Math.random(),Math.random(),.5+Math.random()*.7]);
+if(!quieto){const c=$('#lluvia'),g=c.getContext('2d');let W,H,on=false,rid=0,ul=0;const G=Array.from({length:80},()=>[Math.random(),Math.random(),.5+Math.random()*.7]);
 const m=()=>{W=c.width=c.clientWidth;H=c.height=c.clientHeight};new ResizeObserver(m).observe(c);m();
-const q=()=>{if(!on)return;g.clearRect(0,0,W,H);g.strokeStyle='rgba(205,222,255,.24)';g.beginPath();for(const p of G){p[1]+=.017*p[2];p[0]-=.0012;if(p[1]>1.02){p[1]=-.05;p[0]=Math.random()*1.1}const x=p[0]*W,y=p[1]*H;g.moveTo(x,y);g.lineTo(x-2.5,y+16*p[2])}g.stroke();requestAnimationFrame(q)};
-new IntersectionObserver(e=>{const a=on;on=e[0].isIntersecting;if(on&&!a)q()}).observe(c)}
+const q=n=>{if(!on)return;const k=Math.min(3,(n-ul)/16.7);ul=n;g.clearRect(0,0,W,H);g.strokeStyle='rgba(205,222,255,.24)';g.beginPath();for(const p of G){p[1]+=.017*p[2]*k;p[0]-=.0012*k;if(p[1]>1.02){p[1]=-.05;p[0]=Math.random()*1.1}const x=p[0]*W,y=p[1]*H;g.moveTo(x,y);g.lineTo(x-2.5,y+16*p[2])}g.stroke();rid=requestAnimationFrame(q)};
+new IntersectionObserver(e=>{const a=on;on=e[0].isIntersecting;if(on&&!a){cancelAnimationFrame(rid);ul=performance.now();rid=requestAnimationFrame(q)}}).observe(c)}
 })();
