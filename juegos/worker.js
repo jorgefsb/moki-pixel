@@ -1,13 +1,44 @@
 // Portal de juegos de Moki Studio. Sólo atiende las rutas de wrangler.jsonc.
 // Moki Jump (/juegos/un-salto-mas/), la bitácora, /pixel y /hd siguen en sus propios Workers.
+const SITIO = 'https://moki.jorgesuarez.com.mx';
+const JUEGOS = [
+  { id: 'juegos-todos', es: 'Todos los juegos', en: 'All games', href: '/juegos/portal/', actualizado: '2026-12-24' },
+  { id: 'juegos-between-two', es: 'Between Two', en: 'Between Two', href: '/juegos/between-two/', actualizado: '2026-12-24' },
+  { id: 'juegos-moki-jump', es: 'Moki Jump', en: 'Moki Jump', href: '/juegos/moki-jump/' },
+];
+
+// El menú de todo el sitio sale de /menu.json. Aquí sólo se le suman las páginas de juegos:
+// lo que ya traía se queda. Si algo no cuadra, sale el menú original tal cual.
+async function menu(request) {
+  const res = await fetch(SITIO + '/menu.json');
+  if (!res.ok || request.method !== 'GET') return res;
+  const texto = await res.text();
+  let cuerpo = texto;
+  try {
+    const m = JSON.parse(texto);
+    const i = m.menu.findIndex((x) => x.id === 'juegos');
+    if (i >= 0 && !m.menu[i].hijos) {
+      const { id, es, en, ...resto } = m.menu[i];
+      m.menu[i] = { id, es, en, hijos: [...JUEGOS, { id: 'juegos-hoy', es: 'La versión más nueva', en: 'Latest build', ...resto }] };
+      cuerpo = JSON.stringify(m);
+    }
+  } catch {}
+  return new Response(cuerpo, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/menu.json') return menu(request);
     const esVideo = url.pathname.endsWith('.mp4');
     const pide = new Headers(request.headers);
     pide.delete('Range');
     const res = await env.ASSETS.fetch(esVideo ? new Request(request, { headers: pide }) : request);
-    if (!esVideo || res.status !== 200) return res;
+    // En la dirección de prueba (workers.dev) lo que no es del portal viene del sitio de verdad.
+    if (res.status === 404 && url.hostname.endsWith('.workers.dev')) {
+      return /^\/(menu\.(js|css)|favicon\.ico)$/.test(url.pathname) ? fetch(SITIO + url.pathname) : Response.redirect(SITIO + url.pathname + url.search, 302);
+    }
+    if (!esVideo || res.status !== 200 || request.method !== 'GET') return res;
     // Safari sólo reproduce video si el servidor entrega pedazos (206).
     const h = new Headers(res.headers);
     h.set('Accept-Ranges', 'bytes');
