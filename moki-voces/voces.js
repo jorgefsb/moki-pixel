@@ -49,7 +49,13 @@ export class Voces extends DurableObject {
 }
 
 // Una casa con IPv6 trae millones de direcciones: se frena por la red (/64), no por la dirección suelta.
-const casaDe = (ip) => ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip;
+// Viene abreviada (2001:db8::1), así que primero se completan los ceros.
+const casaDe = (ip) => {
+  if (!ip.includes(':') || ip.includes('.')) return ip;
+  const [a, b] = ip.split('::'), x = a ? a.split(':') : [], y = b ? b.split(':') : [];
+  const todo = b === undefined ? x : [...x, ...Array(Math.max(0, 8 - x.length - y.length)).fill('0'), ...y];
+  return todo.slice(0, 4).map((h) => h.replace(/^0+(?=.)/, '')).join(':');
+};
 
 /** Contesta sólo lo que cae en /juegos/portal/voces. Lo demás regresa null y sigue el portal como siempre. */
 export async function voces(request, env) {
