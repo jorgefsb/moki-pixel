@@ -1,0 +1,27 @@
+name: Deploy moki-voces
+# Publica sólo el guardado de respuestas de los juegos. No toca moki-juegos, moki-pixel ni el sitio.
+on:
+  push: { branches: [main], paths: ['moki-voces/**', '.github/workflows/voces.yml'] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: deploy-voces, cancel-in-progress: false }
+jobs:
+  deploy:
+    if: github.repository == 'jorgefsb/moki-pixel'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Publicar Worker moki-voces
+        working-directory: moki-voces
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy
+      - name: Lee totales y el portal sigue abriendo
+        run: |
+          B=https://moki.jorgesuarez.com.mx/juegos/portal
+          for i in 1 2 3 4 5 6 7 8 9 10; do r=$(curl -s "$B/voces?juego=between-two"); case "$r" in *'"voces"'*) break;; esac; sleep 9; done
+          echo "$r"; case "$r" in *'"voces"'*) ;; *) exit 1;; esac
+          [ "$(curl -s -o /dev/null -w '%{http_code}' "$B/")" = 200 ]

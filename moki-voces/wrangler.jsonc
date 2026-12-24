@@ -1,0 +1,13 @@
+{
+  // Las respuestas que la gente deja dentro de los juegos. Un solo guardado para todos.
+  // Va aparte de moki-juegos a propósito: un Worker que guarda datos así pierde las direcciones de prueba por pull request.
+  "name": "moki-voces",
+  "main": "voces.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Con asterisco porque la lectura lleva "?juego=...". Es más específica que /juegos/portal/*, así que gana.
+  "routes": [{ "pattern": "moki.jorgesuarez.com.mx/juegos/portal/voces*", "zone_name": "jorgesuarez.com.mx" }],
+  "durable_objects": { "bindings": [{ "name": "VOCES", "class_name": "Voces" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Voces"] }]
+}
