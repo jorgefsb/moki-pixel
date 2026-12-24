@@ -234,3 +234,6 @@ main [id]{scroll-margin-top:84px}#juegos{scroll-margin-top:52px}.entrada .eti{di
 .acto blockquote{margin:20px 0 6px;width:fit-content;max-width:min(30em,94%);background:var(--nar);color:var(--tinta);border-radius:20px 20px 20px 5px;padding:14px 20px 12px}.acto blockquote p{margin:0;font:700 21px/28px Outfit,sans-serif}.acto cite{font:500 15px/22px Inter,sans-serif;display:block;margin-top:4px}
 .acto .apre{border-left:3px solid var(--amb);padding-left:16px;margin-top:20px;color:var(--papel)}.acto .apre b{display:block;color:var(--amb);font-weight:600;font-size:16px;line-height:24px}
 @media(max-width:820px){.acto{grid-template-columns:1fr;padding:34px 0}.fo{order:-1}}
+
+/* Cambio de idioma */
+.idioma{flex:none;min-width:44px;font-size:15px;font-weight:600;line-height:44px;text-align:center;color:var(--papel);text-decoration:none;border-radius:99px}.idioma:hover{color:var(--nar)}
