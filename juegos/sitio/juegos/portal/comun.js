@@ -1,6 +1,8 @@
 // Las ligas viejas con # ahora tienen su propia página.
 (()=>{const V={'#between-two':'between-two/','#between-two-historial':'between-two/historial/','#moki-jump':'moki-jump/','#moki-jump-historial':'moki-jump/historial/','#inicio':'portal/'};
 const va=()=>{const d=V[location.hash];if(d&&location.pathname!=='/juegos/'+d)location.replace('/juegos/'+d)};va();addEventListener('hashchange',va);
+// Si llegas a un mes del archivo, se abre solo.
+const abre=()=>{const d=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};abre();addEventListener('hashchange',abre);
 // Una sola toma suena a la vez y se para al salir de la pantalla.
 document.querySelectorAll('video:not([data-vivo],[data-pasa])').forEach(v=>new IntersectionObserver(e=>{if(!e[0].isIntersecting)v.pause()}).observe(v));
 // Salomé en vivo: se mueve sólo mientras se ve, y nunca con movimiento reducido o ahorro de datos.

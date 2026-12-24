@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==="button")e.type="button";return e};
 const store={get(){try{return JSON.parse(localStorage.getItem(GAME.key))||{}}catch(e){return{}}},set(v){try{localStorage.setItem(GAME.key,JSON.stringify(v))}catch(e){}}};
 const sv=Object.assign({k:[],y:[],e:[],n:0,tut:{},cur:null},store.get());
-let L=sv.lang!=null?sv.lang:/^es/i.test(navigator.language)?1:0;const T=a=>Array.isArray(a)?a[L]:a||"";
+let L=sv.lang!=null?sv.lang:!/[?&]lang=en/.test(location.search)?1:0;const T=a=>Array.isArray(a)?a[L]:a||"";
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches,G=$("#g"),cls=(c,on)=>G.classList.toggle(c,!!on);
 const save=()=>{sv.lang=L;store.set(sv)};
 
