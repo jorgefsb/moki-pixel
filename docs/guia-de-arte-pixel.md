@@ -9,7 +9,7 @@ El modelo mide H = 1000 u de la suela a la corona (brief P01).
 | Tamaño | Cuadro | px por u | Suelo (pivote) | Detalle | Uso |
 |---|---|---|---|---|---|
 | 32 | 32×32 | 0.025 | y = 30 | 0: sin texto ni motas | íconos, HUD, mapas |
-| 64 | 64×64 | 0.05 | y = 61 | 1: emblema y parche sugeridos | juegos, mascota, GIFs |
+| 64 | 64×64 | 0.05 | y = 61 | 1: emblema sugerido, sin parche | juegos, mascota, GIFs |
 | 128 | 128×128 | 0.1 | y = 122 | 2: parche MOKI legible, emblema de mando | héroe, video, wallpapers |
 
 - **Pivote:** el punto entre las suelas, centrado en x. Todas las animaciones comparten pivote: los pies no brincan entre clips.
@@ -47,7 +47,8 @@ Bases: naranja `#FF6B35` heredado; crema `#F4E8D5`, tinta `#22211F`, kraft `#B99
 
 Se leen sobre la superficie del modelo, por eso nunca se invierten:
 
-- **Parche MOKI:** 184×72 u sobre la orejera derecha. A 128 px se lee el texto en una fuente de 15×5; a 64 px son dos trazos; a 32 px es una placa clara.
+- **Parche MOKI:** 210×90 u, arriba y adelante de la orejera derecha, para que la orejera no tape ninguna letra. A 128 px y en HD se lee la palabra completa. En pixel cada letra entra entera, con la fuente de 15×5, y la palabra baja en escalerita según se inclina el casco. A 64 y 32 px no cabe y no se dibuja, porque se vería como una mancha.
+- **Cuándo se ve:** sólo cuando la palabra entera mira a la cámara (`patchFaces` en `src/core/model.js`). De frente, de espaldas y del otro lado no se dibuja, así nunca queda cortada en la orilla del casco.
 - **Emblema de mando:** 140×80 u en el pecho. A 128 px es un dibujo de 14×8 con cruceta y botones; a 64 px es asimétrico a propósito para que no lea como cara.
 - **Motas naranjas:** visor y botas, 3-5 % de cobertura, estables por pieza (no «hierven» entre cuadros).
 

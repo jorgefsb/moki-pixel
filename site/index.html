@@ -4,56 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moki Pixel · el kit de animación pixel art de Moki</title>
-<meta name="description" content="Moki en pixel art: 43 animaciones, 4 vistas, 3 tamaños, emotes, wallpapers, videos programáticos y mascota de escritorio. Código abierto. Hecho con amor por JorgeSuarez.com.mx.">
+<meta name="description" content="Moki en pixel art: 43 animaciones, 4 vistas, 3 tamaños, emotes, fondos de pantalla, videos programáticos y mascota de escritorio. Código libre; arte gratis con crédito y sin uso comercial. Hecho con amor por JorgeSuarez.com.mx.">
 <meta name="theme-color" content="#0A0A0A">
 <meta property="og:title" content="Moki Pixel">
-<meta property="og:description" content="El kit de animación pixel art de Moki: juegos, páginas, apps, wallpapers y videos.">
+<meta property="og:description" content="El kit de animación pixel art de Moki: juegos, páginas, apps, fondos de pantalla y videos.">
 <meta property="og:image" content="https://moki.jorgesuarez.com.mx/pixel/og.png">
 <meta property="og:url" content="https://moki.jorgesuarez.com.mx/pixel/">
-<link rel="icon" href="favicon.png" type="image/png">
+<link rel="icon" href="img/favicon.ico" sizes="32x32">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/Outfit-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="/menu.css">
 </head>
 <body>
 <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
-<header class="top">
-  <a class="brand" href="./" aria-label="Moki Pixel, inicio"><img src="favicon.png" alt="" width="28" height="28"> <b>Moki</b> Pixel</a>
-  <nav class="moki-menu" data-moki-menu aria-label="Menú de Moki"></nav>
-  <div class="tools">
-    <label class="juice"><span data-i18n="juice">Juega</span>
-      <select id="juice" aria-label="Nivel de juego">
-        <option value="nada" data-i18n="j.nada">Nada</option>
-        <option value="poquito" selected data-i18n="j.poco">Poquito</option>
-        <option value="mucho" data-i18n="j.mucho">Mucho</option>
-        <option value="hardcore">Hardcore</option>
-      </select>
-    </label>
-    <button id="lang" class="chip" aria-label="Cambiar idioma">EN</button>
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="/" aria-label="MOKI, inicio">MOK<em>I</em></a>
+    <nav class="moki-menu" data-moki-menu aria-label="Menú de Moki"></nav>
+    <a class="home-link" href="https://jorgesuarez.com.mx/">← JorgeSuarez<span class="mx">.com.mx</span></a>
+    <a class="nav-play" href="/#juegos" data-i18n="nav.play">Juega</a>
+    <button id="lang" class="language-toggle" type="button" aria-label="Cambiar idioma">EN</button>
   </div>
 </header>
 
 <main id="contenido">
 <section class="hero">
-  <div class="hero-copy">
-    <p class="kicker" data-i18n="kicker">Kit de animación · pixel art · código abierto</p>
-    <h1 data-i18n="h1">Moki, en pixel art, listo para jugar.</h1>
-    <p class="lead" data-i18n="lead">43 animaciones con los 12 principios de la animación, 4 vistas, 3 tamaños, emotes, wallpapers, videos programáticos con Claude y una mascota que vive en tu escritorio o en tu página.</p>
-    <div class="ctas">
-      <a class="btn primary" href="#descargas" data-i18n="cta.dl">Descargar el kit</a>
-      <a class="btn" href="https://github.com/jorgefsb/moki-pixel" data-i18n="cta.gh">Ver el repo</a>
-      <a class="btn ghost" href="#galeria" data-i18n="cta.anim">Ver animaciones</a>
-      <a class="btn ghost" href="#usalo" data-i18n="cta.use">Ponlo en tu página</a>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="kicker" data-i18n="kicker">Moki Pixel · kit gratis</p>
+      <h1 data-i18n="h1">Pon a Moki en&nbsp;tu&nbsp;juego</h1>
+      <p class="lead" data-i18n="lead">Si haces juegos, páginas o videos, aquí tienes un personaje listo: corre, salta, celebra y hasta programa. Son 43 animaciones en pixel art.</p>
+      <div class="ctas">
+        <div class="baja">
+          <a class="btn primary" href="dist/moki-pixel-kit.zip" download data-i18n="cta.dl">Descargar el kit</a>
+          <p class="nota" data-i18n="nota">Arte gratis con crédito. ¿Proyecto comercial? Pide permiso.</p>
+        </div>
+        <a class="btn" href="#galeria" data-i18n="cta.anim">Ver animaciones</a>
+      </div>
+    </div>
+    <div class="mundo">
+      <img class="planeta" src="img/planeta.png" alt="" width="175" height="175">
+      <div class="hero-moki" id="heroStage"><img id="heroStill" src="img/pose-dance.png" alt="Moki baila sobre un piso de cartón" data-i18n-alt="hero.alt" width="640" height="640"></div>
     </div>
   </div>
-  <div class="hero-stage" aria-hidden="true">
-    <moki-sprite id="heroMoki" clip="wave" facing="front" size="128" scale="3" label="Moki saludando"></moki-sprite>
+  <div class="tira">
+    <div class="minis" role="group" aria-label="Elige qué hace Moki" data-i18n-label="m.label" tabindex="-1">
+      <button class="mini" type="button" data-clip="dance" aria-pressed="true"><img src="img/ficha-dance.png" alt="" width="110" height="110"><span data-i18n="m.dance">Baila</span></button>
+      <button class="mini" type="button" data-clip="jump" aria-pressed="false"><img src="img/ficha-jump.png" alt="" width="110" height="110"><span data-i18n="m.jump">Salta</span></button>
+      <button class="mini" type="button" data-clip="push" aria-pressed="false"><img src="img/ficha-push.png" alt="" width="110" height="110"><span data-i18n="m.push">Empuja</span></button>
+      <button class="mini" type="button" data-clip="juggling" aria-pressed="false"><img src="img/ficha-juggling.png" alt="" width="110" height="110"><span data-i18n="m.juggling">Malabares</span></button>
+      <button class="mini" type="button" data-clip="typing" aria-pressed="false"><img src="img/ficha-typing.png" alt="" width="110" height="110"><span data-i18n="m.typing">Programa</span></button>
+      <button class="mini" type="button" data-clip="sleep" aria-pressed="false"><img src="img/ficha-sleep.png" alt="" width="110" height="110"><span data-i18n="m.sleep">Duerme</span></button>
+    </div>
   </div>
+</section>
+
+<section class="trae">
+  <h2 data-i18n="trae.h">Moki, en pixel art, listo para jugar.</h2>
+  <p class="lead" data-i18n="trae.p">43 animaciones con los 12 principios de la animación, 4 vistas, 3 tamaños, emotes, fondos de pantalla, videos programáticos con Claude y una mascota que vive en tu escritorio o en tu página.</p>
+  <p class="links"><a href="#usalo" data-i18n="cta.use">Ponlo en tu página</a><a href="#descargas" data-i18n="cta.all">Todas las descargas</a><a href="https://github.com/jorgefsb/moki-pixel" data-i18n="cta.gh">Ver el repo</a></p>
 </section>
 
 <section class="why paper">
   <h2 data-i18n="why.h">Por qué existe</h2>
-  <p data-i18n="why.p1">Moki es el alter ego explorador de Jorge Suárez: descubre, se equivoca y construye mundos mientras aprende. Este kit lo convierte en un personaje que cualquiera puede usar para explorar y jugar con IA y videojuegos: en un juego, una página, una app, un wallpaper o un video.</p>
+  <p data-i18n="why.p1">Moki es el alter ego explorador de Jorge Suárez: descubre, se equivoca y construye mundos mientras aprende. Este kit lo convierte en un personaje que cualquiera puede usar para explorar y jugar con IA y videojuegos: en un juego, una página, una app, un fondo de pantalla o un video.</p>
   <p data-i18n="why.p2">Lo hicimos abierto porque así se aprende mejor: probar pequeño, compartir, volver a intentar. El código es MIT; el arte de Moki va con licencia CC BY-NC 4.0 (da crédito, sin uso comercial).</p>
   <p class="sig" data-i18n="sig">Hecho con amor ❤️🎮 por JorgeSuarez.com.mx</p>
 </section>
@@ -61,17 +77,17 @@
 <section id="galeria" class="gallery">
   <div class="sec-head">
     <h2 data-i18n="gal.h">Animaciones</h2>
-    <div class="controls" role="group" aria-label="Opciones de vista">
+    <div class="controls" role="group" aria-label="Opciones de vista" data-i18n-label="l.vista">
       <label><span data-i18n="gal.view">Vista</span>
-        <select id="facing"><option value="right" data-i18n="f.r">Derecha</option><option value="left" data-i18n="f.l">Izquierda</option><option value="front" data-i18n="f.f">Frente</option><option value="back" data-i18n="f.b">Espalda</option></select>
+        <select id="facing"><option value="left" selected data-i18n="f.l">Izquierda</option><option value="right" data-i18n="f.r">Derecha</option><option value="front" data-i18n="f.f">Frente</option><option value="back" data-i18n="f.b">Espalda</option></select>
       </label>
       <label><span data-i18n="gal.size">Tamaño</span>
         <select id="size"><option>32</option><option selected>64</option><option>128</option></select>
       </label>
     </div>
   </div>
-  <p class="hint" data-i18n="gal.hint">Cada vista sale de la geometría de Moki: nunca se espeja, por eso el parche MOKI siempre queda en su oreja derecha.</p>
-  <div id="grid" class="grid"></div>
+  <p class="hint" data-i18n="gal.hint">Cada vista sale de la geometría de Moki: nunca se espeja, por eso el parche MOKI siempre queda en su oreja derecha. Se lee a 128 px y con Moki viendo a la derecha.</p>
+  <div id="grid" class="grid"><p class="hint" id="espera" data-i18n="espera">Cargando las animaciones…</p></div>
 </section>
 
 <section class="emotes">
@@ -87,48 +103,63 @@
 
 <section id="usalo" class="use">
   <h2 data-i18n="use.h">Úsalo</h2>
+  <div class="paseo-head">
+    <p data-i18n="pet.p">Así se ve Moki en una página: camina, saluda y responde si lo tocas.</p>
+    <div class="paseo-ctl">
+      <label class="juice"><span data-i18n="juice">Movimiento</span>
+        <select id="juice" aria-label="Cuánto se mueve" data-i18n-label="l.nivel">
+          <option value="nada" data-i18n="j.nada">Nada</option>
+          <option value="poquito" selected data-i18n="j.poco">Poquito</option>
+          <option value="mucho" data-i18n="j.mucho">Mucho</option>
+          <option value="hardcore">Hardcore</option>
+        </select>
+      </label>
+      <button id="soltar" class="btn" type="button" aria-pressed="false" data-i18n="pet.free">Soltarlo en la página</button>
+    </div>
+  </div>
+  <div class="paseo" id="paseo"></div>
   <div class="tabs" role="tablist">
-    <button role="tab" aria-selected="true" data-tab="web">Web</button>
-    <button role="tab" data-tab="comp">Web component</button>
-    <button role="tab" data-tab="phaser">Phaser</button>
-    <button role="tab" data-tab="godot">Godot</button>
-    <button role="tab" data-tab="unity">Unity</button>
-    <button role="tab" data-tab="gm">GameMaker</button>
-    <button role="tab" data-tab="video">Video con Claude</button>
-    <button role="tab" data-tab="desk">Escritorio</button>
+    <button role="tab" id="tab-web" aria-controls="panel-web" aria-selected="true" tabindex="0" data-tab="web">Web</button>
+    <button role="tab" id="tab-comp" aria-controls="panel-comp" aria-selected="false" tabindex="-1" data-tab="comp">Web component</button>
+    <button role="tab" id="tab-phaser" aria-controls="panel-phaser" aria-selected="false" tabindex="-1" data-tab="phaser">Phaser</button>
+    <button role="tab" id="tab-godot" aria-controls="panel-godot" aria-selected="false" tabindex="-1" data-tab="godot">Godot</button>
+    <button role="tab" id="tab-unity" aria-controls="panel-unity" aria-selected="false" tabindex="-1" data-tab="unity">Unity</button>
+    <button role="tab" id="tab-gm" aria-controls="panel-gm" aria-selected="false" tabindex="-1" data-tab="gm">GameMaker</button>
+    <button role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false" tabindex="-1" data-tab="video" data-i18n="t.video">Video con Claude</button>
+    <button role="tab" id="tab-desk" aria-controls="panel-desk" aria-selected="false" tabindex="-1" data-tab="desk" data-i18n="t.desk">Escritorio</button>
   </div>
   <div class="panels">
-<pre data-panel="web"><code>&lt;!-- Moki camina por tu página. Nivel: nada · poquito · mucho · hardcore --&gt;
+<pre role="tabpanel" id="panel-web" aria-labelledby="tab-web" tabindex="0" data-panel="web"><code>&lt;!-- Moki camina por tu página. Nivel: nada · poquito · mucho · hardcore --&gt;
 &lt;script src="https://moki.jorgesuarez.com.mx/pixel/dist/runtime/moki-pet.js"
         data-juice="poquito" data-hello="¡Hola!"&gt;&lt;/script&gt;
 &lt;script&gt;
   // API: MokiPixel.pet.say('Texto'), .act('celebrate'), .walkTo(400), .emote('idea'), .hide()
 &lt;/script&gt;</code></pre>
-<pre data-panel="comp" hidden><code>&lt;script type="module"&gt;
+<pre role="tabpanel" id="panel-comp" aria-labelledby="tab-comp" tabindex="0" data-panel="comp" hidden><code>&lt;script type="module"&gt;
   import 'https://moki.jorgesuarez.com.mx/pixel/dist/runtime/moki.mjs';
 &lt;/script&gt;
 &lt;moki-sprite clip="play" facing="right" size="64" scale="3"&gt;&lt;/moki-sprite&gt;
 &lt;moki-sprite clip="think" facing="front" emote="dots"&gt;&lt;/moki-sprite&gt;</code></pre>
-<pre data-panel="phaser" hidden><code>// preload
+<pre role="tabpanel" id="panel-phaser" aria-labelledby="tab-phaser" tabindex="0" data-panel="phaser" hidden><code>// preload
 this.load.aseprite('moki', 'moki-64-right.png', 'moki-64-right.json');
 // create
 this.anims.createFromAseprite('moki');
 const moki = this.add.sprite(160, 120, 'moki').play({ key: 'walk', repeat: -1 });
 // Vista izquierda = carga moki-64-left (nunca setFlipX: el parche cambiaría de oreja)</code></pre>
-<pre data-panel="godot" hidden><code># Copia dist/sprites/64/*.png a res://moki/ y dist/engines/godot/*.tres a tu proyecto
+<pre role="tabpanel" id="panel-godot" aria-labelledby="tab-godot" tabindex="0" data-panel="godot" hidden><code># Copia dist/sprites/64/*.png a res://moki/ y dist/engines/godot/*.tres a tu proyecto
 var frames = preload("res://moki/moki-64-right.tres")
 $AnimatedSprite2D.sprite_frames = frames
 $AnimatedSprite2D.play("walk")
 # Filtro: Project Settings → Rendering → Textures → Default Texture Filter = Nearest</code></pre>
-<pre data-panel="unity" hidden><code>// 1) Importa moki-64-right.png: Texture Type = Sprite, Filter = Point, Compression = None
+<pre role="tabpanel" id="panel-unity" aria-labelledby="tab-unity" tabindex="0" data-panel="unity" hidden><code>// 1) Importa moki-64-right.png: Texture Type = Sprite, Filter = Point, Compression = None
 // 2) Sprite Mode = Multiple → Sprite Editor → Slice → Grid By Cell Size 64×64
 // 3) Copia dist/engines/unity/MokiAtlasImporter.cs a Assets/Editor/
 //    Menú Moki → Crear clips desde JSON (usa duraciones y loops del atlas)</code></pre>
-<pre data-panel="gm" hidden><code>// Arrastra dist/strips/64/right/moki_walk_right_strip12.png al IDE:
+<pre role="tabpanel" id="panel-gm" aria-labelledby="tab-gm" tabindex="0" data-panel="gm" hidden><code>// Arrastra dist/strips/64/right/moki_walk_right_strip12.png al IDE:
 // GameMaker detecta «_strip12» y lo corta en 12 subimágenes.
 sprite_index = spr_moki_walk_right;
 image_speed = 1; // 12 fps en la configuración del sprite</code></pre>
-<pre data-panel="video" hidden><code>{ "format": "9:16", "background": "noche", "duration": 8,
+<pre role="tabpanel" id="panel-video" aria-labelledby="tab-video" tabindex="0" data-panel="video" hidden><code>{ "format": "9:16", "background": "noche", "duration": 8,
   "timeline": [
     { "at": 0,   "walk_to": 90 },
     { "at": 2.5, "facing": "front", "play": "wave", "say": "¡Hola!" },
@@ -136,7 +167,7 @@ image_speed = 1; // 12 fps en la configuración del sprite</code></pre>
     { "at": 5.5, "play": "celebrate", "caption": "Prueba pequeño. Aprende rápido." } ] }
 # node tools/scene.mjs mi-escena.json --out moki.mp4
 # Claude puede escribir el guion: carga la skill claude/skills/moki-pixel</code></pre>
-<pre data-panel="desk" hidden><code># macOS · Windows · Linux (incluye Omarchy / Hyprland)
+<pre role="tabpanel" id="panel-desk" aria-labelledby="tab-desk" tabindex="0" data-panel="desk" hidden><code># macOS · Windows · Linux (incluye Omarchy / Hyprland)
 # Descarga el instalador en GitHub Releases o corre desde el código:
 git clone https://github.com/jorgefsb/moki-pixel && cd moki-pixel/desktop
 npm install && npm start
@@ -147,21 +178,23 @@ npm install && npm start
 
 <section id="descargas" class="dl paper">
   <h2 data-i18n="dl.h">Descargas</h2>
+  <p class="fine" data-i18n="fine">El código es libre, hasta para proyectos que vendes. El arte es gratis si das crédito y tu proyecto no es comercial; si lo es, pide permiso.</p>
   <div class="dl-grid">
     <a class="dl-card" href="dist/moki-pixel-kit.zip" download><b data-i18n="dl.kit">Kit completo (ZIP)</b><span data-i18n="dl.kit.s">Atlas, tiras, Godot, FX, GIFs, guías</span></a>
     <a class="dl-card" href="dist/moki-hoja-de-personaje.png"><b data-i18n="dl.sheet">Hoja de personaje</b><span>PNG 2400×3360</span></a>
-    <a class="dl-card" href="#wallpapers"><b>Wallpapers</b><span data-i18n="dl.wp.s">Escritorio, 4K, ultrawide y celular</span></a>
+    <a class="dl-card" href="#wallpapers"><b data-i18n="dl.wp">Fondos de pantalla</b><span data-i18n="dl.wp.s">Escritorio, 4K, ultrawide y celular</span></a>
     <a class="dl-card" href="https://github.com/jorgefsb/moki-pixel/releases"><b data-i18n="dl.desk">Mascota de escritorio</b><span>macOS · Windows · Linux</span></a>
   </div>
-  <h3 id="wallpapers">Wallpapers</h3>
+  <h3 id="wallpapers" data-i18n="dl.wp">Fondos de pantalla</h3>
   <div id="wpGrid" class="wp-grid"></div>
 </section>
 </main>
 
 <footer class="foot">
-  <p data-i18n="foot.sig">Hecho con amor ❤️🎮 por <a href="https://jorgesuarez.com.mx">JorgeSuarez.com.mx</a> para explorar y jugar con IA y videojuegos.</p>
+  <p class="firma"><span data-i18n="foot.amor">Hecho con amor ❤️🎮 por</span> <a href="https://jorgesuarez.com.mx/"><img src="img/firma-jorge-suarez.svg" alt="JorgeSuarez.com.mx" width="286" height="69" loading="lazy"></a></p>
+  <p data-i18n="foot.sig">Para explorar y jugar con IA y videojuegos.</p>
   <p><a href="https://moki.jorgesuarez.com.mx/" data-i18n="foot.studio">← Moki Studio</a> · <a href="https://github.com/jorgefsb/moki-pixel">github.com/jorgefsb/moki-pixel</a> · <span data-i18n="foot.lic">Código MIT · Arte CC BY-NC 4.0</span> · <span id="ver"></span></p>
-  <p class="small" data-i18n="foot.status">Estado: propuesta pixel art basada en el diseño de Moki aprobado el 12-oct-2026. Pendiente de aprobación.</p>
+  <p class="small" data-i18n="foot.status">Versión 0.1, todavía es propuesta. Parte del diseño de Moki del 12 de octubre de 2026.</p>
 </footer>
 
 <script defer src="/menu.js"></script>

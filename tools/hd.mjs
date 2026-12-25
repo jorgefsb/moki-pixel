@@ -4,13 +4,14 @@
 // Uso: node tools/hd.mjs [--clips idle,wave|core|all] [--facings right,front,left] [--size 512] [--workers 6] [--out dist-hd]
 // Requiere ffmpeg en el PATH para videos, GIF y WebP.
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
-import { mkdirSync, writeFileSync, rmSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, rmSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { cpus } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const VERSION = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 const FPS = 12;
 export const CORE = ['idle', 'walk', 'run', 'jump', 'wave', 'celebrate', 'think', 'idea', 'dance', 'sleep', 'point', 'sit'];
 
@@ -48,7 +49,7 @@ async function renderJob({ clip, facing, size, tmp }) {
     g.putImageData(img, 0, 0);
     const f = path.join(tmp, `f${String(i).padStart(4, '0')}.png`);
     writeFileSync(f, canvas.toBuffer('image/png'));
-    sg.drawImage(canvas, (i % cols) * size, Math.floor(i / cols) * size);
+    sg.putImageData(img, (i % cols) * size, Math.floor(i / cols) * size); // drawImage(canvas) repetía el último cuadro con la versión nueva de la librería
     const ev = (c.events || []).filter((e) => e.t >= t - 1e-6 && e.t < t + 1 / FPS - 1e-6).map((e) => e.name);
     frames.push({ i, t: +t.toFixed(4), air: Math.round(air * opts.s), events: ev });
   }
@@ -135,8 +136,8 @@ if (!isMainThread) {
   rmSync(tmpRoot, { recursive: true, force: true });
   // Manifiesto del pack (se fusiona con lo que ya hubiera)
   const manPath = path.join(out, 'manifest.json');
-  let man = { name: 'Moki HD', version: '0.1.0', fps: FPS, size, clips: {} };
-  if (existsSync(manPath)) try { man = { ...man, ...JSON.parse((await import('node:fs')).readFileSync(manPath, 'utf8')) }; } catch {}
+  let man = { name: 'Moki HD', version: VERSION, fps: FPS, size, clips: {} };
+  if (existsSync(manPath)) try { man = { ...man, ...JSON.parse(readFileSync(manPath, 'utf8')), version: VERSION }; } catch {}
   for (const m of metas) { (man.clips[m.clip] ||= {})[m.facing] = `${m.clip}/${m.clip}-${m.facing}.json`; }
   for (const d of readdirSync(out)) {
     const dd = path.join(out, d);

@@ -6,6 +6,10 @@ import { SIZES } from '../../src/core/render.js';
 
 export const EXPORT_FPS = 12; // «en dos» (on twos): estándar pixel art. Timeline autorizado en segundos.
 
+// Cuadros que se conservan aunque el dibujo se repita, para que quien ya usa el kit tenga los mismos nombres,
+// números de cuadro y tiempos que en la 0.1.0. Clave: clip:vista:tamaño.
+const KEEP = { 'sit:right:32': [6, 12] };
+
 function sameBuf(a, b) {
   if (!a || a.length !== b.length) return false;
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
@@ -18,6 +22,7 @@ export function clipFrames(name, facing, size, fps = EXPORT_FPS) {
   const count = clip.loop ? n : n + 1;
   const s = SIZES[size].s;
   const frames = [];
+  const keep = fps === EXPORT_FPS ? KEEP[`${name}:${facing}:${size}`] || [] : [];
   for (let i = 0; i < count; i++) {
     const t = i / fps;
     const pose = sampleClip(clip, t, FACINGS[facing]);
@@ -28,7 +33,7 @@ export function clipFrames(name, facing, size, fps = EXPORT_FPS) {
     const airPx = Math.round(air * s);
     const ev = (clip.events || []).filter((e) => e.t >= t - 1e-6 && e.t < t + 1 / fps - 1e-6).map((e) => e.name);
     const prev = frames[frames.length - 1];
-    if (prev && sameBuf(prev.data, r.data) && prev.air === airPx && !ev.length) {
+    if (prev && sameBuf(prev.data, r.data) && prev.air === airPx && !ev.length && !keep.includes(i)) {
       prev.duration += 1000 / fps; // hold automático: mismo dibujo, más tiempo
       continue;
     }

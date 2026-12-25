@@ -5,7 +5,7 @@
 // porque las vistas salen de rotar el modelo, igual que en el kit pixel.
 // Corre igual en Node y en navegador (sin dependencias).
 import { apply, applyT } from '../core/math.js';
-import { BONES, buildPrims } from '../core/model.js';
+import { BONES, buildPrims, patchUV, patchFaces } from '../core/model.js';
 import { RAMPS, OUTLINE, hexToRgb } from '../core/palette.js';
 import { propPrims } from '../core/props.js';
 import { solvePose, primDist, primBound } from '../core/render.js';
@@ -82,10 +82,9 @@ function textDist(u, v) {
 }
 // Parche MOKI: mismas coordenadas u,v que model.js (oreja derecha anatómica).
 function patchHD(qx, qy, qz) {
-  if (qx >= -168) return null;
-  const u = (qz - (-48 - 92)) / 184;
-  const v = (qy - (104 + 36)) / -72;
-  if (u < 0 || u >= 1 || v < 0 || v >= 1) return null;
+  const uv = patchUV(qx, qy, qz);
+  if (!uv) return null;
+  const [u, v] = uv;
   if (u < 0.025 || u > 0.975 || v < 0.06 || v > 0.94) return 'kraft';
   const tu = (u - 0.1) / 0.8, tv = (v - 0.2) / 0.6;
   if (tu >= -0.05 && tu <= 1.05 && tv >= -0.1 && tv <= 1.1 && textDist(tu, tv) < 0.11) return 'ink';
@@ -118,7 +117,7 @@ function emblemHD(p) {
 function hdMaterial(pr, lp, ctx) {
   let m = pr.mat(lp, ctx) || 'orange';
   if (pr.layer === 'helmet') {
-    const pm = patchHD(lp[0], lp[1] - 228, lp[2]);
+    const pm = ctx.patch && patchHD(lp[0], lp[1] - 228, lp[2]);
     if (pm) return pm;
     if (m === 'speck') m = 'visor';
   } else if (pr.layer === 'torso' && pr.bone === 'spine') {
@@ -140,6 +139,7 @@ export function renderPoseHD(pose = {}, opts = {}) {
   const ctx = { px: 0.6, detail: 2 };
 
   const world = solvePose(pose);
+  ctx.patch = patchFaces(world[BONE_INDEX.head].R);
   const prims = BASE_PRIMS.concat(propPrims(pose.props || [])).filter((p) => !(opts.hide && opts.hide.has(p.layer)));
   const live = [];
   for (const pr of prims) {

@@ -2,9 +2,6 @@
 // Arma el sitio estático para moki.jorgesuarez.com.mx/pixel/ en site-build/pixel/
 import { cpSync, mkdirSync, rmSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-import { createCanvas, ImageData } from '@napi-rs/canvas';
-import { renderPose } from '../src/core/render.js';
-import { sampleClip } from '../src/anim/sample.js';
 import { CLIPS } from '../src/anim/clips.js';
 
 const OUT = 'site-build/pixel';
@@ -14,14 +11,9 @@ for (const f of ['index.html', 'site.js', 'site.css']) cpSync(`site/${f}`, `${OU
 mkdirSync(`${OUT}/fonts`, { recursive: true });
 for (const f of ['Outfit-Bold.woff2', 'Inter-Regular.woff2', 'Outfit-OFL.txt', 'Inter-OFL.txt']) cpSync(`assets/fonts/${f}`, `${OUT}/fonts/${f}`);
 
-// favicon: Moki 32 px de frente
-{
-  const f = renderPose(sampleClip(CLIPS.idle, 0, 0), { size: 32 });
-  const c = createCanvas(64, 64); const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
-  const t = createCanvas(32, 32); t.getContext('2d').putImageData(new ImageData(f.data, 32, 32), 0, 0);
-  g.drawImage(t, 0, -2, 64, 64);
-  writeFileSync(`${OUT}/favicon.png`, c.toBuffer('image/png'));
-}
+// Las imágenes de la primera pantalla, la firma y el favicon JS van en img/
+cpSync('site/img', `${OUT}/img`, { recursive: true });
+cpSync('site/img/apple-touch-icon.png', `${OUT}/favicon.png`); // quien ya ligaba favicon.png lo sigue encontrando
 // og.png 1200x630
 execSync(`node tools/scene.mjs scenes/og.json --still 2.2 --out ${OUT}/og.png`, { stdio: 'inherit' });
 
@@ -38,6 +30,8 @@ if (existsSync('dist-hd/manifest.json')) {
   const HD = 'site-build/hd';
   mkdirSync(HD, { recursive: true });
   for (const f of ['index.html', 'hd.js', 'hd.css']) cpSync(`site-hd/${f}`, `${HD}/${f}`);
+  cpSync('site-hd/img', `${HD}/img`, { recursive: true });
+  cpSync('site-hd/img/apple-touch-icon.png', `${HD}/favicon.png`);
   mkdirSync(`${HD}/fonts`, { recursive: true });
   for (const f of ['Outfit-Bold.woff2', 'Inter-Regular.woff2', 'Outfit-OFL.txt', 'Inter-OFL.txt']) cpSync(`assets/fonts/${f}`, `${HD}/fonts/${f}`);
   cpSync('dist-hd', `${HD}/dist`, { recursive: true });
@@ -63,10 +57,9 @@ if (existsSync('dist-hd/manifest.json')) {
     return { id, es: (NAMES[id] || [id])[0], en: (NAMES[id] || [id, id])[1], groupEs: GROUPS[c.group] || c.group, groupEn: GROUPS_EN[c.group] || c.group, note: c.note || '', files };
   });
   writeFileSync(`${HD}/dist/catalog.json`, JSON.stringify({ version: man.version, generated: man.generated, clips }, null, 1));
-  // favicon y og a partir de los pósters
+  // og a partir de los pósters
   const posters = clips.flatMap((c) => Object.values(c.files)).map((f) => `dist-hd/${f}-poster.png`).filter((f) => existsSync(f));
   const pick = (want) => (existsSync(`dist-hd/${want}-poster.png`) ? `dist-hd/${want}-poster.png` : posters[0]);
-  execSync(`ffmpeg -loglevel error -y -i ${pick('idle/idle-front')} -vf "crop=300:300:106:40,scale=64:64:flags=lanczos" ${HD}/favicon.png`);
   const og = ['wave/wave-right', 'celebrate/celebrate-front', 'think/think-left'].map((b) => `-i ${pick(b)}`).join(' ');
   execSync(`ffmpeg -loglevel error -y ${og} -filter_complex "color=c=0xF4E8D5:s=1200x630[bg];[0:v]scale=420:420[a];[1:v]scale=420:420[b];[2:v]scale=420:420[c];[bg][a]overlay=0:150[x];[x][b]overlay=390:150[y];[y][c]overlay=780:150,drawbox=x=0:y=0:w=1200:h=14:color=0xFF6B35:t=fill" -frames:v 1 ${HD}/og.png`);
   console.log('Moki HD →', HD, `(${clips.length} animaciones)`);

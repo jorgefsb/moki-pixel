@@ -1,6 +1,6 @@
 {
  "name": "Moki HD",
- "version": "0.1.0",
+ "version": "0.1.1",
  "fps": 12,
  "size": 512,
  "clips": {
@@ -218,5 +218,5 @@
    "right": "wave/wave-right.json"
   }
  },
- "generated": "2026-11-01T20:00:32.391Z"
+ "generated": "2026-12-25T11:21:00.864Z"
 }

@@ -1,6 +1,6 @@
 {
   "name": "moki-pixel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "private": false,
   "description": "Moki en pixel art: kit abierto de animación (43 clips, 4 vistas, 3 tamaños), exportes para juegos, runtime web, mascota de escritorio, wallpapers y videos programáticos. Hecho con amor por JorgeSuarez.com.mx.",

@@ -123,7 +123,7 @@ La idea nació viendo [Clawd](https://github.com/KebeliSamet0/clawd) de KebeliSa
 
 ## Estado
 
-Versión 0.1.0. Esta adaptación pixel art es una **propuesta** basada en el diseño de Moki que Jorge aprobó el 12 de octubre de 2026. Detalle en [docs/estado.md](estado.md).
+Versión 0.1.1. Esta adaptación pixel art es una **propuesta** basada en el diseño de Moki que Jorge aprobó el 12 de octubre de 2026. Detalle en [docs/estado.md](estado.md).
 
 ---
 
