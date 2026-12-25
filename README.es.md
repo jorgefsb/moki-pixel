@@ -100,7 +100,7 @@ En vivo: **[moki.jorgesuarez.com.mx/pixel](https://moki.jorgesuarez.com.mx/pixel
 
 ## Hasta dónde llegamos
 
-Versión 0.1.0. El diseño de Moki está aprobado desde el 12 de octubre de 2026; esta adaptación a pixel art es una propuesta sobre ese diseño.
+Versión 0.1.1. El diseño de Moki está aprobado desde el 12 de octubre de 2026; esta adaptación a pixel art es una propuesta sobre ese diseño.
 
 Pendiente, con corte al 30 de octubre de 2026: la aprobación del kit, la prueba física de la mascota de escritorio en macOS, Windows y Linux, y la firma de los instaladores. El detalle vive en [docs/estado.md](./docs/estado.md).
 

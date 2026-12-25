@@ -1,5 +1,17 @@
 # Cambios
 
+## 0.1.1 · 25 de diciembre de 2026
+
+El parche MOKI ya se lee completo.
+
+- La orejera tapaba la M. El parche se movió arriba y adelante de la orejera derecha, y las letras se pegan planas, sin estirarse.
+- MOKI sólo se dibuja cuando la palabra entera mira a la cámara. De frente, de espaldas y del otro lado queda escondido, sin letras cortadas. Sigue sin espejarse.
+- A 64 y 32 px ya no se dibuja, porque la palabra no cabe y se veía como una mancha. A 128 px se lee: cada letra entra entera, pixel por pixel, aunque el casco se incline.
+- Se volvieron a sacar las hojas, tiras, GIFs, fondos de pantalla y hoja de personaje de Moki Pixel, y los videos, GIFs, hojas y pósters de Moki HD donde cambió el parche.
+- Nada más cambió en el arte: mismos nombres de archivo, número de cuadros, tamaños, tiempos y claves del catálogo. Si ya usas el kit, basta con reemplazar los archivos.
+- Las hojas de cuadros de Moki HD vuelven a salir bien con la versión nueva de la librería de dibujo.
+- Páginas nuevas de Moki Pixel y Moki HD, en español y en inglés. La galería de Pixel abre en la vista izquierda.
+
 ## 0.1.0 · 30 de octubre de 2026
 
 Primera versión pública.

@@ -8,7 +8,7 @@ export const SIDE = { L: 1, R: -1 };
 
 // ---------- Bitmaps de decals (se leen sobre la superficie, nunca se espejan) ----------
 // MOKI en 15x5: M(5) O(3) K(3) I(1) con 1 px de aire.
-const MOKI = [
+export const MOKI = [
   '10001.111.101.1',
   '11011.101.101.1',
   '10101.101.110.1',
@@ -76,6 +76,48 @@ const VISOR_R = [222, 125];
 const HELM_C = [0, 228, 0];
 const HELM_R = [262, 232, 220];
 
+// Lugar del parche MOKI: centro sobre el casco (y, z), giro y tamaño. Se pega como una calcomanía plana,
+// así las letras no se estiran con la curva. x siempre es negativa: sólo vive en la oreja derecha.
+export const PATCH = { y: 134, z: 40, w: 210, h: 90, tilt: 0 };
+const PATCH_F = (() => {
+  const [rx, ry, rz] = HELM_R, { y, z, tilt } = PATCH;
+  const c = [-rx * Math.sqrt(1 - (y / ry) ** 2 - (z / rz) ** 2), y, z];
+  const nn = [c[0] / rx ** 2, c[1] / ry ** 2, c[2] / rz ** 2], l = Math.hypot(...nn), n = nn.map((k) => k / l);
+  let U = [-n[2] * n[0], -n[2] * n[1], 1 - n[2] * n[2]]; // adelante, sobre la superficie
+  const m = Math.hypot(...U); U = U.map((k) => k / m);
+  let V = [n[1] * U[2] - n[2] * U[1], n[2] * U[0] - n[0] * U[2], n[0] * U[1] - n[1] * U[0]];
+  if (V[1] > 0) V = V.map((k) => -k); // hacia abajo
+  const a = (tilt * Math.PI) / 180, C = Math.cos(a), S = Math.sin(a);
+  return { c, n, U: U.map((k, i) => k * C + V[i] * S), V: V.map((k, i) => k * C - U[i] * S) };
+})();
+// Punto (u, v) del parche sobre la superficie del casco, en espacio del hueso de la cabeza, y su normal.
+export function patchPoint(u, v) {
+  const { c, n, U, V } = PATCH_F, r = HELM_R;
+  const p = c.map((k, i) => k + U[i] * (u - 0.5) * PATCH.w + V[i] * (v - 0.5) * PATCH.h);
+  const sum = (f) => f(0) + f(1) + f(2);
+  const A = sum((i) => (n[i] / r[i]) ** 2), B = 2 * sum((i) => (n[i] * p[i]) / r[i] ** 2), D = sum((i) => (p[i] / r[i]) ** 2) - 1;
+  const a = (-B + Math.sqrt(B * B - 4 * A * D)) / (2 * A);
+  const q = p.map((k, i) => k + a * n[i]), m = q.map((k, i) => k / r[i] ** 2), l = Math.hypot(...m);
+  return { p: q.map((k, i) => k + HELM_C[i]), n: m.map((k) => k / l) };
+}
+// Las cuatro esquinas de la palabra: sirven para saber si se lee entera desde la cámara.
+const PATCH_E = [[0.08, 0.12], [0.08, 0.88], [0.92, 0.12], [0.92, 0.88]].map(([u, v]) => patchPoint(u, v).n);
+// MOKI se dibuja sólo cuando la palabra completa mira a la cámara. Con el casco de frente, de espaldas o del otro
+// lado no se dibuja: así nunca queda cortada en la orilla. R es la rotación del casco; la cámara mira desde +z.
+export const PATCH_MIN = 0.09;
+const PATCH_L = [patchPoint(0.08, 0.5).p, patchPoint(0.92, 0.5).p], PATCH_K = PATCH_L[1].map((k, i) => k - PATCH_L[0][i]);
+export function patchFaces(R) {
+  if (R[0] * PATCH_K[0] + R[1] * PATCH_K[1] + R[2] * PATCH_K[2] < 60) return false; // casi vertical en pantalla: no se leería
+  return PATCH_E.every((e) => R[6] * e[0] + R[7] * e[1] + R[8] * e[2] > PATCH_MIN);
+}
+export function patchUV(qx, qy, qz) {
+  if (qx > -60) return null;
+  const d = [qx - PATCH_F.c[0], qy - PATCH_F.c[1], qz - PATCH_F.c[2]], { U, V } = PATCH_F;
+  const u = (d[0] * U[0] + d[1] * U[1] + d[2] * U[2]) / PATCH.w + 0.5;
+  const v = (d[0] * V[0] + d[1] * V[1] + d[2] * V[2]) / PATCH.h + 0.5;
+  return u >= 0 && u < 1 && v >= 0 && v < 1 ? [u, v] : null;
+}
+
 function visorField(p) {
   const x = (p[0] - VISOR_C[0]) / VISOR_R[0];
   const y = (p[1] - VISOR_C[1]) / VISOR_R[1];
@@ -92,24 +134,7 @@ function helmetMat(p, ctx) {
     if (vd < rimOuter) return 'cream';
   }
   const inRim = false;
-  // Parche MOKI: lado derecho anatómico (x negativa), sobre la orejera.
-  if (qx < -168) {
-    const u = (qz - (-48 - 92)) / 184; // hacia el frente = derecha en pantalla mirando a la derecha
-    const v = (qy - (104 + 36)) / -72;
-    if (u >= 0 && u < 1 && v >= 0 && v < 1) {
-      const edge = ctx.px / 184;
-      if (u < edge || u > 1 - edge || v < ctx.px / 72 || v > 1 - ctx.px / 72) return 'kraft';
-      if (ctx.detail > 1) {
-        // texto con margen
-        const tu = (u - 0.08) / 0.84, tv = (v - 0.12) / 0.76;
-        if (bitAt(MOKI, tu, tv)) return 'ink';
-      } else if (ctx.detail === 1) {
-        // a 64 px el texto se sugiere con dos trazos de tinta
-        if (v > 0.3 && v < 0.7 && ((u > 0.18 && u < 0.42) || (u > 0.55 && u < 0.82))) return 'ink';
-      }
-      return 'label';
-    }
-  }
+  // El parche MOKI no va aquí: en pixel lo escribe render.js letra por letra y en HD, render-hd.js.
   if (!inRim && Math.abs(qx) < 60) return 'orange';
   return 'cream';
 }

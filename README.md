@@ -100,7 +100,7 @@ Live: **[moki.jorgesuarez.com.mx/pixel](https://moki.jorgesuarez.com.mx/pixel/)*
 
 ## How far we got
 
-Version 0.1.0. Moki's design has been approved since 12 October 2026; this pixel art adaptation is a proposal built on that design.
+Version 0.1.1. Moki's design has been approved since 12 October 2026; this pixel art adaptation is a proposal built on that design.
 
 Pending as of 30 October 2026: approval of the kit, a physical test of the desktop pet on macOS, Windows and Linux, and signing the installers. Details live in [docs/estado.md](./docs/estado.md) (in Spanish).
 

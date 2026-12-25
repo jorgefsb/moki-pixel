@@ -2,7 +2,7 @@
 // sombreado por bandas con rampas cerradas, contorno selectivo y líneas de traslape.
 // Corre igual en Node y en navegador (sin dependencias).
 import { euler, mul, apply, applyT } from './math.js';
-import { BONES, buildPrims, ANCHORS } from './model.js';
+import { BONES, buildPrims, ANCHORS, MOKI, patchFaces, patchPoint } from './model.js';
 import { RAMPS, OUTLINE, hexToRgb } from './palette.js';
 import { propPrims } from './props.js';
 
@@ -131,6 +131,35 @@ export function primBound(pr) {
   }
 }
 
+// ---------------- Parche MOKI en pixel ----------------
+// Las letras no se deforman: se acomodan en escalerita sobre el eje del parche. Si estorban la orejera, el visor
+// o la orilla, la palabra se corre unos pixeles. Una mano que pasa enfrente sí la tapa.
+const LETTERS = [[0, 5], [6, 3], [10, 3], [14, 1]].map(([x, w]) => ({ x, w, rows: MOKI.map((r) => r.slice(x, x + w)) }));
+function drawPatch(head, { W, H, s, cx, ground, mat, shade, layer }) {
+  const scr = (u, v) => { const p = add3(head.t, apply(head.R, patchPoint(u, v).p)); return [cx + p[0] * s, ground - p[1] * s]; };
+  const k = Math.max(1, Math.round(s * 10)), c = scr(0.5, 0.5), a = scr(0.08, 0.5), b = scr(0.92, 0.5);
+  const slope = Math.max(-1.2, Math.min(1.2, (b[1] - a[1]) / Math.max(1, b[0] - a[0])));
+  const ink = [], tag = [], edge = [];
+  for (const L of LETTERS) {
+    const y0 = Math.round((L.x + L.w / 2 - 7.5) * slope) - 2, x0 = L.x - 7;
+    for (let y = -2; y < 7; y++) for (let x = -2; x < L.w + 2; x++) {
+      const out = Math.max(-x, x - L.w + 1, -y, y - 4);
+      (out <= 0 && L.rows[y][x] === '1' ? ink : out <= 1 ? tag : edge).push([x0 + x, y0 + y]);
+    }
+  }
+  const at = ([x, y], ox, oy) => { const X = Math.round(c[0]) + ox + x * k, Y = Math.round(c[1]) + oy + y * k; return X < 0 || Y < 0 || X >= W || Y >= H ? -1 : Y * W + X; };
+  const free = (i) => i >= 0 && layer[i] === 'helmet' && (mat[i] === 'cream' || mat[i] === 'orange');
+  let best = null;
+  for (let oy = -5; oy <= 5; oy++) for (let ox = -5; ox <= 5; ox++) {
+    let cost = Math.hypot(ox, oy);
+    for (const q of ink) { const i = at(q, ox, oy); if (!free(i)) cost += i >= 0 && mat[i] && layer[i] !== 'helmet' && layer[i] !== 'earcup' ? 0.5 : 6; }
+    for (const q of tag) { const i = at(q, ox, oy); if (!free(i)) cost += 0.6; }
+    if (!best || cost < best[0]) best = [cost, ox, oy];
+  }
+  const put = (list, m, si) => { for (const q of list) for (let y = 0; y < k; y++) for (let x = 0; x < k; x++) { const i = at(q, best[1] + x, best[2] + y); if (i >= 0 && (free(i) || mat[i] === 'label' || (m === 'ink' && mat[i] === 'kraft' && layer[i] === 'helmet'))) { mat[i] = m; shade[i] = si; } } };
+  put(edge, 'kraft', 1); put(tag, 'label', 0); put(ink, 'ink', 1);
+}
+
 // ---------------- Render ----------------
 // opts: { size: 32|64|128, w, h, s, ground, cx, detail, outline: true, lines: true, hide: Set(layer) }
 export function renderPose(pose = {}, opts = {}) {
@@ -144,6 +173,7 @@ export function renderPose(pose = {}, opts = {}) {
   const ctx = { px, detail };
 
   const world = solvePose(pose);
+  ctx.patch = patchFaces(world[BONE_INDEX.head].R);
   const prims = BASE_PRIMS.concat(propPrims(pose.props || [])).filter((p) => !(opts.hide && opts.hide.has(p.layer)));
 
   // Precálculo por primitiva: transformación y caja en pantalla
@@ -224,6 +254,9 @@ export function renderPose(pose = {}, opts = {}) {
       mat[i] = m; shade[i] = si; depth[i] = z; layer[i] = lv.pr.layer;
     }
   }
+
+  // Parche MOKI (128 px): cada letra entra completa, pixel por pixel, y la palabra sigue la inclinación del casco.
+  if (detail > 1 && ctx.patch) drawPatch(world[BONE_INDEX.head], { W, H, s, cx, ground, mat, shade, layer });
 
   // Líneas de traslape: el pixel lejano junto a una pieza más cercana se oscurece.
   const lines = opts.lines !== false;
