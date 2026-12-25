@@ -1,7 +1,7 @@
 "use strict";
-/* The Lamp: playable, under construction. Texts are [English, Spanish]. The name inside the game is still being chosen: here it stays as on its page. */
+/* Enfold: playable, under construction. Texts are [English, Spanish]. It keeps the address it had when it was called The Lamp. */
 Compartir.ficha({
- juego:"la-lampara",nombre:["The Lamp","La lámpara"],pagina:"/juegos/la-lampara/",corta:"moki.jorgesuarez.com.mx/juegos",ancla:"luces",
+ juego:"la-lampara",nombre:["Enfold","Enfold"],pagina:"/juegos/la-lampara/",corta:"moki.jorgesuarez.com.mx/juegos",ancla:"luces",
  jugar:"/juegos/la-lampara/jugar/",
  color:{fondo:"#0f1210",tinta:"#F4E8D5",segundo:"#D0C4B3",acento:"#FFB24D",tuya:"#FFB24D",marca:"#F4E8D5"},
  letra:{titulo:"Outfit",texto:"Inter,sans-serif",peso:700,italica:false},
@@ -15,7 +15,7 @@ Compartir.ficha({
  ia:["Made with AI. Under construction.","Hecho con IA. En construcción."],
  frase:["The lamp a giant follows home is going out.","Se apaga la lámpara con la que un gigante encuentra su casa."],
  invita:["A giant is losing the light that leads him home, and Pizca, who barely reaches his ankle, sets off to find him another. About six minutes, in your browser, still under construction:","Un gigante se queda sin la luz que lo lleva a su casa, y Pizca, que le llega al tobillo, sale a buscarle otra. Dura unos seis minutos, se juega en el navegador y sigue en construcción:"],
- firma:["I was playing The Lamp:","Jugando La lámpara:"],
+ firma:["I was playing Enfold:","Jugando Enfold:"],
  momentos:[
   {foto:"paramo",t:["His body blocks. The gap lets things through.","Su cuerpo tapa. Su hueco deja pasar."]},
   {foto:"tormenta",t:["When it rains, the giant is the roof.","Cuando llueve, el gigante es el techo."]}],
