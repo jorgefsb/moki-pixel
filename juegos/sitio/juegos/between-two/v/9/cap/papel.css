@@ -1,0 +1,70 @@
+/* The paper. Everything lives under #pap (the prop) or .pp-year (a year later). See papel.js */
+#pap{position:absolute;inset:0;z-index:6;pointer-events:none;--pk:var(--k,1);--ppe:cubic-bezier(.22,.8,.24,1);font-family:var(--v,Newsreader,Georgia,serif);transition:opacity .3s,visibility 0s}
+#pap.pp-open{z-index:15}
+#pap.pp-off{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+/* where the small paper rests: move it from here and the script follows */
+.pp-at{position:absolute;visibility:hidden;top:110px;right:max(28px,3vw,env(safe-area-inset-right));width:210px;height:0}
+.pp-dim{position:absolute;inset:0;opacity:0;transition:opacity .4s;background:radial-gradient(60% 70% at 34% 26%,rgba(96,50,12,.62),transparent 72%),rgba(8,7,10,.86)}
+.pp-open .pp-dim{opacity:1;pointer-events:auto}.pp-open.pp-busy .pp-dim{opacity:.72}
+
+.pp-sheet{position:absolute;left:50%;top:50%;width:min(560px,calc(100% - 24px));transform-origin:50% 50%;transition:transform .42s var(--ppe);color:#241810;
+ transform:translate(-50%,-50%) translate(var(--sx,0px),var(--sy,0px)) rotate(3.2deg) scale(var(--ss,.37))}
+.pp-open .pp-sheet{transform:translate(-50%,-50%) rotate(-.9deg) scale(var(--bs,1))}
+.pp-now .pp-sheet,.pp-now .pp-dim,.pp-now .pp-n,.pp-now .pp-fly{transition:none}
+.pp-fly{transition:transform .22s var(--ppe)}
+#pap:not(.pp-open) .pp-sheet:hover .pp-fly{transform:translateY(-8px) rotate(-1.4deg) scale(1.035)}
+.pp-btn{position:absolute;inset:0;z-index:9;width:100%;height:100%;pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+.pp-btn:focus{outline:none}.pp-btn:focus-visible{outline:5px solid var(--lamp,#ffb24d);outline-offset:3px}.pp-open .pp-btn:focus-visible{outline-width:2px}.pp-busy .pp-btn:focus-visible{outline-color:transparent}.pp-folded .pp-btn{height:53%}
+.pp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.pp-in{position:relative;padding:calc(38px*var(--pk)) 10.5% calc(18px*var(--pk)) 9.5%}
+.pp-sheet canvas,.pp-year canvas{position:absolute;pointer-events:none}
+canvas.pp-tex{inset:0;width:100%;height:100%}canvas.pp-sha{left:-12%;top:-12%;width:124%;height:124%}
+.pp-rows{position:relative;list-style:none;margin:0;padding:0;font-size:calc(clamp(20px,5.4vw,27px)*var(--pk))}
+.pp-row{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:3.45em;padding-top:.5em}.pp-has{padding-top:.86em}
+.pp-row+.pp-row{margin-top:0}
+.pp-rule{position:absolute;left:-3%;bottom:.98em;width:106%;height:5px;overflow:visible;pointer-events:none}.pp-rule path{fill:none;stroke:#5c7486;stroke-width:1.5;opacity:.62;vector-effect:non-scaling-stroke}
+.pp-t{position:relative;margin:0 0 .92em;padding:0 .1em;font-style:italic;font-weight:430;line-height:1.08;letter-spacing:-.008em;text-align:left;overflow-wrap:anywhere}
+.pp-w{display:inline-block;transform:translateY(var(--wy,0)) rotate(var(--wr,0deg)) skewX(var(--sk,-3deg))}.pp-her{--sk:-7deg}.pp-you{--sk:1deg}
+/* three inks: hers is brown and leans, yours is blue black, the one you share is black */
+.pp-her{color:#48230f}.pp-you{color:#1b2650}.pp-both{color:#1f1512}.pp-heard{color:#9b0055}
+.pp-tag{position:absolute;right:0;bottom:.02em;margin:0;font:italic 500 calc(14px*var(--pk))/1.15 var(--v,Newsreader,Georgia,serif);color:#9b0055;white-space:nowrap;transform-origin:100% 0;transition:transform .42s var(--ppe)}
+#pap:not(.pp-open) .pp-tag{transform:scale(1.6)}
+.pp-tag:before{content:"";display:inline-block;width:.95em;height:.5em;margin-right:.35em;border:solid;border-width:0 0 1.5px 1.5px;border-radius:0 0 0 .5em;vertical-align:.18em;opacity:.8}
+.pp-scar{position:absolute;left:.15em;top:0;margin:0;max-width:100%;font-size:.6em;line-height:1.25;font-style:italic;text-decoration:none;color:#5b4431;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.pp-scar span{opacity:.82}
+.pp-old{position:absolute;left:0;right:0;bottom:0}
+.pp-ink{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}.pp-ink path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.pp-wait .pp-now-t,.pp-wait .pp-tag,.pp-wait .pp-scar,.pp-wait .pp-scarx{opacity:0}
+.pp-glow{position:absolute;inset:-2% -9% 4%;opacity:0;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,150,.95),rgba(255,190,84,.45) 55%,transparent)}
+/* the foot of the page: count, then names */
+.pp-foot{position:relative;height:calc(66px*var(--pk));margin-top:calc(2px*var(--pk))}
+.pp-n{position:absolute;right:-4%;bottom:0;font-size:calc(46px*var(--pk));line-height:1;font-style:italic;font-weight:480;color:#4a2c14;transform-origin:100% 100%;transition:transform .42s var(--ppe),opacity .3s;font-variant-numeric:lining-nums}
+.pp-open .pp-n{transform:scale(.55)}.pp-signed .pp-n{opacity:0}
+.pp-sig{position:absolute;bottom:calc(8px*var(--pk));width:45%;height:calc(66px*var(--pk));overflow:visible}.pp-sig path{fill:none;stroke:currentColor;stroke-linecap:round}
+.pp-sig.pp-a{left:-1%;color:#48230f}.pp-sig.pp-b{right:-1%;color:#1b2650}
+.pp-date{position:absolute;left:0;right:0;bottom:calc(-9px*var(--pk));margin:0;text-align:center;font-size:calc(15px*var(--pk));line-height:1.1;font-style:italic;color:#4a3626}
+.pp-pen{position:absolute;left:0;top:0;width:150px;height:190px;overflow:visible;opacity:0;z-index:8;pointer-events:none}
+/* one fold */
+.pp-fold{position:absolute;inset:0;perspective:1500px;z-index:7;pointer-events:none}
+.pp-half{position:absolute;inset:0;clip-path:inset(-6% -6% 47.5% -6%)}
+.pp-flap{position:absolute;inset:0;transform-origin:50% 52.5%;transform-style:preserve-3d;transform:rotateX(180deg)}
+.pp-face{position:absolute;inset:0;clip-path:inset(52.5% -6% -6% -6%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pp-back{transform:rotateX(180deg);transform-origin:50% 52.5%;clip-path:inset(0 0 47.5% 0)}.pp-back canvas.pp-tex{top:4.6%}
+.pp-shade{position:absolute;inset:0;background:#1a0d06;opacity:0}
+.pp-folded .pp-sheet>.pp-fly>.pp-in,.pp-folded .pp-sheet>.pp-fly>.pp-sha{visibility:hidden}
+canvas.pp-sha2{left:-12%;top:-5%;width:124%;height:64%}
+
+/* a year later */
+.pp-year{position:relative;width:100%;max-width:640px;color:#2c1c10;font-family:var(--v,Newsreader,Georgia,serif);--pk:var(--k,1);isolation:isolate}
+.pp-year .pp-in{padding:calc(46px*var(--pk)) 9% calc(44px*var(--pk))}
+.pp-year .pp-rows{font-size:calc(clamp(20px,5.2vw,26px)*var(--pk))}
+.pp-year .pp-row{min-height:0;padding-top:0;display:block}.pp-year .pp-row+.pp-row{margin-top:calc(24px*var(--pk))}
+.pp-year .pp-l{position:relative;padding-bottom:.18em}.pp-year .pp-l .pp-t{margin:0;color:#38240f}.pp-year .pp-rule{bottom:-2px}
+.pp-year .pp-bad .pp-t{color:#48301c}.pp-year .pp-ink{color:#5a1f12}
+.pp-y{margin:.55em 0 0 1.2em;font-size:calc(17.5px*var(--pk));line-height:1.34;font-weight:460;color:#2c1c10;text-align:left}
+@media(max-aspect-ratio:1/1){.pp-at{top:98px;right:max(7px,env(safe-area-inset-right));width:min(132px,34vw)}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.pp-at{top:64px;right:max(14px,env(safe-area-inset-right));width:128px}}
+@media(prefers-reduced-motion:reduce){#pap,#pap *,.pp-year *{transition:none!important;animation:none!important}}
+/* a hair of bleed in the ink, where the browser draws it sharp */
+@supports not (font:-apple-system-body){.pp-open .pp-t,.pp-year .pp-t{filter:url(#pp-bleed)}}

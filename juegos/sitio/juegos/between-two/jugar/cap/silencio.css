@@ -44,3 +44,5 @@
 @media(max-aspect-ratio:1/1) and (max-height:700px){.c4b #opts .rc{display:none}.c4b #opts .last .rc{display:block}}
 @media(max-height:500px) and (min-aspect-ratio:1/1){.c4b #det>span{display:none}.c4b #opts .rc{display:none}.c4b #opts .last .rc{display:block;font-size:13px;margin-top:1px}}
 @media(max-aspect-ratio:1/1) and (max-height:700px){.c4b #det>span{display:none}.c4b #line{font-size:calc(20px*var(--k))}.c4b #opts{gap:5px}.c4b #opts button{min-height:42px;padding-top:6px;padding-bottom:6px;font-size:15px;line-height:1.22}.c4b #opts .rc{font-size:13.500px;margin-top:1px}.c4b #verbs{margin-top:5px}.c4b #hint{font-size:13px;margin:0}}
+
+#c4.c4page .cry{font-size:calc(21px*var(--k));color:var(--ink)}.c4page .cry,.c4page .lt{animation:c4cry .4s .9s both}.c4page .sec{margin-top:0}.c4page h2:focus{outline:0}@keyframes c4cry{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.c4page .cry,.c4page .lt{animation:none}}@media(max-height:500px) and (min-aspect-ratio:1/1){#c4.c4page .cry{font-size:17px}}

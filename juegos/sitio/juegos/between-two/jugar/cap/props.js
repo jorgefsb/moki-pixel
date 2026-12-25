@@ -3,7 +3,9 @@
 window.PROPS={
  /* 5: the paper with three lines */
  5:{on:0,ids:[],
-  mount(N){if(!this.on){this.on=1;Papel.mount($("#g"),{lang:L});Object.assign(Papel.sfx,{pen:()=>S.tone(1500,.5,.012,"sawtooth",900),cross:()=>S.tone(700,.25,.02,"sawtooth",300),fold:()=>S.tone(240,.3,.05,"triangle",120),row:g=>g?S.good():S.bad()})}Papel.lang(L);Papel.set(HOOK.tray(N));Papel.show(true)},
+  /* no car tonight: the clock is midnight. The strings are hers only while chapter 5 is on */
+  words(){const W={here:["It's almost midnight","Ya casi es medianoche"],waits:["The island waits","La isla espera"]};for(const k in W){let v=UI[k];const d=Object.getOwnPropertyDescriptor(UI,k);if(d&&d.get&&d.get.c5)continue;const g=()=>CH.n===5?W[k]:d&&d.get?d.get():v;g.c5=1;if(d&&d.get)Object.keys(d.get).forEach(x=>g[x]=1);Object.defineProperty(UI,k,{configurable:true,enumerable:true,get:g,set(x){d&&d.set?d.set(x):v=x}})}},
+  mount(N){this.words();if(!this.on){this.on=1;Papel.mount($("#g"),{lang:L});Object.assign(Papel.sfx,{pen:()=>S.tone(1500,.5,.012,"sawtooth",900),cross:()=>S.tone(700,.25,.02,"sawtooth",300),fold:()=>S.tone(240,.3,.05,"triangle",120),row:g=>g?S.good():S.bad()})}Papel.lang(L);Papel.set(HOOK.tray(N));Papel.show(true)},
   beat(){Papel.show(true)},
   before(N,c){this.ids=N.paper.slice();if(c&&c.line)sv.tut.pen=1},
   tip(N,n,cur){if(!n.pen&&N.i<3&&cur.some(c=>c.pen))return["New: the pen. That line goes on the paper instead of an answer. Only three fit, and they decide how this ends.","Nuevo: la pluma. Ese renglón va al papel, en lugar de contestar. Nada más caben tres, y de ellos depende el final."];if(n.pen&&!n.ink&&N.paper.length){n.ink=1;return["Brown ink is for her. Blue is for you. The paper needs both. Black counts for both.","La tinta café es de ella. La azul, tuya. El papel necesita las dos. La negra vale por ambas."]}return null},

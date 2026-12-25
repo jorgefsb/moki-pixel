@@ -27,7 +27,8 @@ const BEATS=[
   t:["Tell them I'm counting the glasses. There are six. I'm going to count them again.","Diles que estoy contando los vasos. Son seis. Los voy a volver a contar."],
   h:["Tell them not to count on me. I'm about to go.","Diles que no cuenten conmigo. Ya casi me voy."],
   ho:[{t:["Already? You just got here.","¿Tan pronto? Si vas llegando."],a:["…I said glasses.","…Dije vasos."],f:"tel",o:-1,y:1},
-      {t:["Then go. I'll tell them.","Pues vete. Yo les digo."],a:["You'll tell them what?","¿Les dices qué?"],f:"seria",h:1}],
+      {t:["Then go. I'll tell them.","Pues vete. Yo les digo."],a:["You'll tell them what?","¿Les dices qué?"],f:"seria",h:1},
+      {t:["You've got one foot on the step.","Ya tienes un pie en el escalón."],a:["I'm still talking the other one into it.","Al otro todavía lo estoy convenciendo."],f:"risa",o:1}],
   to:[{t:["Are you coming in?","¿Vas a entrar?"],z:["Hurry up.","Apúrate."],a:["In a minute.","En un minuto."],f:"ciudad"},
       {t:["Do you want help counting?","¿Te ayudo a contar?"],a:["It's six glasses. …Yes.","Son seis vasos. …Sí."],f:"risa",o:1},
       {t:["They're all waiting for you.","Te están esperando todos."],z:["You're letting everyone down.","Le estás fallando a todo mundo."],a:["I know. That's why I'm out here.","Ya sé. Por eso estoy acá afuera."],f:"tel",p:1}],
@@ -35,7 +36,7 @@ const BEATS=[
   ask:{
    amparo:{saw:["She hasn't set foot in this kitchen since the funeral. Eleven months.","No ha pisado esta cocina desde el funeral. Once meses."],
     think:["She's angry with me for giving up the house.","Está enojada conmigo porque voy a entregar la casa."],
-    go:{t:["How long has it been since you came in here?","¿Hace cuánto que no entras aquí?"],a:["Eleven months. Did you do the math, or did my mother?","Once meses. ¿Sacaste la cuenta tú o te la dio mi mamá?"],f:"base",o:2,l:1,k:"c3_eleven"},
+    go:{t:["How long since you were last in that kitchen?","¿Hace cuánto que no entras a esa cocina?"],a:["Eleven months. Did you do the math, or did my mother?","Once meses. ¿Sacaste la cuenta tú o te la dio mi mamá?"],f:"base",o:2,l:1,k:"c3_eleven"},
     bad:{t:["Are you angry with your mother about the house?","¿Estás enojada con tu mamá por lo de la casa?"],z:["This is your fault.","Es culpa tuya."],a:["Is that what she thinks? …I'm the one carrying the boxes.","¿Eso cree? …Si las cajas las voy a cargar yo."],f:"seria",h:1}},
    nico:{flip:1,saw:["She called me at four in the morning. She wanted any audio of Lala. Anything.","Me marcó a las cuatro de la mañana. Quería cualquier audio de Lala. El que fuera."],
     think:["It's for a job. With Salo everything's a job.","Es para un trabajo. Con Salo todo es trabajo."],
@@ -61,7 +62,7 @@ const BEATS=[
     think:["Mom can take it. Whatever it is.","Mi mamá aguanta lo que sea. Tú díselo derecho."],
     go:{t:["What do you most want to hear on it?","¿Qué es lo que más quiere oír?"],a:["Her telling me “put the lid on the pot.” She told me that for forty years.","Que me diga: «Ponle la tapa a la olla». Cuarenta años me lo dijo."],o:2,l:1,k:"c3_lid",m:["Out on the patio, nobody is counting anymore.","En el patio ya nadie está contando."]},
     bad:{t:["Something happened to the recording.","Le pasó algo a la grabación."],a:["What happened? Salomé! What happened?","¿Qué le pasó? ¡Salomé! ¿Qué le pasó?"],h:1,x:1,told:1,m:["Salomé heard you from the patio.","Salomé te oyó desde el patio."]}},
-   cuca:{flip:1,saw:["Amparo asked for it Monday, Wednesday and Friday. The girl went paler every time.","Amparo se la pidió el lunes, el miércoles y el viernes. Cada vez la muchacha se puso más pálida."],
+   cuca:{flip:1,saw:["Amparo asked for it Thursday, Friday and again yesterday. The girl went paler every time.","Amparo se la pidió el jueves, el viernes y otra vez ayer. Cada vez la muchacha se puso más pálida."],
     think:["Amparo just wants company to cry with.","Lo que Amparo quiere es llorar acompañada."],
     go:{t:["How many times have you asked her for it?","¿Cuántas veces se la ha pedido?"],a:["Three. …Four. That's a lot, isn't it?","Tres. …Cuatro. Son muchas, ¿verdad?"],o:2,l:1,k:"c3_asks",m:["Amparo looked at the patio and turned down the flame.","Amparo volteó al patio y le bajó a la lumbre."]},
     bad:{t:["What if you two just cried together, without it?","¿Y si nomás lloran juntas, sin grabación?"],a:["The things people walk in here and say to me.","Las cosas que me vienen a decir con la cuchara en la mano."],h:1,m:["She went back to the pot.","Se volteó a la olla."]}}}},
@@ -91,7 +92,8 @@ const BEATS=[
   t:["I said I'd do it after the soup. Then I said after the rice. I'm running out of food.","Les dije que después de la sopa. Luego, que después del arroz. Se me está acabando el menú."],
   h:["I said after the soup, I'm out. I'm running out of patience.","Les dije que después de la sopa, adiós. Se me está acabando la paciencia."],
   ho:[{t:["I'll get our jackets.","Voy por las chamarras."],a:["We haven't even eaten. Where are you going?","Ni hemos cenado. ¿A dónde vas?"],f:"tel",o:-1},
-      {t:["You can't do that to your mother.","No le puedes hacer eso a tu mamá."],a:["…Thanks. I didn't have that one yet.","…Gracias. Ésa me faltaba."],f:"seria",h:1}],
+      {t:["You can't do that to your mother.","No le puedes hacer eso a tu mamá."],a:["…Thanks. I didn't have that one yet.","…Gracias. Ésa me faltaba."],f:"seria",h:1},
+      {t:["That glass is already dry.","Ese vaso ya está seco."],a:["Don't tell it. It's all I've got left to do.","No le digas. Es lo único que me queda por hacer."],f:"risa",o:1}],
   to:[{t:["I can tell them for you.","Si quieres, les digo yo."],z:["You can't do this on your own.","Tú sola no puedes."],a:["No. Thank you. No.","No. Gracias. No."],f:"seria",o:-1,p:1},
       {t:["There's always dessert.","Todavía queda el postre."],a:["It's jello. It won't buy me much time.","Es gelatina. No me va a alcanzar."],f:"risa",o:1},
       {t:["What are you afraid they'll say?","¿Qué te da miedo que te digan?"],a:["“You'll make another one.” My mother. Guaranteed.","«Luego haces otra». Mi mamá. Segurísimo."],f:"manos",o:1,l:1,k:"c3_another"}],
@@ -118,13 +120,13 @@ const BEATS=[
       {t:["They started it.","Ellos empezaron."],a:["Of course they did. They've been at it since I was born.","Claro. Llevan toda mi vida empezando."],f:"tel"},
       {t:["You're right. I should have asked you.","Tienes razón. Te tenía que preguntar a ti."],a:["So ask me. …Lala told me “turn that off and sit down.” I didn't.","Pues pregúntame. …Lala me dijo «apaga eso y siéntate». Y no me senté."],f:"manos",o:1,r:1,l:1,k:"c3_off",dir:1}],
   to:[],
-  s:{a:["That much, huh.","Así de tanto."],f:"tel"}},
+  s:{a:["That much, huh.","¿Tanto así?"],f:"tel"}},
 
  {id:"c3_table",who:"mesa",w:"fix",f:"c3_mesa",hf:"c3_mesa",
   d:["Salomé has come in. She's standing behind her chair. Amparo clears a space for the speaker.","Salomé ya entró. Está de pie, detrás de su silla. Amparo hace lugar para la bocina."],
   t:["All right, sweetheart. Put my mother on for us.","Ahora sí, hija. Ponnos a mi mamá."],
   h:["Well? Who's going to do something about this?","Ahora sí, a ver. ¿Quién va a hacer algo?"],
-  ho:[{t:["The drive died. It's nobody's fault.","El disco se murió. No es culpa de nadie."],x:1,told:1,e:"told"},{t:["Nico, play your voice note.","Nico, pon tu nota de voz."],x:1,sup:1,e:"sup"}],
+  ho:[{t:["The drive died. It's nobody's fault.","El disco se murió. No es culpa de nadie."],x:1,told:1,e:"told"},{t:["Nico, play your voice note.","Nico, pon tu nota de voz."],x:1,sup:1,e:"sup"},{t:["(Pull her chair out.)","(Acercarle la silla.)"],o:1,e:"here"}],
   to:[],
   s:{e:"quiet"}}];
 
@@ -163,7 +165,7 @@ const HER={ /* her question, answered depending on what you did in there */
  none:{t:["Not much. I'd rather ask you.","Poco. Prefiero preguntarte a ti."],a:["Then find a better question. Nobody in there is asking me any.","Pues búscate una buena pregunta. Adentro nadie me ha hecho ninguna."],f:"tel",o:1},
  no0:{t:["Nothing.","Nada."],a:["Impossible. My mother tells the bus driver everything.","Imposible. Mi mamá le cuenta hasta al del gas."],f:"tel"},
  no1:{t:["Nothing.","Nada."],a:["The door's open. I heard you.","La puerta está abierta. Te oí."],f:"seria",h:1},
- all:{t:["Everything. Nobody in there can keep a secret.","De todo. Tu mamá platica muchísimo."],a:["And you took notes.","Y tú tomaste apuntes."],f:"seria",o:-1,q:1}};
+ all:{t:["Everything. Nobody in there can keep a secret.","De todo. Ahí adentro nadie guarda un secreto."],a:["And you took notes.","Y tú tomaste apuntes."],f:"seria",o:-1,q:1}};
 const END={
  told:{t:["The drive died. It's nobody's fault.","El disco se murió. No es culpa de nadie."],x:1,told:1,e:"told",v:-9},
  late:{t:["Tell them how you lost it.","Cuéntales cómo se perdió."],p:1,e:"told"},
@@ -188,9 +190,9 @@ function options(N,b,clear,seen){
  /* with no page attached (automatic players), a trip to the kitchen is one more move, and they stop before Salomé notices */
  else if(b.ask&&!N.ui&&!off&&asked(N)<2)for(const who in b.ask)for(const half of["saw","think"])a.push(Object.assign(card(b,who,half),{trip:[who,half]}));
  return a}
-function apply(N,c,b){if(c.trip)ask(N,b,c.trip[0],c.trip[1]);if(c.half==="think"&&c.h)N.op=1;if(c.h&&b&&b.ho&&b.ho.includes(c))N.mis=1;for(const k of["told","sup","lie","dir"])if(c[k]){if(!N[k]&&k!=="dir")N.when=b.id;N[k]=1}if(c.e==="stop")N.sup=0;if(c.told)CAP.load(N);if(c.q)N.q++;if(!N.ui&&c.z)N.heard.push({b:b.id,y:c.t,s:c.z})}
+function apply(N,c,b){if(c.trip)ask(N,b,c.trip[0],c.trip[1]);if(c.half==="think"&&c.h)N.op=1;if(c.h&&b&&b.ho&&b.ho.includes(c))N.mis=1;for(const k of["told","sup","lie","dir"])if(c[k]){if(!N[k]&&k!=="dir"&&!N.told)N.when=b.id;N[k]=1}if(c.e==="stop")N.sup=0;if(c.told)CAP.load(N);if(c.q)N.q++;if(!N.ui&&c.z)N.heard.push({b:b.id,y:c.t,s:c.z})}
 function ending(N,e){
- const lost=N.breaths>=5||N.away>=4,warm=N.o>=4&&N.h<=1&&N.l>0&&N.r>0&&N.p<2&&!lost&&!N.lie&&asked(N)>0;
+ const lost=N.breaths>=6||N.away>=4,warm=N.o>=4&&N.h<=1&&N.l>0&&N.r>0&&N.p<2&&!lost&&!N.lie&&(asked(N)>0||e==="nine");
  if(N.told)return"told";if(N.sup)return"fixed";if(lost)return"gone";if(N.h>=2)return"hurt";
  if(warm&&e==="spoon")return"under";if(warm&&e==="nine")return"nine";
  if(asked(N)>=3&&!N.dir)return"notes";
@@ -216,7 +218,7 @@ const FACTS={
  c3_patio:["The rain was recorded here, with the kitchen window open.","La lluvia la grabó aquí, con la ventana de la cocina abierta."],
  c3_pens:["Amparo can't sign the papers for the house.","Amparo no puede firmar los papeles de la casa."],
  c3_screw:["Nico doesn't want to finish fixing the radio.","Nico no quiere acabar de arreglar el radio."]};
-const SHORT={c3_eleven:["Eleven months outside","Once meses sin entrar"],c3_four:["Four in the morning","Las cuatro de la mañana"],c3_tile:["Her tile","Su mosaico"],c3_lid:["“Put the lid on”","«Ponle la tapa»"],c3_asks:["Asked four times","Se la pidió cuatro veces"],c3_nine:["“Did you eat?”","«¿Ya comiste?»"],c3_note:["Nine seconds","Nueve segundos"],c3_window:["Out the window","Por la ventana"],c3_car:["Alone in the car","A solas en el carro"],c3_another:["“You'll make another”","«Luego haces otra»"],c3_counts:["She counts when scared","Cuenta cuando hay miedo"],c3_last:["Lala's last week","La última semana"],c3_spoon:["Lala's spoon","La cuchara de Lala"],c3_off:["“Turn that off”","«Apaga eso»"],c3_worn:["The worn spoon","La cuchara gastada"],c3_patio:["Rain on this patio","La lluvia de este patio"],c3_pens:["Four dry pens","Cuatro plumas"],c3_screw:["The extra screw","El tornillo que sobra"]};
+const SHORT={c3_eleven:["Eleven months outside","Once meses sin entrar"],c3_four:["Four in the morning","Las cuatro de la mañana"],c3_tile:["Her tile","Su mosaico"],c3_lid:["“Put the lid on”","«Ponle la tapa»"],c3_asks:["Asked four times","Se la pidió cuatro veces"],c3_nine:["“Did you eat?”","«¿Ya comiste?»"],c3_note:["Nine seconds","Nueve segundos"],c3_window:["Out the window","Por la ventana"],c3_car:["Alone in the car","A solas en el carro"],c3_another:["“You'll make another”","«Luego haces otra»"],c3_counts:["She counts when scared","Cuenta cuando tiene miedo"],c3_last:["Lala's last week","La última semana"],c3_spoon:["Lala's spoon","La cuchara de Lala"],c3_off:["“Turn that off”","«Apaga eso»"],c3_worn:["The worn spoon","La cuchara gastada"],c3_patio:["Rain on this patio","La lluvia de este patio"],c3_pens:["Four dry pens","Cuatro plumas"],c3_screw:["The extra screw","El tornillo que sobra"]};
 
 const ENDS={
  under:{win:1,f:"c3_cuca",by:["cuca","her"],f2:"gana",t:["Under the rain","Debajo de la lluvia"],
@@ -292,9 +294,12 @@ const CAP={n:3,key:"c3",title:["The kitchen","La cocina"],cover:"c3_cocina",
   win:["Sunday dinner at her grandmother Lala's house. Lala died eleven months ago. At nine they want to hear the recording of her kitchen. Yes, the one on the dead drive. Salomé hasn't told them.","Cena del domingo en casa de Lala, su abuela. Lala murió hace once meses. A las nueve quieren oír la grabación de su cocina. Sí, la del disco que se murió. Salomé no les ha dicho."],
   lose:["I got you a seat at Sunday dinner. It's at Lala's. That's Salomé's grandmother. She died eleven months ago. At nine they want to hear the recording of her kitchen. Yes, the one on the dead drive. They don't know.","Te conseguí lugar en la cena del domingo. Es en casa de Lala, su abuela, que murió hace once meses. A las nueve quieren oír la grabación de su cocina. Sí, la del disco que se murió. No saben."]}},
  BEATS,FUN,FACTS,SHORT,ENDS,LATER,SPOTS,LOOK,SEEN,FRAME,AWAY,
- WHO,HER,END,OUT,ask,card,asked,
+ WHO,HER,END,OUT,KEPT,ask,card,asked,
+ need:N=>N.l>0&&N.r>0&&asked(N)>0&&!N.lie,
+ /* where this night turned: one moment to go back to */
+ turn(N,k,f){if(k==="gone")return null;if(k==="told"||k==="fixed")return f.at(N.when);if(k==="notes")return f.at("c3_told");if(k==="guest")return N.lie?f.by(p=>p.id==="c3_asked"):!asked(N)?f.at("c3_glasses"):!N.dir?f.at("c3_told"):f.by(p=>p.g<=0);return f.bad()},
  start(N,c){c=c||{};Object.assign(N,{ask:{},good:0,q:0,told:0,sup:0,lie:0,dir:0,op:0,mis:0});N.heard=N.heard||[];if((c.near||0)>=3)N.o=1;if((c.near||0)<=-2)N.o=-1;CAP.load(N)},
- load(N){for(let i=0;i<3;i++)BEATS[4+i]=(N.told?OUT:KEPT)[i];if(N.told&&N.fun==="c3_later")N.fun=null},
+ load(N){const from=["c3_later","c3_told","c3_table"].indexOf(N.when);/* only the moments after you told it change */for(let i=0;i<3;i++)BEATS[4+i]=(N.told&&i>from?OUT:KEPT)[i];if(N.told&&N.fun==="c3_later")N.fun=null},
  /* the moment that decided it, said once */
  /* newer motor: right under the title. Older one: further down */
  why(N,end){return CAP.cause(N,end)[0]||null},
@@ -305,7 +310,7 @@ const CAP={n:3,key:"c3",title:["The kitchen","La cocina"],cover:"c3_cocina",
   if(end==="guest")o.push(N.lie?["You told Amparo she'd brought it. Everyone sat down to wait for it.","Le dijiste a Amparo que sí la trajo. Todos se sentaron a esperarla."]:!asked(N)?["Three people were in that kitchen. You didn't ask any of them.","Había tres personas en esa cocina. No le preguntaste a ninguna."]:!N.dir&&ran?RAN:!N.dir?["When she asked what they'd told you, she was waiting for you to ask her.","Cuando te preguntó qué te habían dicho, esperaba que le preguntaras a ella."]:["You did ask her. You just hadn't gotten close enough yet.","Sí le preguntaste. Te faltó acercarte antes."]);
   if(end==="hurt")o.push(N.op?["Some of what you said was somebody else's opinion.","Algo de lo que dijiste era la opinión de alguien más."]:N.mis?["You answered what you thought you heard, not what was said.","Contestaste lo que creíste oír, no lo que te dijeron."]:N.p>1?["You offered to do it for her. More than once.","Le quisiste resolver las cosas. Más de una vez."]:["She asked you a real question and got half an answer.","Te hizo una pregunta en serio y le contestaste a medias."]);
   if(end==="notes")o.push(ran?RAN:["She asked what they'd told you. That was the moment to ask her.","Te preguntó qué te habían dicho. Ahí le tocaba a ella contarte."]);
-  if(end==="gone")o.push(N.breaths>=5?["Hearing everything right has a price. From the third time on, people notice you're not there.","Oír bien cada cosa también cuesta. Desde la tercera vez se nota que no estás."]:["You looked around more than you listened.","Viste más de lo que oíste."]);
+  if(end==="gone")o.push(N.breaths>=6?["Hearing everything right has a price. From the third time on, people notice you're not there.","Oír bien cada cosa también cuesta. Desde la tercera vez se nota que no estás."]:["You looked around more than you listened.","Viste más de lo que oíste."]);
   return o},
  options,apply,ending,
  tray(){return[]},

@@ -1,8 +1,8 @@
 /* The paper: a creased sheet, three ruled lines, ink that writes itself. Global `Papel`. No libraries.
    mount(parent,{lang,onTap}) set(lines) write(lines,i,crossed) sign(text) year(el,rows) lang(l) show(b) skip() sfx */
 const Papel=(()=>{
-const NS="http://www.w3.org/2000/svg",UI={paper:["The paper","El papel"],heard:["as you heard it","como lo oíste"]};
-let L=0,root,at,dim,sheet,fly,inn,rows,foot,num,btn,live,penEl,opt={},lines=[],open=false,run=null,folded=false,signed=null,R=1.3;
+const NS="http://www.w3.org/2000/svg",UI={paper:["The paper","El papel"],heard:["as you heard it","como lo oíste"],tap:["Tap to read it","Tócalo para leerlo"],key:[[["Brown","Café"],["what she needs","lo que ella necesita"],"her"],[["Blue","Azul"],["what you need","lo que tú necesitas"],"you"],[["Black","Negro"],["for both of you","para ella y para ti"],"both"]]};
+let L=0,root,at,dim,sheet,fly,inn,rows,foot,num,btn,live,keyEl,tapEl,penEl,opt={},lines=[],open=false,run=null,folded=false,signed=null,R=1.3;
 const was={},years=new Set(),sfx={};
 const T=t=>Array.isArray(t)?(t[L]!=null?t[L]:t[0]):t==null?"":String(t);
 const mk=(n,c,t)=>{const e=document.createElement(n);if(c)e.className=c;if(t!=null)e.textContent=t;return e};
@@ -93,18 +93,19 @@ async function act(fn){while(run){skip();await run.done}const k=run={cut:calm(),
 /* ---------- the prop ---------- */
 function place(){if(!root||!sheet)return;const p=root.clientWidth,q=root.clientHeight,w=sheet.offsetWidth,h=sheet.offsetHeight;if(!w||!p)return;const s=at.offsetWidth/w,H=h*s;
  sheet.style.setProperty("--ss",s.toFixed(4));sheet.style.setProperty("--sx",(at.offsetLeft+at.offsetWidth/2-p/2).toFixed(1)+"px");sheet.style.setProperty("--sy",(at.offsetTop+H/2-q/2).toFixed(1)+"px");
- sheet.style.setProperty("--bs",Math.min(1,(q-24)/h,(p-20)/w).toFixed(4));
+ tapEl.style.left=Math.min(at.offsetLeft+at.offsetWidth/2,p-tapEl.offsetWidth/2-6)+"px";tapEl.style.top=at.offsetTop+H+8+"px";sheet.style.setProperty("--bs",Math.min(1,(q-24)/h,(p-20)/w).toFixed(4));
  const k=h/w;if(Math.abs(k/R-1)>.04||!inn.tex.width){R=k;bake(inn.tex,inn.sha,k,{seed:41});if(folded)dressFold()}}
+function legend(){tapEl.textContent=T(UI.tap);root.classList.toggle("pp-none",!lines.length);keyEl.textContent="";UI.key.forEach(k=>{const s=mk("span");s.append(mk("b","pp-"+k[2],T(k[0])),": "+T(k[1]));keyEl.append(s)})}
 function count(){const n=lines.length;num.textContent=n+"/3"}
 function label(){btn.setAttribute("aria-label",T(UI.paper));btn.setAttribute("aria-expanded",String(open));rows.setAttribute("aria-label",T(UI.paper))}
 function row(l){const li=mk("li","pp-row");li.append(rule());if(!l){li.setAttribute("aria-hidden","true");return li}
  const c="pp-"+(l.heard?"heard":l.own==="her"||l.own==="you"?l.own:"both");
  if(was[l.id]){li.classList.add("pp-has");const d=mk("del","pp-scar");words(d,T(was[l.id]));li.append(d)}
  const p=mk("p","pp-t pp-now-t "+c);words(p,T(l.t));li.append(p);if(l.heard)li.append(mk("small","pp-tag",T(UI.heard)));return li}
-function draw(){rows.textContent="";for(let i=0;i<3;i++)rows.append(row(lines[i]));rows.querySelectorAll(".pp-scar").forEach(strike);count();label();place()}
+function draw(){rows.textContent="";for(let i=0;i<3;i++)rows.append(row(lines[i]));rows.querySelectorAll(".pp-scar").forEach(strike);count();label();legend();place()}
 function big(b){open=b;root.classList.toggle("pp-open",b);btn.setAttribute("aria-expanded",String(b))}
 function unfold(){folded=false;root.classList.remove("pp-folded");const f=fly.querySelector(".pp-fold");if(f)f.remove()}
-function tap(){if(run){skip();return}if(folded)unfold();if(calm())root.classList.add("pp-now");else root.classList.remove("pp-now");big(!open);if(opt.onTap)opt.onTap(open)}
+function tap(){root.classList.add("pp-read");if(run){skip();return}if(folded)unfold();if(calm())root.classList.add("pp-now");else root.classList.remove("pp-now");big(!open);if(opt.onTap)opt.onTap(open)}
 const PEN='<defs><linearGradient id="pp-pb" x1="0" x2="1"><stop offset="0" stop-color="#6b4a2c"/><stop offset=".22" stop-color="#2a1a14"/><stop offset=".7" stop-color="#120b0c"/><stop offset="1" stop-color="#4a1838"/></linearGradient><linearGradient id="pp-pg" x1="0" x2="1"><stop offset="0" stop-color="#fff0c0"/><stop offset=".35" stop-color="#e0a24a"/><stop offset="1" stop-color="#6e3f14"/></linearGradient><filter id="pp-ps" x="-60%" y="-20%" width="260%" height="150%"><feGaussianBlur stdDeviation="4"/></filter></defs><g transform="rotate(-58)" opacity=".42"><path d="M0 0L7-20 9-150H-7L-5-20z" fill="#1c0d05" filter="url(#pp-ps)" transform="rotate(118)"/></g><g transform="rotate(38)"><path d="M0 0C-1.5-7-6-14-5.4-25H5.4C6-14 1.5-7 0 0z" fill="url(#pp-pg)"/><path d="M0-1V-13" stroke="#4a2a0c" stroke-width=".9"/><circle cy="-14" r="1.3" fill="#3a200a"/><path d="M-5.4-25L-6.6-34H6.6L5.4-25z" fill="#1a1012"/><path d="M-6.6-34C-7.6-60-8.6-84-8.6-104H8.6C8.6-84 7.6-60 6.6-34z" fill="url(#pp-pb)"/><path d="M-8.8-104h17.6v6H-8.8z" fill="url(#pp-pg)"/><path d="M-8.6-104C-8.6-140-8-160-6-172-4-178 4-178 6-172 8-160 8.6-140 8.6-104z" fill="url(#pp-pb)"/><path d="M-5.2-40C-6-70-6.4-120-5-165" fill="none" stroke="#ffd9a0" stroke-width="1.3" opacity=".55" stroke-linecap="round"/></g><circle r="2" fill="#fff3cf"/>';
 
 function mount(parent,o){opt=o||{};if(opt.lang!=null)L=opt.lang?1:0;if(root)root.remove();
@@ -112,7 +113,7 @@ function mount(parent,o){opt=o||{};if(opt.lang!=null)L=opt.lang?1:0;if(root)root
  inn.sha=mk("canvas","pp-sha");inn.tex=mk("canvas","pp-tex");inn.sha.width=inn.tex.width=0;rows=mk("ol","pp-rows");foot=mk("div","pp-foot");num=mk("span","pp-n");btn=mk("button","pp-btn");btn.type="button";live=mk("p","pp-sr");live.setAttribute("aria-live","polite");
  penEl=sv("svg",{class:"pp-pen","aria-hidden":"true"});penEl.innerHTML=PEN;rows.id="pp-rows";btn.setAttribute("aria-controls","pp-rows");
  const f=sv("svg",{width:0,height:0,"aria-hidden":"true",style:"position:absolute"});f.innerHTML='<filter id="pp-bleed" x="-3%" y="-10%" width="106%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.7" xChannelSelector="R" yChannelSelector="G"/></filter>';
- foot.append(num);inn.append(inn.tex,rows,foot,penEl);fly.append(inn.sha,inn);sheet.append(fly,btn);root.append(f,at,dim,sheet,live);parent.append(root);
+ foot.append(num);inn.append(inn.tex,rows,foot,penEl);fly.append(inn.sha,inn);sheet.append(fly,btn);keyEl=mk("p","pp-key");keyEl.setAttribute("aria-hidden","true");tapEl=mk("p","pp-tap");tapEl.setAttribute("aria-hidden","true");root.append(f,at,dim,sheet,keyEl,tapEl,live);parent.append(root);
  btn.onclick=e=>{e.stopPropagation();tap()};dim.onclick=e=>{e.stopPropagation();if(open||run)tap()};
  btn.onkeydown=e=>{if(e.key==="Enter"||e.key===" "||e.key==="Escape")e.stopPropagation();if(e.key==="Escape"&&open)tap()};btn.onkeyup=e=>{if(e.key===" ")e.stopPropagation()};
  folded=false;signed=null;open=false;run=null;R=1e-3;root.classList.add("pp-now");draw();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!run&&!calm())root.classList.remove("pp-now")}));

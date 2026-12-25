@@ -26,7 +26,7 @@ const DOOR={
   o:[["Word for word","Tal cual"],["I tone it down","Le bajo dos rayitas"],["I forget it on purpose","Se me olvida a propósito"]],
   sal:2,s:["My mom still doesn't know about the couch.","Mi mamá todavía no sabe lo del sillón."]},
  {id:"n3b",q:["After that kitchen, what did you feel like doing?","Después de esa cocina, ¿qué te dieron ganas de hacer?"],
-  o:[["Staying for dinner","Quedarme a cenar"],["Running","Salir corriendo"],["No idea, I got lost in the messages","Ni idea, me perdí con los recados"]],
+  o:[["Staying for dinner","Quedarme a cenar"],["Running","Salir corriendo"],["No idea, I lost track of who said what","Ni idea, me perdí con los recados"]],
   sal:1,s:["And they're my family.","Y eso que es mi familia."]}],
 4:[{id:"n4a",q:["A long silence with someone you like is…","Un silencio largo con alguien que te gusta es…"],
   o:[["The best part","Lo mejor"],["Torture","Una tortura"],["When I take out my phone","Cuando saco el celular"]],
@@ -41,14 +41,14 @@ const DOOR={
   o:[["I'm coming","Vengo"],["Only if things change","Sólo si algo cambia"],["This is my stop","Hasta aquí llego"]],
   sal:0,s:["I'll bring the pen.","Yo pongo la pluma."]}]};
 const DT={door:["The rooftop door","La puerta de la azotea"],
- rule:["Everyone who goes down leaves a mark. Nobody keeps track of whose it is.","Cada quien que baja deja su raya. No se guarda de quién es."],
+ rule:["Everyone who goes down leaves a mark. Nobody keeps track of whose it is.","Quien baja deja su raya. No se guarda de quién es."],
  how:["Drag across your answer to mark it. A tap works too.","Arrastra sobre tu respuesta para rayarla. También sirve un toque."],
  see:["Leave your mark on the door","Dejar tu raya en la puerta"],seen:["Look at the door","Ver la puerta"],
  skip:["Go down without marking","Bajar sin rayar"],more:["One more","Hay otra"],down:["Go down","Bajar"],back:["Back","Regresar"],prev:["Previous","Anterior"],nextQ:["Next","Siguiente"],
  you:["you","tú"],wait:["Looking at the other marks…","Viendo las otras rayas…"],
  first:["Nobody had marked this one. Yours is the first.","Nadie había rayado aquí. La tuya es la primera."],
  one:["There is 1 other mark.","Hay 1 raya más."],many:["There are # other marks.","Hay # rayas más."],
- dark:["Your mark is on the door. You can't make out the others right now.","Tu raya ya está en la puerta. Ahorita no se alcanzan a ver las demás."],
+ dark:["Your mark is on the door.","Tu raya ya está en la puerta."],
  each:["Each mark stands for #.","Cada raya vale por #."],mark:["1 mark","1 raya"],marks:["# marks","# rayas"],
  most:["Most of them are on the same answer as yours.","La mayoría está en la misma que tú."],alone:["None of them is on your answer.","Ninguna está en la tuya."],
  with1:["1 of them is on the same answer as yours.","1 de ellas está en la misma que tú."],withN:["# of them are on the same answer as yours.","# de ellas están en la misma que tú."],of:["# of @","# de @"],
@@ -61,7 +61,7 @@ const doorNights=()=>nightsDone().filter(n=>DOOR[n]);
 const doorLeft=n=>(DOOR[n]||[]).filter(q=>voz.mine(q.id)==null);
 let dr=null;/* {l: questions, i, go: what comes after, out: what the way out says} */
 /* on the way to the next night. Only what you haven't marked yet; with nothing left, you just go down */
-function toDoor(n,go,out){const l=doorLeft(n);if(!l.length)return go();openDoor(l,0,go,out)}
+function toDoor(n,go,out){const l=doorLeft(n).slice(0,1);/* one a night; the other waits in the menu, or for the next time you come down */if(!l.length)return go();openDoor(l,0,go,out)}
 function openDoor(l,i,go,out,all){run++;S.start();cut();S.muff(false);dr={l,i,go,out,all};only("#door");setPhase("door");cls("bent",0);cls("back",0);{const my=dr;voz.load().then(y=>{if(y&&dr&&dr.l===my.l&&phase==="door"&&$("#door .show")&&!$("#door .dc1")){const p=$("#door").scrollTop,f=document.activeElement&&document.activeElement.className;doorPage();$("#door").scrollTop=p;const g=f&&$("#door button."+f.split(" ")[0]);if(g)g.focus({preventScroll:true})}})}S.tone(92,.5,.18,"square",58);setTimeout(()=>S.tone(61,.7,.16,"sine",44),120);
  const e=$("#door");e.textContent="";const g=mk("div","dbg");g.setAttribute("aria-hidden","true");g.append(mk("i"));e.append(g,mk("div","dq"));doorPage()}
 /* hand-made tally marks in groups of five: no two alike, and the same line always gets the same ones. Your mark is the one you drew */
@@ -76,7 +76,7 @@ function keepMark(id,pts){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.
 function doorPage(){const b=$("#door .dq"),q=dr.l[dr.i],h=mk("h2","",T(q.q)),op=mk("div","dos"),ft=mk("div","df"),done=voz.mine(q.id)!=null;b.textContent="";h.tabIndex=-1;
  {const nn=dr.all&&vu().nuevas();b.append(mk("p","dk",T(DT.door)+(dr.l.length>1?"  ·  "+T(DT.of).replace("#",dr.i+1).replace("@",dr.l.length):"")+(nn?"  ·  "+T(nn===1?DT.new1:DT.newN).replace("#",nn.toLocaleString(L?"es-MX":"en-US")):"")),h,op,ft)}$("#door").scrollTop=0;
  if(done)doorShow(q,op,ft,1);
- else{q.o.forEach((o,i)=>op.append(doorOpt(q,o,i,op,ft)));ft.append(mk("p","dn",T(DT.how)),mk("p","dn",T(DT.rule)));if(dr.all)ft.append(doorNav());else ft.append(doorExit(T(DT.skip),"bk",()=>dr.go()));
+ else{q.o.forEach((o,i)=>op.append(doorOpt(q,o,i,op,ft)));if(!sv.tut.door||sv.tut.door===q.id){sv.tut.door=q.id;save();ft.append(mk("p","dn",T(DT.how)),mk("p","dn",T(DT.rule)))}if(dr.all)ft.append(doorNav());else ft.append(doorExit(T(DT.skip),"bk",()=>dr.go()));
   doorFree()}
  h.focus({preventScroll:true})}
 /* with nothing to scroll you can draw in any direction; otherwise up and down moves the page and sideways draws */
