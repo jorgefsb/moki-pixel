@@ -85,3 +85,5 @@ canvas{display:block}#juego{position:fixed;left:var(--lx,0px);top:var(--ly,0px);
 @media(prefers-reduced-motion:reduce){.fin>*,.empieza,.luz.moja .ico,.luces.late1 .ico,.llamar.late1::before,.fan .mano,.fan.orilla2 .mano,.llamar.dio .ico,.vir.si path,.una .nuc,.una .halo,.camino .pun,.borde,.opc i,.trio i,.luz.busca .hueco,.luz.pegada .hueco,#carga::before{animation:none!important}.una .halo{transform:scale(calc(var(--k)*1.45))}.llamar.late1::after,.late i+i{display:none}.late i{animation-duration:3.4s}.luz.moja .ico{opacity:.7}#ui .b:hover{transform:none}}
 
 .obra{font:500 13px/1.2 Outfit,sans-serif;letter-spacing:.02em;color:#F4E8D5;opacity:.82;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+/* la frase de quien vuelve sí convive con el botón de la tormenta */
+#ui .tit .lema.vu{display:block;max-width:17em;text-wrap:balance}[data-marco=vertical] #ui .tit .lema.vu,#ui[data-marco=vertical] .tit .lema.vu{max-width:none}
