@@ -58,11 +58,11 @@ main > section.hero { max-width: none; margin: 0; padding: 0; position: relative
 .kicker::before { content: ''; flex: none; width: 34px; height: 2px; border-radius: 2px; background: var(--orange); }
 .lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--muted); max-width: 44ch; margin: 0; }
 .hero .lead { color: var(--paper); font-size: 20px; line-height: 30px; }
-.ctas { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 28px; }
-.baja { display: flex; align-items: center; gap: 18px; }
+.ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+.baja { display: contents; }
 .baja .btn { flex: none; }
 .ctas .btn { width: 206px; padding: 0 12px; }
-.nota { margin: 0; font-size: 15px; line-height: 22px; color: var(--muted); max-width: 30ch; min-width: 0; }
+.nota { order: 3; flex: 0 0 100%; margin: 0; font-size: 15px; line-height: 22px; color: var(--muted); min-width: 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; border: 2px solid var(--border); background: transparent; text-decoration: none; font: 600 17px/24px Inter, system-ui, sans-serif; color: var(--paper); cursor: pointer; transition: transform .18s cubic-bezier(.2,.9,.25,1.25); }
 .btn:hover { transform: translateY(-2px); color: var(--paper); border-color: var(--paper); }
 .btn:active { transform: translateY(1px) scale(.98); }
@@ -163,7 +163,7 @@ pre { background: #121110; border: 1px solid rgba(244,232,213,.14); border-radiu
   .ctas { gap: 12px; margin-top: 18px; }
   .baja { gap: 14px; }
   .btn { padding: 0 22px; }
-  .ctas .btn { width: 190px; }
+  .ctas .btn { width: auto; flex: 1 1 0; max-width: 220px; }
   /* El mundo empieza debajo de los botones: ni una estrella detrás del texto */
   .mundo { position: relative; height: 268px; margin: 18px -20px 0; background: url(img/cielo.png) right bottom / cover no-repeat; image-rendering: pixelated; }
   .hero-moki { right: auto; left: 50%; margin-left: -128px; bottom: -14px; width: 256px; height: 256px; }

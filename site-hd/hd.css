@@ -42,7 +42,9 @@ html { color-scheme: dark; scrollbar-color: #B99168 #161616; }
 
 /* ---------- Primera pantalla: la tropa completa, en grande ---------- */
 main > section.hero { max-width: 1440px; padding: 40px 40px 0; }
-.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: end; max-width: 1160px; margin: 0 auto 32px; }
+.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: start; max-width: 1160px; margin: 0 auto 32px; }
+/* El párrafo arranca a la altura del título, no arriba de él */
+.hero-copy > div + div { padding-top: 40px; }
 .hero h1 { font-size: 60px; line-height: 1.05; margin: 0; text-wrap: balance; }
 .kicker { display: flex; align-items: center; gap: 10px; font: 600 14px/1.4 Inter, system-ui, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--paper); margin: 0 0 18px; }
 .kicker::before { content: ''; flex: none; width: 34px; height: 2px; border-radius: 2px; background: var(--orange); }
@@ -111,6 +113,7 @@ main > section.mas { padding-top: 0; padding-bottom: 0; }
   .hero-copy, .two { grid-template-columns: minmax(0, 1fr); }
   main > section.hero { padding: 24px 20px 0; }
   .hero-copy { gap: 12px; margin-bottom: 20px; }
+  .hero-copy > div + div { padding-top: 0; }
   .hero h1 { font-size: 38px; line-height: 1.1; }
   .lead { font-size: 18px; line-height: 27px; }
   .kicker { margin-bottom: 12px; }
