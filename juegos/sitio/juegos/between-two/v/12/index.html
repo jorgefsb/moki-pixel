@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Between Two (versión 12)</title><meta name="robots" content="noindex">
+<meta name="description" content="A game about what you hear and what was really said. A Moki Studio game.">
+<meta name="theme-color" content="#0b0a0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Between Two">
+<meta property="og:description" content="She says one thing. You hear another. Her ride comes in eight minutes. A playable night by Moki Studio.">
+<meta property="og:image" content="https://moki.jorgesuarez.com.mx/juegos/between-two/jugar/img/cover.jpg"><meta property="og:url" content="https://moki.jorgesuarez.com.mx/juegos/between-two/jugar/"><link rel="canonical" href="https://moki.jorgesuarez.com.mx/juegos/between-two/jugar/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="cap/promesas.css">
+<link rel="stylesheet" href="cap/cocina.css">
+<link rel="stylesheet" href="cap/silencio.css">
+<link rel="stylesheet" href="cap/papel.css">
+<link rel="stylesheet" href="compartir.css">
+</head>
+<body>
+<div id="g" class="title">
+ <div id="view" aria-hidden="true"><div id="st"><div id="pics"></div><div id="neon"></div>
+  <svg id="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle id="rg" cx="50" cy="50" r="46"/></svg></div></div>
+ <div id="veil"></div><canvas id="rain" aria-hidden="true"></canvas>
+ <div id="face" aria-hidden="true"></div>
+ <div id="spots"></div>
+
+ <div id="tick" hidden><b></b><span></span></div>
+ <div id="top"><a class="mk" data-go="/juegos/">MOK<i>I</i> <span>Studio</span></a><nav><a data-go="/"></a><a data-go="/juegos/"></a></nav></div>
+ <header id="hud" hidden>
+  <div class="nl"><b id="clk">23:50</b><div class="road"><i id="rd"></i><span id="car"><svg viewBox="0 0 34 14" aria-hidden="true"><path d="M2 10V7.4C2 6 3 5.4 5 5.2L9 4.8 13 1.6C13.8 1 14.6.8 15.6.8H22c1.2 0 2 .3 2.8 1L28.4 5l3 .7c1 .3 1.6 1 1.6 2V10h-3a3.4 3.4 0 0 0-6.8 0H11.8A3.4 3.4 0 0 0 5 10z"/><circle cx="8.4" cy="10.4" r="2.4"/><circle cx="26.6" cy="10.4" r="2.4"/></svg></span></div><b id="endT">23:58</b></div>
+  <button id="pz" type="button"><span aria-hidden="true">II</span></button>
+  <p id="goal"><span id="goalT"></span><span id="duo"><span id="nY"></span><span id="near" role="img"><i></i><i></i></span><span>Salomé</span></span></p>
+ </header>
+ <div id="coach" role="status" hidden></div>
+ <div id="toast" role="status" aria-live="polite"></div>
+ <div id="msg" hidden></div>
+
+ <section id="menu">
+  <h1 class="wm"><span id="n1"></span><i></i><span id="n2"></span></h1>
+  <p id="tag"></p>
+  <nav id="mn"></nav>
+  <p class="fine"><a id="by" href="/juegos/between-two/" style="color:inherit"></a><span id="fic"></span></p>
+ </section>
+ <section id="book" hidden><p id="bq"></p><div id="bo"></div><button class="bk" type="button"></button></section>
+ <section id="arrive" hidden><div class="bub"><b></b><p></p></div><button class="main" type="button" id="up"></button><button class="bk" type="button"></button></section>
+ <section id="door" hidden></section>
+ <section id="card" hidden><small></small><h2></h2><p></p></section>
+
+ <section id="talk" hidden>
+  <p id="det"></p><p id="you"></p><p id="line" aria-live="polite"></p>
+  <div id="fuse" aria-hidden="true"></div>
+  <div id="tray" hidden></div>
+  <div id="opts"></div>
+  <div id="verbs">
+   <button type="button" id="vL"><kbd>Q</kbd><span></span></button>
+   <button type="button" id="vH"><kbd class="w"></kbd><span></span></button>
+   <button type="button" id="vQ"><kbd>E</kbd><span></span></button>
+  </div>
+  <p id="hint"></p>
+ </section>
+ <section id="end" hidden></section>
+ <div id="pan" role="dialog" aria-modal="true" hidden></div>
+</div>
+<script src="story.js"></script><script src="rules.js"></script><script src="takes.js"></script><script src="cap/2.js"></script>
+<script src="cap/3.js"></script>
+<script src="cap/4.js"></script>
+<script src="cap/5.js"></script>
+<script src="cap/papel.js"></script>
+<script src="cap/props.js"></script>
+<script src="cap/promesas.js"></script>
+<script src="cap/cocina.js"></script>
+<script src="cap/silencio.js"></script>
+<script src="chapters.js"></script>
+<script src="nights.js"></script>
+<script src="voz.js"></script>
+<script src="vuelta.js"></script>
+<script src="compartir.js"></script>
+<script src="ficha.js"></script>
+<script src="door.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

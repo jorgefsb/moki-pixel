@@ -34,7 +34,8 @@ const LATE={
   t:["Twenty minutes, {joke}. The baker already asked me if I'm lost.","Veinte minutos, {joke}. El panadero ya me preguntó si me dejaron plantada."],
   h:["Twenty minutes. Even the baker says you're a lost cause.","Veinte minutos. Hasta el panadero dice que siempre quedas mal."],
   ho:[{t:["Sorry. I ruin everything.","Perdón. Todo lo echo a perder."],a:["It's a bus. Breathe.","Es un camión. Respira."],f:"seria",o:-1},
-      {y:1,t:["That man doesn't even know me.","Ese señor ni me conoce."],a:["He asked about me. If I was lost.","Preguntó por mí. Que si me habían plantado."],f:"tel",h:1}]},
+      {y:1,t:["That man doesn't even know me.","Ese señor ni me conoce."],a:["He asked about me. If I was lost.","Preguntó por mí. Que si me habían plantado."],f:"tel",h:1},
+      {t:["You saved me the dry part.","Me apartaste el pedazo seco."],a:["I've been defending it for twenty minutes.","Llevo veinte minutos defendiéndolo."],f:"risa",o:1}]},
  lose:{id:"c2_late",w:"judge",f:"tel",hf:"seria",d:["She's been sitting on the low wall for a while. She looks at your feet first.","Lleva rato sentada en la barda. Primero te ve los pies."],
   t:["You're not Teo. Teo has worse shoes.","Tú no eres Teo. Teo trae peores zapatos."],
   h:["You're not Teo. I was hoping for somebody better.","Tú no eres Teo. Yo esperaba a alguien mejor."],
@@ -42,29 +43,29 @@ const LATE={
       {y:1,t:["Sorry to disappoint you.","Perdón por la decepción."],a:["I was talking about the shoes. Yours are better.","Lo decía por los zapatos. Los tuyos están mejor."],f:"tel",o:-1}]}};
 const lateTo=[
  {t:["I was looking at my phone. I walked right past you. Twice.","Venía viendo el teléfono. Pasé frente a ti. Dos veces."],a:["I know. I waved both times.","Ya sé. Las dos veces te saludé."],f:"risa",o:1,r:1},
- pr("tel",["Nice. I'm going to remember you said that.","Órale. Me voy a acordar."],{f:"tel"}),
- {t:["It's five in the morning and I'm here. That has to count for something.","Son las cinco de la mañana y vine. Ya es mucho."],a:["It's 4:51. Don't round up.","Son las 4:51. No redondees."],f:"tel"}];
+ pr("tel",["Nobody asked. But you said it, so now I'm going to remember.","Nadie te lo pidió. Pero ya lo dijiste y me voy a acordar."],{f:"tel"}),
+ {t:["It's five in the morning and I'm here. That has to count for something.","Son las cinco de la mañana y vine. Ya es mucho."],a:["It's four fifty-something. Don't round up.","Son las cuatro cincuenta y algo. No redondees."],f:"tel"}];
 
 const COUNT={
- clash:{id:"c2_count",w:"judge",f:"tel",hf:"seria",d:["She holds up a hand and counts on her fingers.","Levanta una mano y cuenta con los dedos."],
+ clash:{id:"c2_count",w:"judge",f:"tel",hf:"seria",d:["She counts under her breath.","Cuenta en voz baja."],
   t:["Let me see. You're holding the microphone and you're getting the bread. With which arm?","A ver. Tú detienes el micrófono y tú vas por el pan. ¿Con cuál brazo?"],
   h:["You say yes to everything. You're not going to do any of it.","A todo dices que sí. No vas a hacer nada."],
   ho:[{t:["Then do it without me.","Entonces hazlo sin mí."],a:["I was going to, until you said yes.","Eso iba a hacer, hasta que dijiste que sí."],f:"seria",h:1,z:["You're a lot of work.","Das mucho trabajo."]},
       {t:["I'll do all of it. You'll see.","Voy a hacer todo. Vas a ver."],a:["It wasn't a dare.","No era un reto."],f:"seria",p:1,o:-1}],
   s:{a:["Okay. I'll count on one of them. Surprise me.","Bueno. Cuento con una. Sorpréndeme."],f:"tel"}},
- one:{id:"c2_count",w:"judge",f:"base",hf:"seria",d:["She holds up a hand and counts on her fingers.","Levanta una mano y cuenta con los dedos."],
+ one:{id:"c2_count",w:"judge",f:"base",hf:"seria",d:["She counts under her breath.","Cuenta en voz baja."],
   t:["I keep count, you know. Of the things people tell me they're going to do.","Yo llevo la cuenta, ¿sabes? De lo que la gente me dice que va a hacer."],
   h:["I keep count of the people who let me down. You're next.","Yo llevo la cuenta de quién me queda mal. Sigues tú."],
   ho:[{t:["You don't even know me.","Ni me conoces."],a:["That's why I'm counting.","Por eso cuento."],f:"seria",h:1},
       {t:["I won't let you down. Ever.","Yo nunca te voy a fallar."],a:["Ever's a long time. I was thinking of five o'clock.","«Nunca» es mucho. Yo decía a las cinco."],f:"tel",o:-1}],
   s:{a:["You don't have to answer. I'm just letting you know.","No me contestes. Nada más te aviso."],f:"base"}},
- gave:{id:"c2_count",w:"judge",f:"base",hf:"seria",d:["She holds up a hand and counts on her fingers. She folds one back down.","Levanta una mano y cuenta con los dedos. Dobla uno."],
+ gave:{id:"c2_count",w:"judge",f:"base",hf:"seria",d:["She counts under her breath. Then she takes one off.","Cuenta en voz baja. Luego le quita uno."],
   t:["You gave one back. Most people just don't show up.","Me devolviste una. La gente nada más no llega."],
   h:["You gave one back. You're already looking for the way out.","Me devolviste una. Ya andas buscando la salida."],
   ho:[{t:["Better than lying to you.","Mejor eso que mentirte."],a:["That's what I was trying to say.","Eso te estaba tratando de decir."],y:1,f:"tel"},
       {t:["Forget I said anything.","Haz como que no dije nada."],a:["I'm not good at that.","Eso no me sale."],f:"seria",h:1}],
   s:{a:["I'm saying it's a good thing. I should have led with that.","Es algo bueno. Me faltó decir esa parte."],f:"tel"}},
- none:{id:"c2_count",w:"judge",f:"base",hf:"seria",d:["She holds up a hand to count on her fingers. It stays closed.","Levanta una mano para contar con los dedos. No abre ninguno."],
+ none:{id:"c2_count",w:"judge",f:"base",hf:"seria",d:["She counts under her breath. She doesn't get to one.","Cuenta en voz baja. No llega ni a uno."],
   t:["You haven't said you'll do anything. I noticed.","No me has dicho que vas a hacer nada. Me di cuenta."],
   h:["You haven't done anything. Why did you come?","No has hecho nada. ¿A qué viniste?"],
   ho:[{t:["I've been wondering that myself.","Lo mismo me pregunto."],a:["That makes two of us, then.","Pues ya somos dos."],f:"seria",h:1},
@@ -132,7 +133,8 @@ COUNT.gave2={...COUNT.gave,t:["You gave them back. Most people just don't show u
 
 /* ---------- rules ---------- */
 const held=(N,id)=>N.pm[id]==="held",ids=(N,s)=>Object.keys(N.pm).filter(k=>N.pm[k]===s);
-const bent=(N,b)=>N.w.includes(b.w);
+const bent=(N,b)=>N.w.includes(b.w)||N.fun===b.id;
+const FUN=Object.fromEntries(BEATS.filter(b=>/^c2_(bread|buzz)$/.test(b.id)).map(b=>[b.id,{h:b.h,ho:b.ho}]));
 /* which version of a moment comes next. It is fixed when the moment before it ends */
 const calc=(N,i)=>i===0?(N.lost?"lose":"win"):i===5?(held(N,"mic")&&held(N,"pan")?"clash":ids(N,"held").concat(ids(N,"kept"),ids(N,"broken")).length?"one":ids(N,"back").length?(ids(N,"back").length>1?"gave2":"gave"):"none"):i===6?(held(N,"pan")?"pan":held(N,"mic")?"mic":"free"):null;
 const SEEN={
@@ -148,7 +150,7 @@ function own(N,b,off){
    back("pan",{t:["I can't do both. I'm giving you back the one about the bread.","No puedo con las dos. Te devuelvo la del pan."],f:"risa",o:1,v:3}),back("mic",{t:["I can't do both. I'm giving you back the one about the microphone.","No puedo con las dos. Te devuelvo la del micrófono."],f:"tel",o:1,v:1})];
   if(v==="one")return[{t:["Who's winning?","¿Y quién va ganando?"],a:["The baker. Fourteen years, never late.","El panadero. Catorce años y nunca ha llegado tarde."],f:"risa",o:1,l:1},
    {t:["Then I'd rather promise you less.","Entonces prefiero prometerte menos."],a:["Huh. Nobody's ever offered me that.","Mira. Eso nunca me lo habían ofrecido."],f:"base",o:1,r:1}].concat(held(N,"disco")?back("disco",{o:1,v:3}):held(N,"luz")?back("luz",{v:-2}):[]);
-  if(v==="gave"||v==="gave2")return[{t:["I'd rather tell you.","Prefiero avisarte."],a:["So would I. I still only have two hands, though.","Yo también lo prefiero. Nada más que sigo con dos manos."],f:"base",o:1,r:1},
+  if(v==="gave"||v==="gave2")return[{t:["I'd rather tell you ahead of time.","Prefiero avisarte."],a:["Me too. I still only have two hands, though.","Yo también lo prefiero. Nada más que sigo con dos manos."],f:"base",o:1,r:1},
    pr("mic",["This one's smaller. Good. Arm up, no breathing.","Ésta sí es de tu tamaño. Brazo arriba y sin respirar."],{f:"risa",v:2}),
    {t:["Is that a complaint?","¿Es queja?"],a:["It's the opposite. I'm out of practice.","Al revés. Es que no tengo práctica."],f:"tel",o:1,l:1}];
   return[{t:["I just came to watch.","Yo nada más vine a ver."],a:["Then watch closely. It's forty seconds.","Pues fíjate bien. Dura cuarenta segundos."],f:"tel",o:-1},
@@ -164,7 +166,7 @@ function own(N,b,off){
   return off?[{t:["What did I do now?","¿Y ahora qué hice?"],a:["Nothing. That's sort of the point.","Nada. Por eso."],f:"seria",h:1},{y:1,t:["You could have asked me.","Me lo hubieras pedido."],a:["I said I couldn't put it down. That was me asking.","Dije que no lo puedo soltar. Así pido yo."],f:"tel",o:-1}]
     :[{t:["It's only bread.","Es pan."],a:["It's hot bread. That's something else.","Es pan caliente. Es otra cosa."],f:"seria",o:-1,z:["You're making a big deal of it.","Estás exagerando."]},{t:["I'll go.","Voy yo."],a:BUTTER,f:"risa",o:1,go:1,pr:"pan",verb:1},...(held(N,"mic")?[]:[you({t:["Give me the microphone. You go.","Dame el micrófono. Ve tú."],pr:"mic",verb:1,v:1})])]}
  if(b.id==="c2_bus"){if(off)return b.ho;const m=held(N,"mic");
-  return[{t:["What if we get on? You don't have it from the inside.","¿Y si nos subimos? Por dentro no lo tienes."],e:"ride",a:held(N,"luz")?["You said you weren't getting on.","Dijiste que no te ibas a subir."]:(m||hands(N))&&!rides(N)?["Not today. Today I need the corner.","Hoy no. Hoy necesito la esquina."]:m?["With the microphone and everything? …With everything.","¿Con todo y micrófono? …Con todo."]:hands(N)?["Now? …Bring the coffee.","¿Ahorita? …Trae el café."]:["You go. I've got both hands full.","Súbete tú. Yo traigo las dos manos ocupadas."],v:rides(N)?4:-3},{t:["What a beautiful sound.","Qué bonito suena."],e:"talk",v:-1},
+  return[{t:["What if we get on? You've never recorded it from inside.","¿Y si nos subimos? Desde adentro no lo has grabado."],e:"ride",a:held(N,"luz")?["You said you weren't getting on.","Dijiste que no te ibas a subir."]:(m||hands(N))&&!rides(N)?["Not today. Today I need the corner.","Hoy no. Hoy necesito la esquina."]:m?["With the microphone and everything? …With everything.","¿Con todo y micrófono? …Con todo."]:hands(N)?["Now? …Bring the coffee.","¿Ahorita? …Trae el café."]:["You go. I've got both hands full.","Súbete tú. Yo traigo las dos manos ocupadas."],v:rides(N)?4:-3},{t:["What a beautiful sound.","Qué bonito suena."],e:"talk",v:-1},
    {t:m?["(Hold the microphone up. Let it go by.)","(Subir el micrófono. Dejarlo pasar.)"]:["(Stand next to her. Let it go by.)","(Quedarte junto a ella. Dejarlo pasar.)"],e:"pass",v:4}]}
  return null}
 function options(N,b,clear){
@@ -191,20 +193,25 @@ function settle(N,e){if(N.done)return;N.done=1;N.last=e;
  if(held(N,"disco"))N.pm.disco="broken"}
 /* did you lend her a hand this morning? The microphone still in your hand counts */
 const hands=N=>["mic","pan","luz"].filter(k=>N.pm[k]==="kept").length+(N.she||(N.bread&&N.pm.pan!=="kept")?1:0);
-const warm=N=>N.o>=4&&N.l>0&&N.p<2&&N.h<2&&N.breaths<5&&N.away<5;
+const warm=N=>N.o>=4&&N.l>0&&N.p<2&&N.h<2&&N.breaths<6&&N.away<5;
 /* she says yes to getting on only when the ending will say so too */
 const rides=N=>{if(held(N,"luz")||held(N,"disco"))return 0;const M={...N,pm:{...N.pm}};if(held(N,"mic"))M.pm.mic="kept";const br=ids(N,"broken");return hands(M)&&warm(N)&&!br.some(k=>k!=="tel")&&br.length<2?1:0};
 function ending(N,e){settle(N,e);const br=ids(N,"broken"),big=br.filter(k=>k!=="tel"),kept=hands(N),E=CAP.ENDS;
   E.broke.t=e==="alone"&&!big.length?["You got on","Te subiste"]:["You said you would","Dijiste que sí"];
   E.pass.w=br.length?["You looked at your phone. When the bus came, you were there.","Viste el teléfono. Cuando llegó el camión, ahí estabas."]:["You told her you'd do it. Then you did it.","Le dijiste que lo ibas a hacer. Y lo hiciste."];
  if(e==="talk")return"talk";if(br.length>=2)return"many";if(big.length||e==="alone")return"broke";
- if(N.breaths>=5||N.away>=5||N.h>=2)return"far";if(!kept)return"none";
+ if(N.breaths>=6||N.away>=5||N.h>=2)return"far";if(!kept)return"none";
  if(warm(N))return e==="ride"?"ride":N.bread?"crumbs":"pass";return"far"}
 
 const SUN=[" There's dinner at my grandmother's on Sunday. Be there at ten to nine, or they'll sit you next to my aunt."," El domingo hay cena en casa de mi abuela. Llega a diez para las nueve. Si no, te sientan junto a mi tía."],sun=t=>[t[0]+SUN[0],t[1]+SUN[1]];
 const CAP={n:2,key:"c2",title:["Thursday","El jueves"],cover:"c2_esquina",enter:["Turn the corner","Dar vuelta a la esquina"],
  clock:{start:51,ride:60,hour:4,label:["The bus comes at five","El camión pasa a las cinco"]},
  verb:{id:"promise",t:["Promise","Prometer"],how:["Some answers are promises. Each one leaves you a ticket that says when it comes due. If you won't be able to keep it, tap the ticket and give it back before then.","Algunas respuestas son promesas. Cada una te deja un boleto que dice cuándo se cobra. Si no vas a poder cumplir, toca el boleto y devuélvelo antes."]},
+ need:N=>N.l>0&&!!(N.bread||N.she||["mic","pan","luz"].some(k=>/^(kept|held)$/.test(N.pm[k]))),
+ /* where this night turned: the promise you made and couldn't keep, or the moment she needed a hand */
+ turn(N,k,f){const br=ids(N,"broken"),made=id=>f.by(p=>p.pr===id);if(k==="talk"||k==="broke"&&!br.filter(x=>x!=="tel").length)return f.at("c2_bus");
+  if(k==="broke"||k==="many"){const b=br.find(x=>x!=="tel")||br[0];return b==="tel"?f.at("c2_buzz"):b==="disco"||b==="pan"&&N.noDoor?made(b):b==="luz"||b==="mic"&&!N.path.some(p=>p.m)?f.at("c2_bus"):f.at("c2_door")}
+  if(k==="none")return f.at("c2_mic");if(N.breaths>=6||N.away>=5)return null;return N.h>=2?f.bad():br.includes("tel")?f.at("c2_buzz"):f.by(p=>p.g<=0&&p.id!=="c2_bus")},
  goal:["Tell her you'll do something, and do it before the bus is gone","Dile que vas a hacer algo, y hazlo antes de que se vaya el camión"],
  intro:{who:"Teo",t:{
   win:["Salomé told me you're going to record the five o'clock bus together. It's 4:50. She's already on the corner by the bakery. Run.","Me dijo Salomé que vas a grabar con ella el camión de las cinco. Son las 4:50. Ella ya está en la esquina de la panadería. Córrele."],
@@ -220,7 +227,7 @@ const CAP={n:2,key:"c2",title:["Thursday","El jueves"],cover:"c2_esquina",enter:
   many:{f:"c2_amanece",t:["You said yes to everything","A todo dijiste que sí"],w:["She counted your promises on one hand. Then she closed it.","Contó tus promesas con una mano. Luego la cerró."]},
   none:{f:"c2_amanece",t:["You came to watch","Viniste a ver"],w:["She did it herself, with the microphone between her knees.","Lo hizo sola, con el micrófono entre las rodillas."]},
   talk:{f:"tel",t:["You're in the recording","Saliste en la grabación"],a:["“What a beautiful sound.” Second twelve. Right on top of it.","«Qué bonito suena.» Segundo doce. Justo encima."],w:["All you had to do was be quiet for forty seconds. You lasted twelve.","Había que quedarse en silencio cuarenta segundos. Aguantaste doce."]},
-  far:{f:"c2_amanece",t:["She packed up","Guardó todo"],w:["She got her recording. Then she took the long way home.","Ya tiene su camión. Se fue a su casa por el camino largo."]}},
+  far:{f:"c2_amanece",t:["She packed up","Guardó todo"],w:["She got her recording. Then she took the long way home.","Ya grabó su camión. Se fue a su casa por el camino largo."]}},
  LATER:{
   pass:{who:"Salomé",at:["Thursday, 11:40 PM","jueves, 11:40 PM"],t:sun(["It sounds exactly like the one I lost. I've played it six times. Something's missing.","Suena igual que el que perdí. Ya lo oí seis veces. Algo le falta."])},
   ride:{who:"Salomé",at:["Thursday, 11:40 PM","jueves, 11:40 PM"],t:sun(["The driver says “good morning” right over the brakes. I lost the corner. I got this.","El chofer dice «buenos días» justo encima de los frenos. Perdí la esquina. Me quedé con esto."])},
@@ -228,7 +235,7 @@ const CAP={n:2,key:"c2",title:["Thursday","El jueves"],cover:"c2_esquina",enter:
   broke:{who:"Teo",at:["Thursday, 11:20 AM","jueves, 11:20 AM"],t:["She's not mad. She said “it's okay” twice. I'd worry about the second one.","No está enojada. Dijo «no pasa nada» dos veces. A mí me preocupa la segunda."]},
   many:{who:"Teo",at:["Thursday, 11:20 AM","jueves, 11:20 AM"],t:["She asked if you always do that. I said no. Then I remembered the day I moved.","Me preguntó si siempre haces eso. Le dije que no. Luego me acordé del día de mi mudanza."]},
   none:{who:"Teo",at:["Thursday, 11:20 AM","jueves, 11:20 AM"],t:["She says you were very good company for the wall.","Dice que le hiciste muy buena compañía a la barda."]},
-  talk:{who:"Teo",at:["Thursday, 11:20 AM","jueves, 11:20 AM"],t:["She played it for me. I'll say this: your voice comes through very clearly.","Me la puso. Hay que reconocerlo: tu voz se oye clarita."]},
+  talk:{who:"Teo",at:["Thursday, 11:20 AM","jueves, 11:20 AM"],t:["She played it for me. I'll say this: your voice comes through very clearly.","Me puso la grabación. Hay que reconocerlo: tu voz se oye clarita."]},
   far:{who:"Teo",at:["Thursday, 11:20 AM","jueves, 11:20 AM"],t:["She says the bus was on time. That's all I could get out of her.","Dice que el camión llegó puntual. Es todo lo que le saqué."]}},
  SPOTS:{
   oven:{x:22,y:53,img:"c2_esquina",n:["The bakery","La panadería"],t:["One window lit. A man in white looks out, looks at the clock, goes back to his dough.","Una sola ventana con luz. Un señor de blanco se asoma, ve el reloj y regresa a su masa."]},
@@ -237,31 +244,31 @@ const CAP={n:2,key:"c2",title:["Thursday","El jueves"],cover:"c2_esquina",enter:
   curve:{x:66,y:56,img:"c2_esquina",n:["The curve","La curva"],t:["Wet stones and a streetlight. She checks it every few seconds.","Piedras mojadas y un poste de luz. La revisa cada pocos segundos."]},
   hill:{x:90,y:30,away:1,n:["The hill","El cerro"],t:["Other people's lights. Nobody's up at this hour for fun.","Luces de otra gente. A esta hora nadie está despierto por gusto."]}},
  LOOK:{c2_late:["oven","phones","hill"],c2_mic:["cable","phones","hill"],c2_bread:["oven","hill"],c2_buzz:["phones","hill"],c2_eleven:["curve","cable","hill"]},
- SEEN,FRAME:{c2_mic:[.52,.5,1.12],c2_buzz:[.53,.48,1.1],c2_eleven:[.52,.4,1.24],c2_count:[.51,.4,1.12],c2_bus:[.56,.45,1.1]},
+ SEEN,FUN,FRAME:{c2_mic:[.52,.5,1.12],c2_buzz:[.53,.48,1.1],c2_eleven:[.52,.4,1.24],c2_count:[.51,.4,1.12],c2_bus:[.56,.45,1.1]},
  AWAY:{c2_mic:["c2_esquina",.42,.5,1.3],c2_bread:["c2_esquina",.27,.55,2.1],c2_buzz:["c2_esquina",.7,.4,1.5],c2_eleven:["c2_esquina",.56,.52,2],c2_door:["c2_puerta",.45,.5,1.15],c2_bus:["c2_camion_lejos",.56,.52,1.35]},
- start(N,c){c=c||{};const e=(c.ends||{})[1];N.pm={};N.v={};N.made=0;N.just=null;N.bread=0;N.she=0;N.teoRead=0;N.done=0;N.first1=e||null;N.lost=e&&!/^(bus|phones|turn)$/.test(e)?1:0;
+ start(N,c){c=c||{};const e=(c.ends||{})[1];N.pm={};N.v={};N.made=0;N.just=null;N.bread=0;N.she=0;N.teoRead=0;N.done=0;N.first1=e||null;N.mem=c.mem==null?null:c.mem;N.lost=e&&!/^(bus|phones|turn)$/.test(e)?1:0;
   if((c.near||0)>=3)N.o=1;if((c.near||0)<=-2)N.o=-1;[0,5,6].forEach(i=>N.v[i]=calc(N,i));CAP.load(N)},
- load(N){const v=N.v||{};BEATS[0]=LATE[v[0]||"win"];BEATS[5]=COUNT[v[5]||"one"];BEATS[6]=DOOR[v[6]||"free"]},
+ load(N){const v=N.v||{};BEATS[0]=LATE[v[0]||"win"];/* you told her about somebody who never came: tonight she waited */if(N.mem===0||N.mem===4)BEATS[0]={...BEATS[0],d:[BEATS[0].d[0]+" Tonight she did the waiting.",BEATS[0].d[1]+" Hoy le tocó esperar a ella."]};BEATS[5]=COUNT[v[5]||"one"];BEATS[6]=DOOR[v[6]||"free"]},
  options,apply,ending,
  /* the tickets, in the order you made them. s: held, kept, back or broken */
  tray(N){return Object.keys(N.pm||{}).map(id=>({id,t:PROM[id].t,sh:PROM[id].sh,at:PROM[id].at,s:N.pm[id],on:N.pm[id]==="held"||N.pm[id]==="kept"}))},
  why(N,end){const br=ids(N,"broken"),big=br.filter(k=>k!=="tel"),did=k=>N.pm[k]==="kept";
   if(end==="broke"&&!big.length)return["You heard goodbye and you left. She hadn't said goodbye.","Oíste una despedida y te fuiste. Ella no se había despedido."];
   if(end==="broke"||end==="many"){const k=big[0]||br[0];return k==="pan"&&N.noDoor?["The door opened and closed while you were off thinking. You'd said you'd go.","La puerta abrió y cerró mientras tú pensabas. Dijiste que ibas."]:PROM[k].why}
-  if(end==="none")return N.last==="ride"?["You asked her to get on with you. She had her hands full: nobody was helping her.","La invitaste a subirse. Traía las manos ocupadas: nadie le estaba ayudando."]
+  if(end==="none")return N.last==="ride"?["You asked her to get on the bus with you. She had her hands full: nobody was helping her.","La invitaste a subirse. Traía las manos ocupadas: nadie le estaba ayudando."]
    :br.includes("tel")?PROM.tel.why
    :did("tel")?["You kept your word about the phone. When the bus came, what she needed was hands.","Cumpliste lo del teléfono. Cuando llegó el camión, lo que le faltaba eran manos."]
    :ids(N,"back").length?["You were right to give it back. She still had only two hands when the bus came.","Hiciste bien en devolver lo que no ibas a poder. Pero llegó el camión y ella seguía con dos manos."]
    :N.pm.sec==="held"?["You'll keep her secret. When the bus came, what she needed was hands.","Le vas a guardar el secreto. Pero cuando llegó el camión, lo que le faltaba eran manos."]
    :["You didn't have to promise everything. One would have been enough.","No tenías que prometer todo. Con una bastaba."];
-  if(end==="far")return N.breaths>=5||N.away>=5?["You drifted off so many times that she stopped waiting for you.","Te fuiste tantas veces a pensar que dejó de esperarte."]
+  if(end==="far")return N.breaths>=6||N.away>=5?["You drifted off so many times that she stopped waiting for you.","De tanto quedarte pensando en otra cosa, ella dejó de esperarte."]
    :N.h>=2?(N.mis?["You kept answering things she never said.","Le contestaste cosas que nunca dijo."]:["You were short with her more than once.","Le contestaste mal más de una vez."])
    :br.length?["You kept one and broke one. She remembers both.","Cumpliste una y rompiste otra. Ella se acuerda de las dos."]
    :N.last==="ride"?["You asked her to get on. She didn't trust you that much yet.","La invitaste a subirse. Todavía no te tenía tanta confianza."]
    :!N.l?["You did your part. You never asked her anything.","Hiciste tu parte. Nunca le preguntaste nada."]:["You did your part. It just wasn't enough to get close.","Hiciste tu parte. Te faltó acercarte."];
   return null},
  /* what giving back in time left behind */
- before(N,end){const o=[];if(CAP.ENDS[end].win&&ids(N,"back").length)o.push(["You gave one back in time. She'd rather have that than a yes.","Devolviste una a tiempo. Eso le sirve más que un sí."]);if(N.pm.sec==="held")o.push(["One is still open. It comes due the day they ask you.","Te queda una pendiente. Se cobra el día que te pregunten."]);return o},
+ before(N,end){const o=[];if(CAP.ENDS[end].win&&ids(N,"back").length)o.push(["You gave one back in time. She'd rather have that than a yes.","Devolviste una a tiempo. Eso le sirve más que un sí."]);if(N.pm.sec==="held")o.push(["One promise is still open. It comes due the day they ask you.","Te queda una promesa pendiente. Se cobra el día que te pregunten."]);return o},
  finish(N,c,end){c=c||{};const br=ids(N,"broken"),kp=ids(N,"kept"),p=Object.keys(N.pm).filter(k=>N.pm[k]!=="back").map(k=>k==="sec"?{id:"secreto",t:PROM.sec.t,due:3,kept:null}:{id:k,t:PROM[k].t,due:2,kept:N.pm[k]==="kept"});
   /* the heaviest one goes last: the chapters after this one quote the last broken promise */
   p.sort((a,b)=>(a.id==="tel"?0:1)-(b.id==="tel"?0:1));

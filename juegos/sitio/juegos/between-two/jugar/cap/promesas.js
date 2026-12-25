@@ -3,7 +3,7 @@
    A promise leaves a ticket. Tap it to read it whole and give it back. It gets punched, torn or handed back when it comes due. */
 (()=>{
 const C=()=>window.CAPS[2],here=()=>CH.n===2,on=()=>here()&&!!N&&!!N.pm;
-const X={due:["Comes due ","Se cobra "],give:["Give it back","Devolverla"],keep:["Hold on to it","Quedármela"],late:["It's due now.","Se cobra ahorita."],turn:["Giving it back is what you'll say this time.","Si la devuelves, eso es lo que dices en este turno."],shut:["Close","Cerrar"],goalS:["Promise something. Keep it.","Promete algo. Y cúmplelo."],
+const X={due:["Comes due ","Se cobra "],give:["Give it back","Devolverla"],keep:["Hold on to it","Quedármela"],late:["It's due now.","Se cobra ahorita."],turn:["If you give it back, that's your reply for this turn.","Si la devuelves, ésa es tu respuesta por esta vez."],shut:["Close","Cerrar"],goalS:["Promise something. Keep it.","Promete algo. Y cúmplelo."],
  tNew:["New: answers with a ticket are promises. Each one says when it comes due.","Nuevo: las respuestas con boleto son promesas. Cada una dice cuándo se cobra."],
  tTap:["That's your ticket. If you won't be able to keep it, tap it and give it back before it comes due.","Ése es tu boleto. Si no vas a poder cumplir, tócalo y devuélvelo antes de que se cobre."],
  made:["You promised.","Lo prometiste."],kept:["You kept your word.","Cumpliste."],back:["You told her in time.","Le avisaste a tiempo."],broken:["You'd promised.","Lo habías prometido."],

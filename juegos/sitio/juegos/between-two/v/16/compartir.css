@@ -1,0 +1,52 @@
+/* Compartir: the post maker (.mkc) and what people answered (.mkr). Colours and titles come from each game's data sheet. */
+.mkc{position:fixed;inset:0;margin:auto;width:min(1120px,100%);height:min(860px,100%);max-width:none;max-height:none;padding:0;border:0;border-radius:14px;background:var(--c-fondo);color:var(--c-tinta);font:400 16px/1.45 "Hanken Grotesk",Inter,system-ui,sans-serif;display:none;overflow:hidden;color-scheme:dark;text-align:left;user-select:text;-webkit-user-select:text}
+.mkc[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}.mkc::backdrop{background:rgba(4,4,5,.78)}
+.mkc *{box-sizing:border-box;min-width:0;margin:0}.mkc [hidden]{display:none!important}
+.mkc button,.mkc textarea,.mkc a{font:inherit;color:inherit}.mkc button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+.mkc :focus-visible,.mkr :focus-visible{outline:3px solid var(--c-ac);outline-offset:2px;border-radius:4px}
+.mkc header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:max(16px,env(safe-area-inset-top)) 24px 12px}
+.mkc h2{font:400 32px/1.1 var(--c-ti),Georgia,serif}.mkc h3,.mkc-h{display:block;font:600 16px/1.3 "Hanken Grotesk",Inter,system-ui,sans-serif;margin-bottom:8px}
+.mkc-x{min-height:44px;padding:8px 4px;text-decoration:underline;text-underline-offset:4px}
+.mkc-cu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);overflow:hidden}
+.mkc-ve{display:flex;align-items:center;justify-content:center;padding:8px 24px 20px;overflow:hidden}.mkc-ve img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 10px 50px rgba(0,0,0,.55);background:#000}
+.mkc-ve img:not([src]){visibility:hidden}
+.mkc-co{overflow:hidden auto;padding:8px 24px 24px;display:flex;flex-direction:column;gap:22px;overscroll-behavior:contain}
+.mkc-ch{display:flex;flex-wrap:wrap;gap:8px}.mkc-ch button{min-height:44px;padding:9px 15px;border:1px solid color-mix(in srgb,var(--c-tinta) 42%,transparent);border-radius:6px;text-align:left}
+.mkc-ch button:hover{border-color:var(--c-ac)}.mkc-ch [aria-pressed=true]{background:var(--c-tinta);color:var(--c-fondo);border-color:var(--c-tinta);font-weight:600}
+.mkc-pa{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.mkc-op>*+*{margin-top:14px}.mkc-op>.mkc-h+textarea,.mkc-op>h3+div{margin-top:0}
+.mkc textarea{display:block;width:100%;resize:vertical;padding:12px 14px;background:color-mix(in srgb,var(--c-tinta) 8%,transparent);border:1px solid color-mix(in srgb,var(--c-tinta) 42%,transparent);border-radius:6px;line-height:1.45}
+.mkc-ar{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;color:var(--c-seg)}.mkc-ar button{min-height:44px;color:var(--c-tinta);text-decoration:underline;text-underline-offset:4px;text-align:left}
+.mkc-fo{display:flex;flex-wrap:wrap;gap:8px}.mkc-fo button{width:76px;height:56px;padding:0;border-radius:6px;overflow:hidden;opacity:.72}.mkc-fo button:hover{opacity:1}.mkc-fo [aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--c-fondo),0 0 0 5px var(--c-ac)}.mkc-fo img{width:100%;height:100%;object-fit:cover;display:block}
+.mkc-n{color:var(--c-seg);font-size:15px;line-height:1.45;margin-top:8px}.mkc-l{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.mkc-rs{display:flex;flex-wrap:wrap;gap:4px 20px}.mkc-rs a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--c-ac)}.mkc-rs a:hover{color:var(--c-ac)}
+.mkc-ac{display:flex;flex-wrap:wrap;gap:10px;padding:14px 24px max(16px,env(safe-area-inset-bottom));border-top:1px solid color-mix(in srgb,var(--c-tinta) 20%,transparent)}
+.mkc .mkc-p,.mkc .mkc-s{min-height:48px;padding:11px 20px;border-radius:6px;font-weight:600}.mkc .mkc-p{background:var(--c-ac);color:#17130f}.mkc .mkc-p:hover{filter:brightness(1.1)}.mkc .mkc-s{border:1px solid color-mix(in srgb,var(--c-tinta) 50%,transparent)}.mkc .mkc-s:hover{border-color:var(--c-ac)}.mkc button:disabled{opacity:.45;cursor:default}
+.mkc-es{padding:0 24px 10px;min-height:0;color:var(--c-ac);font-weight:600}.mkc-es:empty{display:none}
+@media(max-width:819px){.mkc{width:100%;height:100%;height:100dvh;border-radius:0}.mkc header{padding-inline:18px;padding-bottom:6px}.mkc h2{font-size:26px}
+ .mkc-cu{display:block;overflow:hidden auto;overscroll-behavior:contain}.mkc-ve{height:44vh;height:44dvh;padding:4px 18px 14px;position:sticky;top:0;z-index:1;background:var(--c-fondo)}.mkc-co{overflow:visible;padding:10px 18px 24px}
+ .mkc-ac{padding-inline:18px;gap:8px}.mkc .mkc-p,.mkc .mkc-s{padding-inline:14px;flex:1 1 auto}.mkc-es{padding-inline:18px}}
+@media(max-height:560px) and (min-width:560px){.mkc-cu{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr)}.mkc-ve{height:auto;position:static}.mkc-co{overflow:hidden auto}.mkc header{padding-block:6px 2px}.mkc-ac{padding-block:8px}}
+
+/* what people answered */
+.mkr{position:relative;isolation:isolate;overflow:hidden;background:var(--c-fondo);color:var(--c-tinta);font:400 17px/1.5 "Hanken Grotesk",Inter,system-ui,sans-serif;padding:clamp(48px,7vw,92px) max(6vw,20px);scroll-margin-top:72px;text-align:left}
+.mkr:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--foto) 50% 0/cover}.mkr:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--c-fondo) 25%,transparent),color-mix(in srgb,var(--c-fondo) 62%,transparent))}
+.mkr *{box-sizing:border-box;min-width:0;margin:0}.mkr>*{max-width:1120px;margin-inline:auto}.mkr [hidden]{display:none!important}
+.mkr h2{font:400 clamp(30px,4vw,46px)/1.08 var(--c-ti),Georgia,serif;text-wrap:balance}.mkr-t{font-size:19px;margin-top:10px}.mkr-nv{color:var(--c-ac);font-weight:600;margin-top:4px}
+.mkr-pz{margin-top:clamp(28px,4vw,48px);min-height:clamp(300px,38vw,400px)}.mkr-k{color:var(--c-ac)}.mkr h3{font:400 clamp(26px,3.6vw,44px)/1.1 var(--c-ti),Georgia,serif;max-width:19em;text-wrap:balance;outline:0;margin-top:6px}
+.mkr-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0 clamp(20px,3vw,44px);margin-top:26px}
+.mkr-o>*{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border:0;border-top:2px solid color-mix(in srgb,var(--c-tinta) 36%,transparent);padding:14px 0 22px;font:400 23px/1.25 var(--c-ti),Georgia,serif;color:inherit;background:none;text-align:left}
+.mkr-o>button{cursor:pointer;min-height:96px;touch-action:manipulation}.mkr-o>button:hover{border-color:var(--c-ac);background:linear-gradient(color-mix(in srgb,var(--c-ac) 14%,transparent),transparent 80%)}.mkr-o>button:disabled{opacity:.5}
+.mkr-o>.tu{border-color:var(--c-tu)}.mkr-o b{font-weight:400}.mkr-o small{font:600 15px/1 "Hanken Grotesk",Inter,system-ui,sans-serif;color:var(--c-tu);margin-left:8px}.mkr-o em{font:600 17px/1.2 "Hanken Grotesk",Inter,system-ui,sans-serif}
+.mkr-m{--mh:32px;display:flex;flex-wrap:wrap;gap:6px 8px}.mkr-m:empty{display:none}.mkr-m svg{height:var(--mh);width:calc(var(--mh)*var(--w));overflow:visible;flex:none}.mkr-m path{fill:none;stroke:var(--c-ma);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.mkr-m .ll{fill:var(--c-ma);stroke:none}.mkr-m .tu path{stroke:var(--c-tu);stroke-width:2.3}.mkr-m .tu .ll{fill:var(--c-tu);stroke:none}
+.mkr-p{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}.mkr-p p{max-width:46em}.mkr-pi{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.mkr button.mkr-l,.mkr button.mkr-s,.mkr .mkr-j{display:inline-flex;align-items:center;min-height:48px;font:600 17px/1.2 "Hanken Grotesk",Inter,system-ui,sans-serif;color:inherit;background:none;cursor:pointer;border:0;padding:11px 0;text-decoration:underline;text-underline-offset:4px}
+.mkr button.mkr-s{border:1px solid color-mix(in srgb,var(--c-tinta) 50%,transparent);border-radius:6px;padding:11px 20px;text-decoration:none;background:color-mix(in srgb,var(--c-fondo) 45%,transparent)}.mkr button.mkr-s:hover{border-color:var(--c-ac)}.mkr .mkr-j{background:var(--c-ac);color:#17130f;border-radius:6px;padding:11px 22px;text-decoration:none}
+.mkr-oj{color:var(--c-seg);margin-top:22px;font-size:16px}
+
+/* the button on the site: a word on a computer, the icon alone on a phone */
+.comp{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 6px;border:0;background:none;color:inherit;font:600 16px/1.2 Inter,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;flex:none}.comp svg{color:#ff6b35;flex:none}.comp:hover span{text-decoration:underline;text-underline-offset:5px}.comp:focus-visible{outline:3px solid #ffa500;outline-offset:0;border-radius:4px}
+@media(max-width:820px){.comp span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sub .caja:has(.comp){gap:0 10px}}
+/* measured with the real letters: without this, Moki Jump in English runs off a 375 px screen */
+@media(max-width:400px){.sub .caja:has(.comp){gap:0 4px}.sub .caja:has(.comp) .tabs{gap:10px;min-width:0;overflow-x:auto;scrollbar-width:none}.sub .comp{margin-right:-12px}}
+/* above Moki Jump while you play the header is already full: tighter on a phone, and out of the way on the smallest ones (its page has the button) */
+@media(max-width:400px){.top>.comp{margin-inline:-6px;padding:0}}@media(max-width:350px){.top>.comp{display:none}}

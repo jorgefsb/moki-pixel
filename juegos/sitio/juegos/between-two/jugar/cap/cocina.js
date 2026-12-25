@@ -5,7 +5,7 @@
 const C=()=>window.CAPS[3],on=()=>CH.n===3&&!!N,here=()=>BEATS[N.i],inside=()=>on()&&!!here().who;
 const X={ask:["Ask others, 1 min","Preguntar a otros, 1 min"],askS:["Ask, 1 min","Preguntar, 1 min"],warn:["Salomé is going to hear this one.","Ésta la va a oír Salomé."],goal:["Find out what Salomé needs","Averigua qué necesita Salomé"],who:["Who do you ask?","¿A quién le preguntas?"],back:["Never mind","Mejor no"],
  keep:["You can only keep one.","Sólo te quedas con una."],saw:["Saw it","Lo vio"],think:["Just a guess","Se lo imagina"],
- tAsk:["New: “Ask others”. Someone in the kitchen saw something you didn't. It costs 1 minute.","Nuevo: «Preguntar a otros». Alguien en la cocina vio algo que tú no. Cuesta 1 minuto."],
+ tAsk:["New: “Ask others”. Ask at least one person tonight: they saw something you didn't. It costs 1 minute.","Nuevo: «Preguntar a otros». Hoy pregúntale por lo menos a una persona: vio algo que tú no. Cuesta 1 minuto."],
  tKeep:["One of these they saw. The other they're guessing. Keep the one that helps you ask.","Una cosa la vieron. La otra se la imaginan. Quédate con la que te ayude a preguntar."],
  gSaw:["You have a new question.","Tienes una pregunta nueva."],gThink:["That's an opinion. You can still leave it unsaid.","Eso es una opinión. Todavía puedes no decirla."],
  late:["Salomé can hear you asking about her.","Salomé te oye preguntar por ella."],heard:["Salomé heard you. She closed the patio door.","Salomé te oyó. Cerró la puerta del patio."],
@@ -14,14 +14,14 @@ const X={ask:["Ask others, 1 min","Preguntar a otros, 1 min"],askS:["Ask, 1 min"
 /* the words that change because tonight not everyone who talks is Salomé */
 const MINE={here:["Dinner's on the table","Ya está servida la cena"],look:()=>M.w<361?["Look","Mirar"]:["Look around","Ver alrededor"],hold:["Hear it right, 1 min","Oír bien, 1 min"],hold0:["Hear it right","Oír bien"],heard:["What you think you heard","Lo que creíste oír"],said:["What was said","Lo que sí dijo"],
  lock:["Hear it right to unlock this","Se abre si oyes bien"],lockT:["You heard it wrong. Press and hold on the face first.","Oíste mal. Primero deja el dedo en la cara."],
- same:["You heard it right the first time.","Habías oído bien."],rel:["That's what was said. Let go.","Eso fue lo que dijo. Suelta."],lockTC:["You heard it wrong. Tap the face first.","Oíste mal. Primero toca la cara."],relC:["That's what was said.","Eso fue lo que dijo."],keepC:["Wait for the end of the sentence","Espera a que acabe la frase"],back:["Back","Volver"],goalS:["Before dinner","Antes de la cena"],
+ same:["You heard it right the first time.","Habías oído bien."],lockTC:["You heard it wrong. Tap the face first.","Oíste mal. Primero toca la cara."],relC:["That's what was said.","Eso fue lo que dijo."],keepC:["Wait for the end of the sentence","Espera a que acabe la frase"],back:["Back","Volver"],goalS:["Before dinner","Antes de la cena"],
  tHold:["You may have misheard. Keep your finger on the face to hear what was really said. It costs 1 minute.","Quizá oíste mal. Deja el dedo en la cara para oír lo que sí se dijo. Cuesta 1 minuto."],
  tHoldK:["You may have misheard. Press and hold the face or the space bar to hear what was really said. It costs 1 minute.","Quizá oíste mal. Mantén presionada la cara, o la barra espaciadora, para oír lo que sí se dijo. Cuesta 1 minuto."],
- tHoldC:["You may have misheard. Tap the face to hear what was really said. It costs 1 minute.","Quizá oíste mal. Toca la cara para oír lo que sí se dijo. Cuesta 1 minuto."],
- tHoldKC:["You may have misheard. Click the face or press the space bar to hear what was really said. It costs 1 minute.","Quizá oíste mal. Haz clic en la cara o presiona la barra espaciadora para oír lo que sí se dijo. Cuesta 1 minuto."],
+ tHoldC:["You may have misheard. Tap the face to hear what was really said. The first one each night is free. After that, each one costs 1 minute.","Quizá oíste mal. Toca la cara para oír lo que sí se dijo. La primera de cada noche no cuenta. Después, cada una cuesta 1 minuto."],
+ tHoldKC:["You may have misheard. Click the face or press the space bar to hear what was really said. The first one each night is free. After that, each one costs 1 minute.","Quizá oíste mal. Haz clic en la cara o presiona la barra espaciadora para oír lo que sí se dijo. La primera de cada noche no cuenta. Después, cada una cuesta 1 minuto."],
  tLook:["New: “Look around”. What you notice gives you another reply. One look is free. Look again and people notice.","Nuevo: «Ver alrededor». Lo que notes te da otra respuesta. Una vez es gratis. Si miras más, se dan cuenta."],
  over:["You stared. That got awkward.","Te quedaste viendo de más. Ya fue incómodo."],away:["They noticed you looking somewhere else.","Se dieron cuenta de que mirabas a otro lado."],waits:["Dinner waits","La cena espera"],
- cmp2:["What you said and what was heard","Lo que dijiste y lo que se oyó"],cmp2D:["Other people mishear too. You just couldn't see it.","Los demás también oyen mal. Nada más que tú no lo veías."],
+ cmp2:["What you said and what was heard","Lo que dijiste y lo que se oyó"],cmp2D:["Other people mishear too. You just couldn't see it.","Los demás también oyen mal. Lo que pasa es que tú no lo veías."],
  cmp:["What you heard and what was said","Lo que oíste y lo que te dijeron"],never:["You never found out what was really said.","Nunca supiste qué te dijeron."],clean:["Tonight you heard everything.","Esta noche oíste todo bien."],treeD:["It fills in with what her family says and what you ask her.","Se destapa con lo que cuenta su familia y con lo que le preguntas a ella."]};
 const POT='<svg viewBox="0 0 34 18" aria-hidden="true"><path d="M5 7h24v6.2a3.6 3.6 0 0 1-3.6 3.6H8.6A3.6 3.6 0 0 1 5 13.200zM1.500 8.200h3v2.400h-3zM29.500 8.200h3v2.400h-3zM4 4.600h26v1.700H4zM15.300 2.400h3.400v1.700h-3.400z"/></svg>';
 let btn,CAR,set=0,st="",sel="",cards=[],amb=null,lastHeard=0,saying="";
@@ -59,7 +59,7 @@ function once(){if(set)return;set=1;
  wrap("spots",was=>{if(inside()&&here().f!=="c3_mesa")show("c3_cocina");was()});
  wrap("look2",was=>{was();if(phase==="ask"&&inside())show(here().f)});
  wrap("away",async(was,r)=>{if(lastHeard){lastHeard=0;if(!still){setPhase("cut");G.classList.remove("c3in");cut();show("seria");cam(.51,.37,1.25);toast(X.heard,1);S.tone(95,.35,.5,"sine",48);setTimeout(()=>S.tone(210,.08,.2,"triangle",120),60);await wait(2100);if(r!==run)return}}return was(r)});
- wrap("finish",(was,k)=>{const e=ENDS[k],r=run,W=C().WHO,name=i=>{const d=$("#det");d.textContent=T(W[e.by[i]].n);d.className="";G.classList.toggle("c3in",e.by[i]!=="her")};G.classList.remove("c3in");if(!still&&!window.__fast&&["under","nine","herself"].includes(k)&&has3("c3_e_"+k))return acted(k,e,name,was);
+ wrap("finish",(was,k)=>{const e=ENDS[k],r=run,W=C().WHO,name=i=>{const d=$("#det");d.textContent=T(W[e.by[i]].n);d.className="";G.classList.toggle("c3in",e.by[i]!=="her")};G.classList.remove("c3in");if(!window.__fast&&["under","nine","herself"].includes(k)&&has3("c3_e_"+k))return acted(k,e,name,was);
   /* two people speak at the end: each one is on screen for their own line */
   if(e.by){let s=0;const go=()=>{if(r!==run||phase!=="out")return;const t=$("#line").textContent;if(e.pre&&s===0&&t===T(e.pre)){s=1;name(0)}else if(t===T(e.a)){if(e.f2){cut();show(e.f2)}name(1);return}setTimeout(go,50)};setTimeout(go,60)}
   if(k==="under"){S.muff(false);[5200,7300,9400].forEach((t,i)=>setTimeout(()=>on()&&taps(.16+i*.1,.92),window.__fast?20:t))}return was(k)});
@@ -107,5 +107,5 @@ function ambient(){clearTimeout(amb);amb=setTimeout(()=>{if(!on()||$("#hud").hid
  end(at,n,k){G.classList.remove("c3","c3ask","c3in");btn.hidden=true;$("#car").innerHTML=CAR;
   if(k==="under"){const s=mk("section"),b=mk("button","sec",T(X.listen));s.append(mk("p","s",T(X.listenD)),b);b.onclick=()=>{S.start();S.muff(false);taps(.45,.92);setTimeout(()=>taps(.55,.92),1700)};at.before(s)}
   const ids=Object.keys(n.ask);if(!ids.length)return;const s=mk("section"),c=mk("div","c3log");s.append(mk("h3","",T(X.told)));
-  ids.forEach(id=>{const a=n.ask[id],q=BEATS.find(b=>b.id===id).ask[a.who],w=a.half,d=mk("div",w),t=h=>T(h==="saw"?q.saw:q.think);d.append(mk("small","",T(C().WHO[a.who].s)),mk("p","",t(w)),mk("b","tag "+w,T(X[w])),mk("p","z",T(C().WHO[a.who].s)+" "+T(X.left)));c.append(d)});s.append(c);at.before(s)}};
+  ids.forEach(id=>{const a=n.ask[id],q=(BEATS.find(b=>b.id===id&&b.ask)||C().KEPT.find(b=>b.id===id&&b.ask)).ask[a.who],w=a.half,d=mk("div",w),t=h=>T(h==="saw"?q.saw:q.think);d.append(mk("small","",T(C().WHO[a.who].s)),mk("p","",t(w)),mk("b","tag "+w,T(X[w])),mk("p","z",T(C().WHO[a.who].s)+" "+T(X.left)));c.append(d)});s.append(c);at.before(s)}};
 })();

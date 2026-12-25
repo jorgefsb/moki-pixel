@@ -17,7 +17,7 @@ Compartir.ficha({
   {id:"puerta",src:"puerta.jpg",x:.5,y:0,solo:1,alt:["The rooftop door","La puerta de la azotea"]}],
  ia:["Character and pictures made with AI","Personaje e imágenes hechos con IA"],
  frase:["She says one thing. You hear another.","Ella dice una cosa y tú oyes otra."],
- invita:["Eight minutes on a roof with Salomé, before her ride comes. The trouble is that you mishear. It runs in your browser:","Ocho minutos en una azotea con Salomé, antes de que llegue su carro. El problema es que oyes mal. Se juega en el navegador:"],
+ invita:["Eight minutes on a roof with Salomé, before her ride comes. The trouble is, you keep mishearing her. It runs in your browser:","Ocho minutos en una azotea con Salomé, antes de que llegue su carro. El problema es que oyes mal. Se juega en el navegador:"],
  firma:["I was playing Between Two:","Jugando Between Two:"],
  arranques:[["I realized that","Me di cuenta de que"],["Next time I mishear something, I'll","La próxima vez que oiga mal, voy a"],["It reminded me of","Me acordé de"]],
  estudio:[
@@ -35,7 +35,7 @@ Compartir.ficha({
   {id:"n5a",q:["What deserves to be written in pen?","¿Qué merece escribirse con pluma?"],o:[["An apology","Un perdón"],["A date","Una fecha"],["Nothing, all in pencil","Nada, todo con lápiz"]]},
   {id:"n1b",jugado:1,q:["Would you come back up to this roof?","¿Volverías a subir a esta azotea?"],o:[["Right now","Ahorita mismo"],["Some other night","Otra noche"],["No, once was enough","No, con una tuve"]]},
   {id:"n2b",jugado:1,q:["How did it go with the promises?","¿Cómo te fue con las promesas?"],o:[["Easy","Fácil"],["I barely made it","Apenas la libré"],["I never knew what I'd promised","Ni supe qué había prometido"]]},
-  {id:"n3b",jugado:1,q:["After that kitchen, what did you feel like doing?","Después de esa cocina, ¿qué te dieron ganas de hacer?"],o:[["Staying for dinner","Quedarme a cenar"],["Running","Salir corriendo"],["No idea, I got lost in the messages","Ni idea, me perdí con los recados"]]},
+  {id:"n3b",jugado:1,q:["After that kitchen, what did you feel like doing?","Después de esa cocina, ¿qué te dieron ganas de hacer?"],o:[["Staying for dinner","Quedarme a cenar"],["Running","Salir corriendo"],["No idea, I lost track of who said what","Ni idea, me perdí con los recados"]]},
   {id:"n4b",jugado:1,q:["Tonight's silence felt…","El silencio de esta noche se te hizo…"],o:[["Short","Corto"],["Just right","Justo"],["Endless","Eterno"]]},
   {id:"n5b",jugado:1,q:["If there were five more nights, would you come?","Si hubiera otras cinco noches, ¿vendrías?"],o:[["I'm coming","Vengo"],["Only if things change","Sólo si algo cambia"],["This is my stop","Hasta aquí llego"]]}],
  /* what the game already keeps on this device: the lines you misheard, your drawn marks and how your last night ended */

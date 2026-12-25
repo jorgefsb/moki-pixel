@@ -22,7 +22,7 @@
 @media(prefers-reduced-motion:reduce){#opts .c3card.fell{opacity:.3}}
 #vA.warn{border-color:var(--mag)!important;color:#ffc4e2}
 .c3.c3ask #hint:not(:empty){margin-top:8px}
-@media(max-aspect-ratio:1/1){.c3 #toast{top:31%}.c3 #talk:has(#opts.four) #det s{display:none}}
+@media(max-aspect-ratio:1/1){.c3 #talk:has(#opts.four) #det s{display:none}}
 @media(max-aspect-ratio:1/1) and (max-height:700px){.c3 #coach{top:108px;bottom:auto}.c3 #toast{top:108px}.c3 #talk:has(#det s) #det s{display:none}}
 @media(max-width:360px){.c3 #verbs{gap:5px}.c3 #verbs button{padding:8px 7px;font-size:14px;white-space:nowrap}}
 @media(max-height:500px) and (min-aspect-ratio:1/1){.c3.c3ask #coach{top:84px;bottom:auto}.c3 #det{white-space:nowrap}}
