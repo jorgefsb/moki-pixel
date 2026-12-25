@@ -1,3 +1,4 @@
 {
-  "between-two": { "n1a": 3, "n1b": 3, "n2a": 3, "n2b": 3, "n3a": 3, "n3b": 3, "n4a": 3, "n4b": 3, "n5a": 3, "n5b": 3 }
+  "between-two": { "n1a": 3, "n1b": 3, "n2a": 3, "n2b": 3, "n3a": 3, "n3b": 3, "n4a": 3, "n4b": 3, "n5a": 3, "n5b": 3 },
+  "la-lampara": { "lluvia": 3, "oscuras": 3, "cansancio": 3 }
 }
