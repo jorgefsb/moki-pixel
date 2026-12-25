@@ -102,11 +102,9 @@ async function pinta(cv,f,t,forma,L,foto){const[W,H]=FORMAS[forma],x=cv.getConte
  else if(an){const X0=W*.36;cubre(X0,0,W-X0,H);velo([X0,0],[W*.8,0],[[0,1],[.55,.42],[1,.05]]);velo([0,H],[0,H*.7],[[0,.75],[1,0]]);w=W*.5}
  else{const h=H*(hi?.6:.62);cubre(0,0,W,h);velo([0,h*.45],[0,h],[[0,0],[1,1]]);velo([0,0],[0,arr+190],[[0,.8],[1,0]])}
  x.textBaseline="alphabetic";x.fillStyle=C.tinta;x.font=ti(an?46:54);x.fillText(di(f.nombre,L),M,arr+42);
- /* a person who does not exist: the picture says so by itself, wherever it ends up */
- if(f.ia&&!pared){x.fillStyle=C.segundo;x.font=tx(an?24:28,400);x.fillText(di(f.ia,L),M,arr+(an?78:86))}
  /* who made it and where it is played */
  let mx=M;const py=H-aba;x.font=`800 ${an?32:34}px Outfit`;[["MOK","#F4E8D5"],["I","#FF6B35"],[" Studio","#D0C4B3"]].forEach(([q,k])=>{x.fillStyle=k;x.fillText(q,mx,py);mx+=x.measureText(q).width});
- x.font=tx(an?26:28,400);x.fillStyle="#D0C4B3";x.textAlign="right";x.fillText(f.corta,W-M,py);x.textAlign="left";
+ x.font=tx(an?26:28,400);x.fillStyle="#D0C4B3";x.textAlign="right";x.fillText(f.corta,W-M,py);/* a person who does not exist: the picture says so by itself, wherever it ends up */if(f.ia){x.font=tx(24,400);x.fillText(di(f.ia,L),W-M,py+36)}x.textAlign="left";
  const top=arr+(an?96:hi?130:110);
  if(t.forma==="voces"){const nk=t.total?marca1(Math.max(...t.ops.map(o=>o.n)),an?60:40):{each:1},anchoDe=k=>f.marca.tipo==="estrella"?k*33:Math.floor(k/5)*37+(k%5?10+k%5*5.6:0),n=t.ops.length,pie=an?52:58,q=cabe(x,t.q,z=>ti(z),w,(bottom-top)*(an?.3:.34),an?66:hi?92:86,38,1.1);y=letra2(q,top);y+=an?26:44;
   const alto=Math.min((bottom-pie-y)/n,hi?270:an?190:220);
