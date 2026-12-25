@@ -50,8 +50,9 @@ $("idioma").textContent = en ? "Español" : "English";
 $("idioma").href = en ? "?" : "?lang=en";
 const r = MokiReto({ juego: "moki-jump", lang: en ? "en" : "es", aviso: "/juegos/portal/reto/prueba/aviso/" + (en ? "?lang=en" : "") });
 const regreso = () => fetch("/juegos/portal/reto/regreso?juego=moki-jump").then((x) => x.json()).then((d) => {
-  $("regreso").textContent = T(`This week: ${d.jugadores ?? 0} players, ${d.regresan ?? 0} came back on two or more days.`,
-    `Esta semana: ${d.jugadores ?? 0} jugadores, ${d.regresan ?? 0} regresaron dos días o más.`);
+  const j = d.jugadores ?? 0, g = d.regresan ?? 0;
+  $("regreso").textContent = T(`This week: ${j} ${j === 1 ? "player" : "players"}, ${g} came back on two or more days.`,
+    `Esta semana: ${j} ${j === 1 ? "jugador" : "jugadores"}, ${g} ${g === 1 ? "regresó" : "regresaron"} dos días o más.`);
 }).catch(() => {});
 r.visita().then(() => { r.pintaTabla($("tabla")); regreso(); });
 r.pintaLista($("lista"));
