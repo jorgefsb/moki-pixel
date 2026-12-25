@@ -4519,6 +4519,7 @@ vec3 iluminaPelo(vec3 T, vec3 V, vec3 N, vec3 P, vec3 alb, float tip, float ao, 
   vec3 am = mix(uTierraCol, uCieloCol, pow(N.y * .5 + .5, 1.3)); am = neutra(am, .4); c += am * alb * ao * (.15 + .85 * tip);
   c += neutra(uCieloCol, .4) * pow(1. - abs(dot(N, V)), 3.) * tip * (alb * uOrilla + .07 * uMoj * smoothstep(.3, .9, fibra)) * ao;
   if (uBrPt > .001) { float atras = smoothstep(.35, .95, -dot(V, uLlaveDir)), fi = pow(1. - abs(dot(N, V)), 3.4); c += uLlaveCol * atras * fi * tip * (.45 + .55 * fibra) * ao * (sqrt(alb) * .24 + .03) * uBrPt; } // contraluz: el cielo de atr\xE1s enciende la orilla del pelo
+  if (uEmp > .002) alb = mix(alb, max(alb.r, .05) * vec3(1.05, .54, .19), uEmp * gInt * smoothstep(.15, .95, tip) * .85); // mojado, por dentro del arco las puntas agarran la luz en dorado, no en rojo parejo
   for (int i = 0; i < 4; i++) { if (uPt[i].w < .001) continue; vec3 d, E = ambPunto(i, P, d); E = E / (1. + (.10 + .16 * uBrPt) * max(E.r, max(E.g, E.b))) * mix(1., gInt * (.8 + 1.1 * gInt * gInt), uEmp); float nl = clamp((dot(N, d) + .45) / 1.45, 0., 1.), tl = dot(T, d);
     c += E * (alb * nl * sqrt(max(1. - tl * tl, 0.)) * 1.5 + pow(alb, vec3(.75)) * .10 * nl) * (.35 + .65 * tip) * mix(1., ao, uAoPt);
     if (uBrPt > .001) { vec3 H = normalize(d + V); float a = dot(normalize(T + N * (.10 + .20 * fibra)), H), sa = sqrt(max(1. - a * a, 0.)); c += E * uBrPt * .6 * (sqrt(alb) * alb * 1.1 * pow(sa, 22.) + alb * .3 * pow(sa, 60.)) * nl * smoothstep(.25, .9, tip) * smoothstep(.25, .85, fibra) * ao; } }
