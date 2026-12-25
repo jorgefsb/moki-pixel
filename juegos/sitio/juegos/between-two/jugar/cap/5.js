@@ -58,6 +58,11 @@ const WORD={
       {t:["I'm late on Tuesdays. You should know that.","Los martes llego tarde. Para que sepas."],a:["See? That I can use.","¿Ves? Eso sí me sirve."],f:"base",o:1,r:1,own:1}],
   s:{a:["Tuesday face. There it is.","Ahí está. Cara de martes."],f:"tel"}}};
 
+/* you two already talked about the broken promise after the fight */
+const TALKED={d:["You two already talked about it. She brings it up again, more quietly.","Ya lo hablaron. Lo saca otra vez, más bajito."],t:["I still don't have an excuse.","Sigo sin tener pretexto."],a:["Good. I've run out of answers for excuses.","Mejor. Ya se me acabaron las respuestas para los pretextos."]};
+WORD.talked={...WORD.broken,d:TALKED.d,to:WORD.broken.to.map(o=>o.own?{...o,t:TALKED.t,a:TALKED.a}:o)};
+/* the second night she told you about the man who got on the bus. If you got it, you can put the two together yourself */
+const BUS={t:["“Be right back.” That was him.","«Ahorita vengo». Era él."],a:["That's what he said on the bus. The year came later, by phone.","Eso dijo en el camión. Lo del año fue por teléfono."],f:"manos",o:2,l:1};
 /* the memory you told her the first night comes back in the grey line */
 const MEM=[["She remembers the janitor who waited with you.","Se acuerda del conserje que esperó contigo."],["She remembers who fixed everything at nine years old.","Se acuerda de quién arreglaba todo a los nueve años."],
  ["She remembers the three days nobody spoke to you.","Se acuerda de los tres días en que nadie te habló."],["She remembers your brother.","Se acuerda de lo de tu hermano."],
@@ -88,7 +93,7 @@ const BEATS=[
       wr("rec",["I didn't ask you to write that. Leave it.","Eso no te lo pedí. Déjalo ahí."],{f:"base",o:1}),
       {t:["And after March, nobody hears it again?","¿Y después de marzo nadie la vuelve a oír?"],a:["Nobody. Unless someone gets up at five with a microphone. I know someone.","Nadie. A menos que alguien se pare a las cinco con un micrófono. Conozco a alguien."],f:"risa",o:1,l:1,k:"horn"}],
   s:{a:["It's a very specific job. I know.","Es un trabajo muy raro. Ya sé."],f:"tel"}},
- {id:"c5_father",w:"leave",f:"ciudad",hf:"ciudad",d:["She says it to the lights, not to you. When he got on the bus, her father said “be right back.” The part about a year came later, by phone.","Se lo dice a las luces, no a ti. En el camión su papá le dijo «ahorita vengo». Lo del año fue después, por teléfono."],
+ {id:"c5_father",w:"leave",f:"ciudad",hf:"ciudad",d:["She says it to the lights, not to you.","Se lo dice a las luces, no a ti."],
   t:["My father said one year, too. I was eleven. He calls on Sundays.","Mi papá también dijo que un año. Yo tenía once. Me habla los domingos."],
   h:["My father said one year and never came back. Now I get why.","Mi papá dijo que un año y nunca volvió. Ya entendí por qué."],
   ho:[{t:["So you're not coming back either.","Entonces tú tampoco vas a volver."],a:["That's the scary version. Thanks for reading it out loud.","Ésa es la versión de terror. Gracias por leerla en voz alta."],f:"seria",h:1},
@@ -118,7 +123,7 @@ const BEATS=[
   to:[{t:["I need you to be happy, wherever that turns out to be.","Necesito que seas feliz, donde sea que eso te quede."],a:["That one's mine. Get your own.","De eso me encargo yo. Pide otra cosa."],f:"tel"},
       {t:["I need to not be the one who decides this.","Necesito que esto no lo decida yo."],a:["Me too. That's why there's a paper.","Yo también. Por eso hay papel."],f:"base",o:1,r:1}],
   s:{a:["I can wait. About three minutes, but I can wait.","Puedo esperar. Como tres minutos, pero puedo."],f:"base"}},
- {id:"c5_read",w:"leave",f:"base",hf:"ciudad",d:["She puts a finger on the paper so it won't blow away.","Pone un dedo en el papel para que no se vuele."],
+ {id:"c5_read",w:"leave",f:"base",hf:"ciudad",d:["She keeps her finger on her corner.","No quita el dedo de su esquina."],
   t:["Read it to me. Then tell me: do I stay, do I go, or are you coming?","Léemelo. Y luego dime: ¿me quedo, me voy o te vienes?"],
   h:["Read it to me. Then I'm going.","Léemelo. Y ya me voy."],
   ho:[],to:[],
@@ -170,9 +175,12 @@ function flaw(N,dir,P){P=P||N.paper;const L=P.map(i=>LINES[i]),good=P.filter(i=>
  if(N.h>1||N.o<3||!N.l)return"cold";
  return null}
 /* she can say no: you held on too tight, or you asked for a lot and gave little */
+/* what would still be missing if the lines you misheard were not there */
+const lacks=(N,dir)=>{const P=N.paper.filter(i=>!LINES[i].bad),f=P.length?flaw(N,dir,P):dir==="bye"?null:dir;return/^(stay|far|along|word|you|fast)$/.test(f||"")?f:null};
+const TOO={stay:[" And what about recording?"," ¿Y grabar?"],far:[" And long distance how?"," ¿Y de lejos cómo?"],along:[" And you, over there?"," ¿Y tú, allá, qué?"]};
 const refuses=(N,dir)=>(dir==="stay"||dir==="along")&&(N.p>=2||(N.o<2&&!DIR[dir].key.some(k=>on(N.paper,k))));
 /* she reads the paper back to you */
-function reply(N,dir){const f=flaw(N,dir);if(!f)return dir==="bye"?SAY.bye:SAY.yes;let s=SAY[f];if((f==="odd"||f==="mine")&&N.paper.filter(i=>LINES[i].bad).length>1)return SAY.odds;if(f!=="mine")return s;const n=N.paper.findIndex(i=>LINES[i].bad)+1;return[s[0].replace("#",n),s[1].replace("#",n)]}
+function reply(N,dir){const f=flaw(N,dir);if(!f)return dir==="bye"?SAY.bye:SAY.yes;let s=f==="you"&&dir==="stay"?["You're asking me that tonight. On the page you asked for nothing.","Eso me lo pides hoy. En el papel no pediste nada."]:SAY[f];if(f!=="odd"&&f!=="mine")return s;/* she names everything that is wrong, not only the first thing */const m=TOO[lacks(N,dir)]||["",""],n=N.paper.findIndex(i=>LINES[i].bad)+1;if(N.paper.filter(i=>LINES[i].bad).length>1)s=SAY.odds;return[s[0].replace("#",n)+m[0],s[1].replace("#",n)+m[1]]}
 /* writing on a full paper crosses out one line: a misheard one first, then a joke, then the oldest one that this way out does not need */
 function crossed(N,line){if(N.paper.length<3)return-1;const P=N.paper;let i=P.findIndex(l=>LINES[l].bad);if(i>=0)return i;i=P.findIndex(l=>LINES[l].fun);if(i>=0)return i;const keep=N.dir?DIR[N.dir].key:[];const same=P.findIndex(l=>/^need_/.test(l)&&/^need_/.test(line));if(same>=0)return same;i=P.findIndex(l=>!keep.some(k=>l===k||(k==="need"&&/^need_/.test(l)))&&!(l==="before"&&N.word===false));return i<0?0:i}
 function put(N,line){const i=crossed(N,line);if(i>=0){N.gone=N.paper[i];N.paper=N.paper.slice();N.paper.splice(i,1,line)}else{N.gone=null;N.paper=N.paper.concat(line)}}
@@ -183,7 +191,7 @@ const bent=(N,b)=>N.w.includes(b.w);
 function options(N,b,clear){
  const off=bent(N,b)&&!clear,seen=CAP.SEEN[b.id];let a;
  if(b.id==="c5_read"||(b.id==="c5_end"&&!N.dir)){const last=b.id==="c5_end";
-  a=(last?["far","along","stay","bye"]:["bye","stay","along","far"]).map(d=>({t:DIR[d].t,dir:d,a:reply(N,d),f:flaw(N,d)?"tel":"risa",v:flaw(N,d)?0:d==="bye"?1:3,...(last?{e:d}:{})}));
+  a=(last?["far","along","stay","bye"]:["bye","stay","along","far"]).map(d=>({t:DIR[d].t,dir:d,yes:!flaw(N,d)&&d!=="bye",a:reply(N,d),f:flaw(N,d)?"tel":"risa",v:flaw(N,d)?0:d==="bye"?1:3,...(last?{e:d}:{})}));
   if(off&&!last)a=a.map(c=>({...c,o:-1}));return a}
  if(b.id==="c5_end"){
   /* one last change: lines you heard right and left out */
@@ -200,30 +208,31 @@ function options(N,b,clear){
 const YOU=BEATS.find(b=>b.id==="c5_you");
 const TEACH={c5_offer:"fear",c5_why:"rec",c5_father:"once",c5_nights:"ten",c5_word:"before"};
 function apply(N,c,b,clear){
- if(c.warm)N.h=Math.min(N.h,1);if(c.line)put(N,c.line);if(c.dir){N.dir=c.dir;const n="need_"+N.w[0],l={word:"before",stay:"rec",far:"ten",along:n,you:n,fast:n}[flaw(N,c.dir)];if(l&&!N.known.includes(l))N.known.push(l)}if(c.own)N.own=1;if(c.x&&N.fixed)N.h++;
+ if(c.warm)N.h=Math.min(N.h,1);if(c.line){put(N,c.line);if(!N.pen1)N.pen1=b.id}if(c.dir){N.dir=c.dir;const n="need_"+N.w[0],l={word:"before",stay:"rec",far:"ten",along:n,you:n,fast:n}[lacks(N,c.dir)];if(l&&!N.known.includes(l))N.known.push(l)}if(c.own)N.own=1;if(c.x&&N.fixed)N.h++;
  const right=!bent(N,b)||clear||(!!c.t&&(b.to||[]).some(x=>x.t===c.t))||(c.line&&!LINES[c.line].bad&&!LINES[c.line].fun)||c===CAP.SEEN[b.id];
  if(right&&TEACH[b.id]&&!N.known.includes(TEACH[b.id]))N.known.push(TEACH[b.id]);
  if(right&&b.id==="c5_you")[...new Set(N.w)].slice(0,2).forEach(w=>{const l="need_"+w;if(!N.known.includes(l))N.known.push(l)})}
 function ending(N,e){
  if(DIR[e])N.dir=e;N.flaw=null;N.mute=e==="quiet"&&N.dir?1:0;
  if(N.mute)return"alone";/* saying nothing is not signing */
- if(!N.dir||N.away>=5||N.h>=3)return"alone";
+ if(!N.dir||(N.bad||0)>=3||N.away>=5||N.h>=3)return"alone";
  if(refuses(N,N.dir))return"no";
  N.flaw=flaw(N,N.dir);return N.dir+(N.flaw?"_no":"_ok")}
 
+const FATHER=BEATS.find(b=>b.id==="c5_father");
 const CAP={n:5,key:"c5",title:["Staying","Quedarse"],cover:"azotea",
  clock:{start:50,ride:59,hour:23,label:["The island's offer expires at midnight","La isla cierra la oferta a medianoche"]},
  verb:{id:"agree",t:["Agree","Acordar"],how:["Instead of answering, write a line on the paper. Only three fit. What happens to you two depends on that paper: something of hers, something of yours.","En lugar de contestar, apunta un renglón en el papel. Nada más caben tres. De ese papel depende lo que sigue: que haya algo de ella y algo tuyo."]},
  goal:["Before midnight, write something you can both keep","Escriban algo que sí puedan cumplir, antes de medianoche"],
  intro:{who:"Teo",t:{
-  win:["She got the island job. She has until midnight to answer. She's on the roof with a pen and no paper. Bring paper.","Le dieron el trabajo de la isla. Contesta a medianoche. Está en la azotea con pluma y sin papel. Llévale papel."],
-  lose:["I know it's been rough with you two. She got a job on an island, she has until midnight to answer, and she asked me if you'd come up. I said yes. Go up. Bring paper.","Ya sé que han andado mal. Le dieron un trabajo en una isla, contesta a medianoche y me preguntó si ibas a subir. Le dije que sí. Sube. Y llévale papel."]}},
+  win:["The people who heard Lala's kitchen on the radio called her again today. She has until midnight to answer, and she won't tell me what. She's on the roof with a pen and no paper. Bring paper.","Hoy le volvieron a llamar los que oyeron la cocina de Lala en el radio. Tiene hasta medianoche para contestar, y no me dice qué. Está en la azotea con pluma y sin papel. Llévale papel."],
+  lose:["I know it's been rough with you two. The people who heard Lala's kitchen on the radio called her again today. She has until midnight to answer, and she won't tell me what. She asked me if you'd come up. I said yes. Bring paper.","Ya sé que han andado mal. Hoy le volvieron a llamar los que oyeron la cocina de Lala en el radio. Ella tiene hasta medianoche para contestar, y no me dice qué. Me preguntó si ibas a subir. Le dije que sí. Llévale papel."]}},
  BEATS,WORD,NEED,LINES,DIR,SAY,
  FACTS:{joke5:["Your nickname is still in her phone.","Tu apodo sigue en su teléfono."],warren:["The foghorn is called Warren now.","La sirena del faro ya es un personaje."],horn:["She wants the last night of the foghorn.","Quiere grabar la última noche de la sirena."],sundays:["Her father calls on Sundays. They talk about the weather.","Su papá le habla los domingos. Hablan del clima."],mittens:["You owe her ten mittens.","Le debes diez menudos."],plugged:["Tonight the headphones are plugged in.","Hoy los audífonos sí están conectados."]},
  SHORT:{joke5:["Your nickname","Tu apodo"],warren:["Warren","La sirena"],horn:["The last foghorn","La última sirena"],sundays:["Sundays, weather","Domingos y clima"],mittens:["Ten mittens","Diez menudos"],plugged:["Plugged in, finally","Por fin conectados"]},
  ENDS:{
   stay_ok:{f:"risa",win:1,t:["She stayed","Se quedó"],a:["I told them no. In a year, ask me if I was wrong.","Les dije que no. En un año me preguntas si me equivoqué."],w:["You asked her to stay, and you wrote down what she'd need.","Se lo pediste y apuntaste lo que iba a necesitar."]},
-  far_ok:{f:"pierde",win:1,t:["She left","Se fue"],a:["It's only a year. I know how that sounds.","Es nada más un año. Ya sé cómo suena."],w:["You let her go and wrote down how to go on.","La dejaste ir y apuntaste cómo seguir."]},
+  far_ok:{f:"pierde",win:1,t:["Gone for a year","Se fue un año"],a:["It's only a year. I know how that sounds.","Es nada más un año. Ya sé cómo suena."],w:["You wrote down how to go on. And she came back on a Sunday.","Apuntaste cómo seguir. Y volvió en domingo."]},
   along_ok:{f:"gana",win:1,t:["You went with her","Te fuiste con ella"],a:["Pack something that makes noise.","Empaca algo que haga ruido."],w:["You went, and you took something of your own.","Te fuiste, y te llevaste algo tuyo."]},
   bye_ok:{f:"base",win:1,t:["You said goodbye","Se despidieron"],a:["On time. Look at us.","A tiempo. Quién nos viera."],w:["It ended and you both know why.","Se acabó, y ella y tú saben por qué."]},
   stay_no:{f:"ciudad",t:["She stayed halfway","Se quedó a medias"],w:["She stayed. She still thinks about the island.","Se quedó. Todavía piensa en la isla."]},
@@ -260,17 +269,17 @@ const CAP={n:5,key:"c5",title:["Staying","Quedarse"],cover:"azotea",
  FRAME:{c5_why:[.51,.4,1.12],c5_father:[.55,.42,1.2],c5_nights:[.52,.5,1.14],c5_word:[.51,.37,1.3],c5_you:[.51,.36,1.42],c5_read:[.51,.42,1.16],c5_end:[.53,.5,1.2]},
  AWAY:{c5_why:["azotea",.33,.5,1.9],c5_father:["calle",.42,.45,1.35],c5_nights:["audifonos",.4,.5,1.5],c5_word:["azotea",.62,.62,1.6],c5_you:["pierde0",.12,.2,2],c5_read:["manos",.54,.84,2.2],c5_end:["pierde0",.86,.4,1.9]},
  /* what came before */
- load(N){{const j=BEATS.findIndex(b=>b.id==="c5_you"),m=MEM[N.mem];BEATS[j]=m?{...YOU,d:["She puts the phone away and looks at you. "+m[0],"Guarda el teléfono y te ve. "+m[1]]}:YOU}const i=BEATS.findIndex(b=>b.id==="c5_word"),w=N.word===true?"kept":N.word===false?"broken":"none";BEATS[i]=WORD[w];/* one line, three takes */if(typeof TAKES!=="undefined"){const t=TAKES["c5_word_"+w];if(t)TAKES.c5_word=t;else delete TAKES.c5_word}},
+ load(N){{const j=BEATS.findIndex(b=>b.id==="c5_you"),m=MEM[N.mem];BEATS[j]=m?{...YOU,d:["She puts the phone away and looks at you. "+m[0],"Guarda el teléfono y te ve. "+m[1]]}:YOU}const i=BEATS.findIndex(b=>b.id==="c5_word"),w=N.word===true?"kept":N.word===false?"broken":"none";BEATS[i]=w==="broken"&&N.adm?WORD.talked:WORD[w];{const k=BEATS.findIndex(b=>b.id==="c5_father");BEATS[k]=N.bus5?{...FATHER,to:FATHER.to.concat(BUS)}:FATHER}/* one line, three takes */if(typeof TAKES!=="undefined"){const t=TAKES["c5_word_"+w];if(t)TAKES.c5_word=t;else delete TAKES.c5_word}},
  start(N,c){c=c||{};N.mem=c.mem==null?null:c.mem;const p=c.prom||[],e=c.ends||{},won=k=>/_ok$|^(bus|phones|turn)$/.test(k||"")||!!(c.won&&c.won[k]);
   N.paper=[];N.known=[];N.dir=null;N.gone=null;N.own=0;
-  N.word=p.some(x=>x.kept===false)?false:p.some(x=>x.kept===true)?true:null;
+  N.bus5=(c.know||[]).includes("bus5")?1:0;N.adm=c.past&&c.past.c4&&c.past.c4.own?1:0;/* the secret you let out was charged in the fight; here only the promises she waited for */N.word=p.some(x=>x.kept===false&&x.id!=="secreto")?false:p.some(x=>x.kept===true)?true:null;
   {const q=c.past&&c.past.c4;N.ear=q&&q.heard!=null?(q.heard?1:0):e[4]&&(c.fixedHeard||(c.heard||[]).some(h=>h.ok))?1:0}
   N.fixed=(c.know||[]).includes("c3_fixed")?1:0;
   N.from={first:e[1]||null,near:c.near==null?0:c.near,joke:c.joke||"misterio",spoon:(c.know||[]).some(k=>/cuchara|spoon/.test(k))?1:0};
   if((c.near||0)>=3)N.o=1;if((c.near||0)<=-2)N.o=-1;CAP.load(N)},
  options,apply,need:N=>N.l>0,
  /* where this night turned: a line you misheard, a night that went cold, or the moment she asked what you needed, with time left to write it */
- turn(N,k,f){if(N.away>=5)return null;if(k==="no"&&N.p>=2)return f.by(p=>p.p);if(N.mute&&N.paper.length)return f.at("c5_end");const i=N.paper.find(i=>LINES[i].bad),l=i&&LINES[i];if(l&&/_no$|^no$/.test(k)){const id=Object.keys(TEACH).find(b=>TEACH[b]===l.is)||"c5_you";return f.at(id)||f.at("c5_you")}if(N.h>=3)return f.bad();return f.at("c5_you")||f.at("c5_end")},
+ turn(N,k,f){if(N.away>=5)return null;if(k==="no"&&N.p>=2)return f.by(p=>p.p);if(N.mute&&N.paper.length)return f.at("c5_end");const i=N.paper.find(i=>LINES[i].bad),l=i&&LINES[i];if(l&&/_no$|^no$/.test(k)){const id=Object.keys(TEACH).find(b=>TEACH[b]===l.is)||"c5_you";return f.at(id)||f.at("c5_you")}if(N.h>=3)return f.bad();const q={stay:"c5_why",far:"c5_nights",along:"c5_you",word:"c5_word",you:N.pen1||"c5_you",her:N.pen1,fast:"c5_you"}[N.flaw];if(q&&f.at(q))return f.at(q);if(N.flaw==="cold")return f.bad();return f.at("c5_you")||f.at("c5_end")},
  /* the refusal quotes the paper, so its last line is chosen here */
  ending(N,e){const k=ending(N,e);/* the end quotes what she really said behind a misheard line, so the summary shows it too */N.paper.forEach(i=>{const l=LINES[i];if(l.bad||l.fun)(N.log||[]).forEach(o=>{const m=l.is==="need"||!l.is?"c5_you":Object.keys(TEACH).find(b=>TEACH[b]===l.is)||"c5_you";if(o.id===m){if(!o.cleared)o.late=1;o.cleared=true}})});if(k==="no")CAP.ENDS.no.a=CAP.closing(N,k);return k},
  tray(N){return N.paper.map(i=>({id:i,t:LINES[i].t,on:!LINES[i].bad,own:LINES[i].of,heard:!!(LINES[i].bad||LINES[i].fun)}))},
@@ -283,18 +292,21 @@ const CAP={n:5,key:"c5",title:["Staying","Quedarse"],cover:"azotea",
   if(alive)N.paper.forEach(i=>{let y=YEAR[i],x=i==="ten"&&d==="far"&&!wordOk?YEAR.ten.off:Array.isArray(y)?y:y[d]||y.all;const miss=LINES[i].fun&&/_no$/.test(end)&&DIR[d].key.includes(LINES[i].is)&&!DIR[d].key.some(k=>on(N.paper,k));if(LINES[i].bad||miss){const s=said(i);x=[x[0]+s[0],x[1]+s[1]]}out.push({line:i,t:x,g:LINES[i].bad||miss||(i==="ten"&&d==="far"&&!wordOk)?0:1})});
   return out},
  /* one plain sentence: why it ended this way */
- why(N,end){if(/_ok$/.test(end))return null;if(end==="alone")return N.mute&&N.paper.length?["The paper was ready. You never signed it.","El papel ya estaba. Nunca lo firmaste."]:N.mute?["Midnight came and you were still thinking.","Dieron las doce y tú seguías pensando."]:!N.dir?["You never told her what you wanted.","Nunca le dijiste qué querías."]:N.h>=3?["You had already hurt her too many times tonight.","Esa noche ya la habías lastimado de más."]:["You spent the night looking somewhere else.","Te pasaste la noche viendo para otro lado."];
+ why(N,end){if(/_ok$/.test(end))return null;if(end==="alone")return(N.bad||0)>=3&&N.dir&&!N.mute?UI.goneW:N.mute&&N.paper.length?["The paper was ready. You never signed it.","El papel ya estaba. Nunca lo firmaste."]:N.mute?["Midnight came and you were still thinking.","Dieron las doce y tú seguías pensando."]:!N.dir?["You never told her what you wanted.","Nunca le dijiste qué querías."]:N.h>=3?["You had already hurt her too many times tonight.","Esa noche ya la habías lastimado de más."]:["You spent the night looking somewhere else.","Te pasaste la noche viendo para otro lado."];
   if(end==="no")return N.p>=2?["You had already pushed her too many times tonight.","Esa noche ya la habías presionado de más."]:N.paper.some(i=>LINES[i].bad)?["The paper answered something she never said.","El papel contestaba algo que ella nunca dijo."]:["You asked for something big and the paper didn't back it up.","Le pediste algo grande y el papel no lo sostenía."];
   return WHY[N.flaw]||null},
  /* the last thing she says, when it depends on the paper */
  closing(N,end){if(end!=="no")return null;const l=N.paper.find(i=>LINES[i].bad);return l?["“"+LINES[l].t[0]+"” No.","«"+LINES[l].t[1].replace(/\.$/,"")+"». No."]:["No. But thank you for asking out loud.","No. Pero gracias por pedírmelo en voz alta."]},
- before(N,end){const o=[],f=N.from||{},y=CAP.whyShown?null:CAP.why(N,end);if(y)o.push(y);if(f.first)o.push(/^(bus|phones|turn)$/.test(f.first)?["It started with a ride she didn't take.","Empezó con un carro que ella dejó ir."]:["That first night, she took the ride home. There were more nights anyway.","La primera noche se fue en el carro. Aun así hubo más noches."]);
+ before(N,end){const o=[],f=N.from||{},y=CAP.whyShown?null:CAP.why(N,end);if(y)o.push(y);if(f.first)o.push(/^(bus|phones)$/.test(f.first)?["It started with a ride she didn't take.","Empezó con un carro que ella dejó ir."]:f.first==="turn"?["It started when she came back up the stairs.","Empezó cuando ella volvió a subir la escalera."]:["That first night, she took the ride home. There were more nights anyway.","La primera noche se fue en el carro. Aun así hubo más noches."]);
   if(N.word===true&&/_ok$/.test(end))o.push(["She believed you tonight because you had shown up before.","Hoy te creyó porque ya le habías cumplido."]);
-  if(N.word===false)o.push(N.own||on(N.paper,"before")?["You broke a promise once. Tonight one of you said it out loud.","Una vez no cumpliste. Hoy por fin se habló."]:["You broke a promise once, and the paper says nothing about it.","Una vez no cumpliste, y el papel no dice nada de eso."]);
+  if(N.word===false)o.push(N.adm?["You broke a promise once. You told her to her face"+(on(N.paper,"before")?", and tonight it's in writing.":"."),"Una vez no cumpliste. Se lo dijiste de frente"+(on(N.paper,"before")?", y hoy quedó por escrito.":".")]:N.own||on(N.paper,"before")?["You broke a promise once. Tonight one of you said it out loud.","Una vez no cumpliste. Hoy por fin se habló."]:["You broke a promise once, and the paper says nothing about it.","Una vez no cumpliste, y el papel no dice nada de eso."]);
   if(N.ear&&N.flaw==="mine")o.push(["She told you which line you had misheard. You both learned that from the fight.","Te dijo cuál renglón habías oído mal. Eso lo aprendieron en el pleito."]);
   return o},
  /* the rain she recorded, and what is under it */
- spoon:{t:["One more thing","Una cosa más"],d:["Play the rain from the first night again. Under it, very low, someone is hitting a pot with a spoon. Harder than she needs to.","Vuelve a poner la lluvia de la primera noche. Debajo, muy quedito, alguien le pega a una olla con la cuchara. Más fuerte de lo que hace falta."],a:["That's my grandmother. She was playing for the microphone.","Es mi abuela. Estaba tocando para el micrófono."],b:["Listen","Oír"]}};
+ /* midnight: you read her the paper, and she does what she does with the message */
+ midnight:{t:["You read it to her.","Se lo lees."],stay_ok:["23:59. She deletes the message.","23:59. Borra el mensaje."],stay_no:["23:59. She deletes the message. Types it again. Deletes it again.","23:59. Borra el mensaje. Lo vuelve a escribir. Lo vuelve a borrar."],far_ok:["23:59. She hits Send.","23:59. Aprieta Enviar."],far_no:["23:59. She hits Send.","23:59. Aprieta Enviar."],along_ok:["23:59. She adds one line: there are two of us. She hits Send.","23:59. Le agrega un renglón: somos dos. Aprieta Enviar."],along_no:["23:59. She adds one line: there are two of us. She hits Send.","23:59. Le agrega un renglón: somos dos. Aprieta Enviar."],bye_ok:["23:59. She hits Send. She lets you watch.","23:59. Aprieta Enviar. Te deja ver."],bye_no:["23:59. She hits Send before you finish.","23:59. Aprieta Enviar antes de que termines."],no:["23:59. She folds the paper. She hits Send.","23:59. Dobla el papel. Aprieta Enviar."]},
+ spoon:{at:["the same night","esa misma noche"],d0:["Play the rain from the first night again. Under it, very low, someone is hitting a pot.","Vuelve a poner la lluvia de la primera noche. Debajo, muy quedito, alguien le pega a una olla."],a0:["A year in my headphones and I only heard it today. That's my grandmother. She was playing for the microphone.","Un año la traje en los audífonos y hasta hoy la oí. Es mi abuela. Estaba tocando para el micrófono."],last:["She renamed the recording from the first night. It used to say “patio, rain.” Now it says “Lala, playing.”","Le cambió el nombre a la grabación de la primera noche. Decía «patio, lluvia». Ahora dice «Lala, tocando»."],
+  t:["One more thing","Una cosa más"],d:["Play the rain from the first night again. Under it, very low, someone is hitting a pot with a spoon. Harder than she needs to.","Vuelve a poner la lluvia de la primera noche. Debajo, muy quedito, alguien le pega a una olla con la cuchara. Más fuerte de lo que hace falta."],a:["That's my grandmother. She was playing for the microphone.","Es mi abuela. Estaba tocando para el micrófono."],b:["Listen","Oír"]}};
 
 const WHY={blank:["You signed a blank paper.","Firmaron un papel en blanco."],mine:["One line answered something she never said.","Un renglón contestaba algo que ella nunca dijo."],odd:["One line answered something she never said.","Un renglón contestaba algo que ella nunca dijo."],
  stay:["Nothing on it said she could keep recording.","En el papel no decía que ella iba a seguir grabando."],far:["It never said how you two would do long distance.","No decía cómo le iban a hacer de lejos."],along:["It never said what you needed.","No decía qué necesitabas tú."],

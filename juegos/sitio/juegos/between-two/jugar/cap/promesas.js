@@ -26,7 +26,7 @@ function once(){
  if(set)return;set=1;
  const wrap=(n,f)=>{const was=window[n];window[n]=function(...a){return on()?f(was,...a):was(...a)}};
  wrap("paint",(was,all)=>{was(all);dress()});
- wrap("teach",was=>{was();if(phase==="ask"&&!sv.tut.c2a&&!off()&&cur.some(c=>c.pr)){coach(X.tNew);$("#vL").classList.remove("hey");$("#vQ").classList.remove("hey")}});
+ wrap("teach",was=>{const n=sv.tut,k=[n.lk,n.fuse,n.cost,n.c2b];was();if(phase==="ask"&&!n.c2a&&!off()&&cur.some(c=>c.pr)){/* only the lesson you can see counts as given */[n.lk,n.fuse,n.cost,n.c2b]=k;coach(X.tNew);$("#vL").classList.remove("hey");$("#vQ").classList.remove("hey")}});
  wrap("idle",was=>{const b=B();if(b&&b.id==="c2_bus"){cut();return show("c2_faros")}return was()});
  wrap("effect",(was,c,b,q)=>{const j=N.just,s=j&&N.pm[j];if(s==="broken")return[X.broken,1];if(c.back)return[X.back];if(c.pr&&!c.she&&!c.go)return c.o<0||c.x?was(c,b,q):[X.made];if(s==="kept"&&!c.h)return[X.kept];return was(c,b,q)});
  wrap("finish",async(was,k)=>{const r=run;close();box.hidden=true;if(N.last&&N.last!=="alone")await roll(k,r);if(r!==run)return;return was(k)});

@@ -29,7 +29,7 @@ const NT={oi:["Tonight you also heard","Hoy también oíste"],send:["I heard: �
 const SILLY=/^(c5_why|c5_nights|c2_bread|c2_buzz)$/;
 /* what one finished night leaves behind. Both languages are kept, so the page can switch */
 function nightNote(k){const j=N.joke&&JOKE[N.joke],both=a=>[0,1].map(i=>{const s=(a&&a[i])||"";return j?s.replace(/\{joke\}/g,j[i]):s.replace(/,? ?\{joke\}/g,"")});
- if(!sv.nt||typeof sv.nt!=="object")sv.nt={};sv.nt[CH.n]={k,log:N.log.map(o=>{const b=BEATS.find(x=>x.id===o.id);return b?{w:b.w,c:o.cleared?1:0,a:o.paid==null?null:o.paid,f:o.fun||SILLY.test(o.id)?1:0,s:b.who?1:0,h:both(o.fun&&FUN[b.id]?FUN[b.id].h:b.h),t:both(b.t)}:null}).filter(Boolean)};
+ if(!sv.nt||typeof sv.nt!=="object")sv.nt={};sv.nt[CH.n]={k,p:(N.path||[]).map(x=>x.id),log:N.log.map(o=>{const b=BEATS.find(x=>x.id===o.id);return b?{id:b.id,w:b.w,c:o.cleared?1:0,a:o.paid==null?null:o.paid,f:o.fun||SILLY.test(o.id)?1:0,s:b.who?1:0,h:both(o.fun&&FUN[b.id]?FUN[b.id].h:b.h),t:both(b.t)}:null}).filter(Boolean)};
  /* lines already cleared up stay, even if that night is played again and goes differently */
  const seen={};sv.fr=[...sv.nt[CH.n].log.filter(o=>o.c&&!o.s),...(Array.isArray(sv.fr)?sv.fr:[])].filter(o=>!seen[o.t[0]]&&(seen[o.t[0]]=1)).slice(0,60)}
 /* nights played: with a note, or only an ending if they come from an older version */
@@ -39,10 +39,14 @@ const nightsDone=()=>[1,2,3,4,5].filter(n=>nightEnd(n)&&capOf(n)&&capOf(n).ENDS[
 const nextNight=()=>{const d=nightsDone();return d.length?[2,3,4,5].find(n=>capOf(n)&&!d.includes(n)&&d.includes(n-1)):0};
 const fill=(t,a,b)=>T(t).replace(/#/g,a).replace("@",b);
 const nightTitle=n=>T(CHAPTERS[n-1].t);
+/* the line that closes the five nights, by how often you asked */
+function finSay(){const done=nightsDone(),hers=done.flatMap(n=>(note(n)||{log:[]}).log).filter(o=>!o.s),ok=hers.filter(o=>o.a==null?o.c:o.a).length;return!done.every(note)||!hers.length?"finX":!ok?"fin0":ok*2<hers.length?"fin1":"fin"}
+/* and the count behind it, so the line is earned */
+function finCount(){const done=nightsDone(),hers=done.flatMap(n=>(note(n)||{log:[]}).log).filter(o=>!o.s),ok=hers.filter(o=>o.a==null?o.c:o.a).length;return done.every(note)&&hers.length>1?fill(NT[ok?"sum":"sum0"],hers.length,ok):""}
 let nUrl="";const nightsOff=()=>{if(nUrl)URL.revokeObjectURL(nUrl);nUrl=""};
 function nightsPage(p){const done=nightsDone(),five=done.length===5,logs=done.flatMap(n=>(note(n)||{log:[]}).log),all=done.every(note),hers=logs.filter(o=>!o.s),/* asking is something you did, so a joke she cleared up by herself is not in here */ok=hers.filter(o=>o.a==null?o.c:o.a).length;
  if(!five)p.append(mk("p","s",fill(NT.of,done.length)));
- if(five){const say=!all||!hers.length?"finX":!ok?"fin0":ok*3<hers.length?"fin1":"fin",mute=say==="fin0",t=say!=="fin"||!TAKES.fin5?null:loc(TAKES.fin5),fg=mk("div","fin5"),im=mk("img"),q=mk("p","fq",T(NT[say]));im.src="img/"+(mute?"seria":"base")+".jpg";im.alt="";fg.append(im);
+ if(five){const say=!all||!hers.length?"finX":!ok?"fin0":ok*2<hers.length?"fin1":"fin",mute=say==="fin0",t=say!=="fin"||!TAKES.fin5?null:loc(TAKES.fin5),fg=mk("div","fin5"),im=mk("img"),q=mk("p","fq",T(NT[say]));im.src="img/"+(mute?"seria":"base")+".jpg";im.alt="";fg.append(im);
   if(t){const v=mk("video"),b=mk("button","sec",T(NT.play));v.playsInline=true;v.setAttribute("playsinline","");v.src=t.f;v.muted=!S.on;q.classList.add("wait");
    const off=()=>{q.classList.remove("wait");S.duck(0)},go=()=>{if(film)film.pause();S.duck(1);S.voice(v);v.currentTime=0;v.play().catch(off)};v.ontimeupdate=()=>{if(v.currentTime>t.a-.1)q.classList.remove("wait")};v.onplaying=()=>v.classList.add("on");v.onended=()=>S.duck(0);v.onerror=off;b.onclick=go;
    fg.append(v);const w=mk("div","fw");w.append(q,b);fg.append(w);go();setTimeout(()=>q.classList.remove("wait"),4500)}else fg.append(q);p.append(fg)}

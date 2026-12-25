@@ -183,5 +183,5 @@ async function year(el,rs){for(const y of years)if(y.el===el||!y.el.isConnected)
 
 function lang(l){L=l?1:0;if(root){if(run)skip();const s=signed,f=folded;draw();if(s!=null){const d=foot.querySelector(".pp-date");if(d)d.textContent=T(s)}if(f){unfold();fold()}}for(const y of years)if(y.el.isConnected)yearDraw(y);else years.delete(y)}
 function show(b){if(!root)return;if(!b){if(run)skip();if(open)big(false)}root.classList.toggle("pp-off",!b)}
-return{mount,set,write,sign,year,lang,show,skip,sfx,get open(){return open}}})();
+return{mount,set,write,sign,year,lang,show,skip,sfx,grow:big,get open(){return open}}})();
 if(typeof window!=="undefined")window.Papel=Papel;
