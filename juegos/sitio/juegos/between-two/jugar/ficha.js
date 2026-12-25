@@ -15,6 +15,7 @@ Compartir.ficha({
   {id:"azotea",src:"azotea.jpg",x:.5,y:.55,alt:["The roof at night","La azotea de noche"]},
   {id:"calle",src:"calle.jpg",x:.5,y:.5,alt:["The street","La calle"]},
   {id:"puerta",src:"puerta.jpg",x:.5,y:0,solo:1,alt:["The rooftop door","La puerta de la azotea"]}],
+ ia:["Character and pictures made with AI","Personaje e imágenes hechos con IA"],
  frase:["She says one thing. You hear another.","Ella dice una cosa y tú oyes otra."],
  invita:["Eight minutes on a roof with Salomé, before her ride comes. The trouble is that you mishear. It runs in your browser:","Ocho minutos en una azotea con Salomé, antes de que llegue su carro. El problema es que oyes mal. Se juega en el navegador:"],
  firma:["I was playing Between Two:","Jugando Between Two:"],
