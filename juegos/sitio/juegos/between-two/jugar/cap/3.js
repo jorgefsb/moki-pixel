@@ -141,7 +141,7 @@ const OUT=[{id:"c3_later",w:"leave",f:"manos",hf:"seria",
   ho:[{t:["Don't go because of me.","No te vayas por mi culpa."],a:["I'm not leaving. I'm complaining.","No me voy. Me estoy quejando."],f:"tel",y:1},
       {t:["I'll come with you.","Me voy contigo."],a:["Where? I'm drying glasses.","¿A dónde? Si estoy secando vasos."],f:"seria",o:-1,y:1}],
   to:[{t:["At least it's out in the open now.","Por lo menos ya lo saben."],a:["That was going to be my line.","Eso lo iba a decir yo."],f:"seria",h:1},
-      {t:["I messed up.","La regué."],a:["Yeah. …Hand me another glass.","Sí. …Pásame otro vaso."],f:"manos",o:1,r:1},
+      {t:["I messed up.","La regué."],a:["Yeah. …Hand me another glass.","Sí. …Pásame otro vaso."],f:"manos",o:1,r:1,fix:1},
       {t:["Want help drying?","¿Te ayudo a secar?"],a:["It's already dry. …Yes.","Ya está seco. …Sí."],f:"risa",o:1}],
   s:{a:["Thanks for not explaining yourself.","Gracias por no darme explicaciones."],f:"tel"}},
  {id:"c3_told",w:"judge",f:"seria",hf:"seria",
@@ -150,7 +150,7 @@ const OUT=[{id:"c3_later",w:"leave",f:"manos",hf:"seria",
   ho:[{t:["That's not fair.","Eso no es justo."],a:["I asked you what else.","Te pregunté qué más."],f:"seria",h:1},{t:["I left out plenty.","Me faltó mucho."],a:["Good to know there's more.","Qué bueno que hay más."],f:"seria",h:1}],
   to:[{t:["They were going to find out anyway.","De todos modos se iban a enterar."],a:["From me.","Por mí."],f:"seria",h:1},
       {t:["I was trying to help.","Yo quería ayudar."],a:["I know. That's what makes it hard to be mad at you.","Ya sé. Por eso ni me puedo enojar bien."],f:"tel"},
-      {t:["Nothing else. And that one was yours to tell.","Nada más. Y eso te tocaba a ti."],a:["Yes. It was.","Sí. Me tocaba a mí."],f:"manos",o:1,r:1,l:1}],
+      {t:["Nothing else. And that one was yours to tell.","Nada más. Y eso te tocaba a ti."],a:["Yes. It was.","Sí. Me tocaba a mí."],f:"manos",o:1,r:1,l:1,fix:1}],
   s:{a:["That. Keep doing that.","Eso. Síguele así."],f:"tel"}},
  {id:"c3_table",who:"mesa",w:"fix",f:"c3_mesa",hf:"c3_mesa",
   d:["Salomé has come in. She's standing behind her chair. Nobody mentions the speaker.","Salomé ya entró. Está de pie, detrás de su silla. Nadie habla de la bocina."],
@@ -190,10 +190,12 @@ function options(N,b,clear,seen){
  /* with no page attached (automatic players), a trip to the kitchen is one more move, and they stop before Salomé notices */
  else if(b.ask&&!N.ui&&!off&&asked(N)<2)for(const who in b.ask)for(const half of["saw","think"])a.push(Object.assign(card(b,who,half),{trip:[who,half]}));
  return a}
-function apply(N,c,b){if(c.trip)ask(N,b,c.trip[0],c.trip[1]);if(c.half==="think"&&c.h)N.op=1;if(c.h&&b&&b.ho&&b.ho.includes(c))N.mis=1;for(const k of["told","sup","lie","dir"])if(c[k]){if(!N[k]&&k!=="dir"&&!N.told)N.when=b.id;N[k]=1}if(c.e==="stop")N.sup=0;if(c.told)CAP.load(N);if(c.q)N.q++;if(!N.ui&&c.z)N.heard.push({b:b.id,y:c.t,s:c.z})}
+function apply(N,c,b){if(c.trip)ask(N,b,c.trip[0],c.trip[1]);if(c.half==="think"&&c.h)N.op=1;if(c.h&&b&&b.ho&&b.ho.includes(c))N.mis=1;for(const k of["told","sup","lie","dir"])if(c[k]){if(!N[k]&&k!=="dir"&&!N.told)N.when=b.id;N[k]=1}if(c.fix)N.fix=(N.fix||0)+1;if(c.e==="stop")N.sup=0;if(c.told)CAP.load(N);if(c.q)N.q++;if(!N.ui&&c.z)N.heard.push({b:b.id,y:c.t,s:c.z})}
 function ending(N,e){
- const lost=N.breaths>=6||N.away>=4,warm=N.o>=4&&N.h<=1&&N.l>0&&N.r>0&&N.p<2&&!lost&&!N.lie&&(asked(N)>0||e==="nine");
- if(N.told)return"told";if(N.sup)return"fixed";if(lost)return"gone";if(N.h>=2)return"hurt";
+ const lost=(N.bad||0)>=3||N.away>=4,warm=N.o>=4&&N.h<=1&&N.l>0&&N.r>0&&N.p<2&&!lost&&!N.lie&&(asked(N)>0||e==="nine");
+ /* it slipped out, and you did the two things that make it hers again */
+ if(ENDS)ENDS.herself.w=N.told?["It slipped out too soon. You stayed, and she got to say it herself.","Se te salió antes de tiempo. Te quedaste, y lo volvió a decir ella."]:["There was one glass too many on the table. Nobody took it away.","Sobraba un vaso en la mesa. Nadie lo quitó."];
+ if(N.told)return e==="here"&&N.fix>=2&&N.h<2&&!lost?"herself":"told";if(N.sup)return"fixed";if(lost)return"gone";if(N.h>=2)return"hurt";
  if(warm&&e==="spoon")return"under";if(warm&&e==="nine")return"nine";
  if(asked(N)>=3&&!N.dir)return"notes";
  if(warm&&N.dir)return"herself";
@@ -231,13 +233,13 @@ const ENDS={
   w:["You asked her before anyone pressed play.","Le preguntaste a ella antes de que alguien le picara."]},
  herself:{win:1,f:"c3_sentada",by:["her","her"],t:["She said it herself","Lo dijo ella"],
   a:["I lost it, Mom. The whole thing. …Can I sit down?","Se me perdió, ma. Toda. …¿Me puedo sentar?"],
-  w:["You could have said it for her. You stood next to her until she did.","Pudiste decirlo tú. Te quedaste a su lado hasta que lo dijo ella."]},
- told:{f:"c3_mesa",t:["You said it for her","Lo dijiste por ella"],w:["Everything you said was true. It was hers to say.","Todo lo que dijiste era cierto. Le tocaba decirlo a ella."]},
+  w:["There was one glass too many on the table. Nobody took it away.","Sobraba un vaso en la mesa. Nadie lo quitó."]},
+ told:{f:"c3_mesa",t:["You said it for her","Lo dijiste por ella"],w:["What you said about the drive was true. It was hers to say.","Lo que dijiste del disco era cierto. Le tocaba decirlo a ella."]},
  fixed:{f:"pierde",t:["She went back out","Se volvió a salir"],w:["Someone pressed play before anyone asked her. She's counting the glasses again.","Pusieron a Lala sin preguntarle a ella. Otra vez está contando los vasos."]},
  notes:{f:"seria",t:["You know everything about her","Ya sabes todo de ella"],w:["They told you everything in the kitchen. She was out on the patio.","En la cocina te lo contaron todo. Ella estaba en el patio."]},
  hurt:{f:"c3_silla",t:["She ate standing up","Cenó de pie"],w:["There was a chair next to you. She saw it.","Había una silla junto a ti. Sí la vio."]},
  gone:{f:"c3_mesa",t:["Your soup got cold","Se te enfrió la sopa"],w:["You drifted off so many times that someone cleared your plate.","Tanto te quedaste pensando, que te recogieron el plato."]},
- guest:{f:"c3_mesa",t:["A very polite guest","Una visita muy educada"],w:["Everyone liked you. She never came all the way in.","Les caíste bien a todos. Ella nunca acabó de entrar."]}};
+ guest:{f:"c3_mesa",t:["A very polite guest","Una visita muy educada"],w:["Everyone liked you. She came in, but she never sat down.","Les caíste bien a todos. Ella entró, pero no llegó a sentarse."]}};
 const LATER={
  under:{who:"Salomé",at:["Monday, 3:12 AM","lunes, 3:12 AM"],t:["My mother wants a copy. My aunt wants a copy. I've made five. I'm learning.","Mi mamá quiere una copia. Mi tía quiere una copia. Ya hice cinco. Aprendí."]},
  nine:{who:"Nico",at:["Monday, 6:40 AM","lunes, 6:40 AM"],t:["I sent it to her. For eleven months it was just mine. It's weird. It's fine.","Ya se la mandé. Once meses fue nomás mía. Se siente raro. Está bien."]},
@@ -286,7 +288,8 @@ Object.values(FUN).forEach(f=>f.ho.forEach(c=>{c.y=1;c.f=c.f||"c3_nico"}));
 const FRAME={c3_glasses:[.51,.4,1.1],c3_later:[.52,.5,1.16],c3_told:[.51,.37,1.34],c3_door:[.51,.4,1.06],c3_asked:[.51,.37,1.22],c3_radio:[.51,.4,1.1]};
 const AWAY={c3_glasses:["azotea",.33,.5,1.7],c3_asked:["c3_cocina",.15,.6,1.7],c3_radio:["c3_cocina",.47,.65,1.8],c3_later:["azotea",.6,.62,1.6],c3_told:["c3_cocina",.71,.35,1.6],c3_table:["c3_cocina",.5,.45,1.2]};
 
-const CAP={n:3,key:"c3",title:["The kitchen","La cocina"],cover:"c3_cocina",
+const ASK0=BEATS[2];
+const CAP={n:3,key:"c3",up:1,title:["The kitchen","La cocina"],cover:"c3_cocina",
  clock:{start:49,ride:60,hour:20,label:["Dinner is at nine","Se cena a las nueve"]},
  goal:["Before dinner, find out what Salomé needs from you","Antes de la cena, averigua qué necesita Salomé de ti"],
  verb:{id:"ask",t:["Ask others","Preguntar a otros"],how:["Her family tells you two things: one they saw and one they believe. You can only keep one. It costs a minute, and from the third time on Salomé notices.","Su familia te dice dos cosas: una que vio y una que cree. Sólo te quedas con una. Cuesta un minuto, y desde la tercera vez Salomé se da cuenta."]},
@@ -294,28 +297,30 @@ const CAP={n:3,key:"c3",title:["The kitchen","La cocina"],cover:"c3_cocina",
   win:["Sunday dinner at her grandmother Lala's house. Lala died eleven months ago. At nine they want to hear the recording of her kitchen. Yes, the one on the dead drive. Salomé hasn't told them.","Cena del domingo en casa de Lala, su abuela. Lala murió hace once meses. A las nueve quieren oír la grabación de su cocina. Sí, la del disco que se murió. Salomé no les ha dicho."],
   lose:["I got you a seat at Sunday dinner. It's at Lala's. That's Salomé's grandmother. She died eleven months ago. At nine they want to hear the recording of her kitchen. Yes, the one on the dead drive. They don't know.","Te conseguí lugar en la cena del domingo. Es en casa de Lala, su abuela, que murió hace once meses. A las nueve quieren oír la grabación de su cocina. Sí, la del disco que se murió. No saben."]}},
  BEATS,FUN,FACTS,SHORT,ENDS,LATER,SPOTS,LOOK,SEEN,FRAME,AWAY,
- WHO,HER,END,OUT,KEPT,ask,card,asked,
+ WHO,HER,END,OUT,KEPT,ask,card,asked,tp:["She felt pushed.","Sintió que la empujabas."],
  need:N=>N.l>0&&N.r>0&&asked(N)>0&&!N.lie,
  /* where this night turned: one moment to go back to */
- turn(N,k,f){if(k==="gone")return null;if(k==="told"||k==="fixed")return f.at(N.when);if(k==="notes")return f.at("c3_told");if(k==="guest")return N.lie?f.by(p=>p.id==="c3_asked"):!asked(N)?f.at("c3_glasses"):!N.dir?f.at("c3_told"):f.by(p=>p.g<=0);return f.bad()},
- start(N,c){c=c||{};Object.assign(N,{ask:{},good:0,q:0,told:0,sup:0,lie:0,dir:0,op:0,mis:0});N.heard=N.heard||[];if((c.near||0)>=3)N.o=1;if((c.near||0)<=-2)N.o=-1;CAP.load(N)},
- load(N){const from=["c3_later","c3_told","c3_table"].indexOf(N.when);/* only the moments after you told it change */for(let i=0;i<3;i++)BEATS[4+i]=(N.told&&i>from?OUT:KEPT)[i];if(N.told&&N.fun==="c3_later")N.fun=null},
+ turn(N,k,f){if(k==="gone")return null;if(k==="told"||k==="fixed")return f.at(N.when);if(k==="notes")return f.at("c3_told");if(k==="guest")return N.lie?f.by(p=>p.id==="c3_asked"):!asked(N)?f.at("c3_glasses"):!N.dir?f.at("c3_told"):f.by(p=>p.g<0)||f.by(p=>p.g===0);return f.bad()},
+ start(N,c){c=c||{};Object.assign(N,{ask:{},good:0,q:0,told:0,sup:0,lie:0,dir:0,op:0,mis:0,fix:0});/* the promise about the drive, if she still holds it */N.sec=(c.prom||[]).some(p=>p.id==="secreto"&&p.due===3&&p.kept==null)?1:0;N.heard=N.heard||[];if((c.near||0)>=3)N.o=1;if((c.near||0)<=-2)N.o=-1;CAP.load(N)},
+ load(N){const from=["c3_later","c3_told","c3_table"].indexOf(N.when);/* only the moments after you told it change */for(let i=0;i<3;i++)BEATS[4+i]=(N.told&&i>from?OUT:KEPT)[i];if(N.told&&N.fun==="c3_later")N.fun=null;BEATS[2]=N.sec?{...ASK0,d:[ASK0.d[0]+" You promised Salomé you wouldn't tell. It's due right now.",ASK0.d[1]+" Se lo prometiste a Salomé: se cobra ahorita."]}:ASK0},
  /* the moment that decided it, said once */
  /* newer motor: right under the title. Older one: further down */
  why(N,end){return CAP.cause(N,end)[0]||null},
- before(N,end){return CAP.whyShown?[]:CAP.cause(N,end)},
+ before(N,end){const o=CAP.whyShown?[]:CAP.cause(N,end).slice();if(N.sec&&N.path&&N.path.some(p=>p.id==="c3_asked"))o.push(N.told?["You'd promised her you wouldn't tell them about the drive.","Le habías prometido no decir lo del disco."]:["They asked about the drive and you didn't let on. You'd promised her.","Te preguntaron lo del disco y no soltaste nada. Se lo habías prometido."]);return o},
+ /* Nico told you about the voice note: if nobody played it at the table, he writes first */
+ later(N,end){return N.k.includes("c3_nine")&&!/^(nine|fixed)$/.test(end)?{who:"Nico",at:["Monday, 11:48 PM","lunes, 11:48 PM"],t:["I played it for Salo in the car. Nine seconds. Then I called Lala. I know. I wanted to hear it ring.","Se la puse a Salo en el carro. Nueve segundos. Luego le marqué a Lala. Ya sé. Quería oír que sonara."]}:null},
  cause(N,end){const w=N.when||"",o=[],ran=N.path&&!N.path.some(x=>x.id==="c3_told"),RAN=["You ran out of minutes. Dinner was served before you got to talk to her.","Se te acabaron los minutos. Sirvieron la cena antes de que hablaras con ella."];
-  if(end==="told")o.push(w==="c3_table"?["You had kept it all night. It came out at the table.","Lo guardaste toda la noche. Se te salió en la mesa."]:["It was decided when Amparo asked you about the recording.","Se decidió cuando Amparo te preguntó por la grabación."]);
+  if(end==="told")o.push(w==="c3_table"?N.lie?["Earlier you'd told her mother not to worry. Then it came out at the table.","Antes le habías dicho a su mamá que sí la trajo. Luego se te salió en la mesa."]:["You had kept it all night. It came out at the table.","Lo guardaste toda la noche. Se te salió en la mesa."]:["It was decided when Amparo asked you about the recording.","Se decidió cuando Amparo te preguntó por la grabación."]);
   if(end==="fixed")o.push(w==="c3_table"?["It was decided at the table, when you asked Nico for the voice note.","Se decidió en la mesa, cuando le pediste a Nico la nota de voz."]:["It was decided when you told Nico to go ahead with the surprise.","Se decidió cuando le dijiste a Nico que sí a la sorpresa."]);
-  if(end==="guest")o.push(N.lie?["You told Amparo she'd brought it. Everyone sat down to wait for it.","Le dijiste a Amparo que sí la trajo. Todos se sentaron a esperarla."]:!asked(N)?["Three people were in that kitchen. You didn't ask any of them.","Había tres personas en esa cocina. No le preguntaste a ninguna."]:!N.dir&&ran?RAN:!N.dir?["When she asked what they'd told you, she was waiting for you to ask her.","Cuando te preguntó qué te habían dicho, esperaba que le preguntaras a ella."]:["You did ask her. You just hadn't gotten close enough yet.","Sí le preguntaste. Te faltó acercarte antes."]);
+  if(end==="guest")o.push(N.lie?["You told Amparo she'd brought it. Everyone sat down to wait for it.","Le dijiste a Amparo que sí la trajo. Todos se sentaron a esperarla."]:!asked(N)?["You talked with her family, but you never used “Ask others.” Someone saw something you didn't.","Platicaste con su familia, pero nunca usaste «Preguntar a otros». Alguien vio algo que tú no."]:!N.dir&&ran?RAN:!N.dir?["When she asked what they'd told you, she was waiting for you to ask her.","Cuando te preguntó qué te habían dicho, esperaba que le preguntaras a ella."]:["You did ask her. You just hadn't gotten close enough yet.","Sí le preguntaste. Te faltó acercarte antes."]);
   if(end==="hurt")o.push(N.op?["Some of what you said was somebody else's opinion.","Algo de lo que dijiste era la opinión de alguien más."]:N.mis?["You answered what you thought you heard, not what was said.","Contestaste lo que creíste oír, no lo que te dijeron."]:N.p>1?["You offered to do it for her. More than once.","Le quisiste resolver las cosas. Más de una vez."]:["She asked you a real question and got half an answer.","Te hizo una pregunta en serio y le contestaste a medias."]);
   if(end==="notes")o.push(ran?RAN:["She asked what they'd told you. That was the moment to ask her.","Te preguntó qué te habían dicho. Ahí le tocaba a ella contarte."]);
-  if(end==="gone")o.push(N.breaths>=6?["Hearing everything right has a price. From the third time on, people notice you're not there.","Oír bien cada cosa también cuesta. Desde la tercera vez se nota que no estás."]:["You looked around more than you listened.","Viste más de lo que oíste."]);
+  if(end==="gone")o.push((N.bad||0)>=3?UI.goneW:["You looked around more than you listened.","Viste más de lo que oíste."]);
   return o},
  options,apply,ending,
  tray(){return[]},
  finish(N,c,end){c=c||{};const won=!!ENDS[end].win,askd=asked(N)>0&&!!N.dir,fx=!!(N.told||N.sup||N.lie),kn=N.k.slice();
-  if(N.told)kn.push("c3_told");if(fx)kn.push("c3_fixed");if(asked(N)>=3)kn.push("c3_asked");
+  if(N.told&&end!=="herself")kn.push("c3_told");if(fx)kn.push("c3_fixed");if(asked(N)>=3)kn.push("c3_asked");
   return{...c,v:1,ends:{...(c.ends||{}),3:end},near:Math.max(-3,Math.min(6,N.o-N.h)),know:[...new Set([...(c.know||[]),...kn])],
    heard:[...(c.heard||[]),...(N.heard||[]).slice(0,3)],
    prom:(c.prom||[]).map(p=>p.id==="secreto"&&p.due===3&&p.kept==null?{...p,kept:!N.told}:p),

@@ -4,7 +4,7 @@ import MENU_PRUEBA from './menu-de-prueba.json';
 const SITIO = 'https://moki.jorgesuarez.com.mx';
 const JUEGOS = [
   { id: 'juegos-todos', es: 'Todos los juegos', en: 'All games', href: '/juegos/portal/', actualizado: '2026-12-24' },
-  { id: 'juegos-between-two', es: 'Between Two', en: 'Between Two', href: '/juegos/between-two/', actualizado: '2026-12-24' },
+  { id: 'juegos-between-two', es: 'Between Two', en: 'Between Two', href: '/juegos/between-two/', actualizado: '2026-12-25' },
   { id: 'juegos-moki-jump', es: 'Moki Jump', en: 'Moki Jump', href: '/juegos/moki-jump/' },
   { id: 'juegos-la-lampara', es: 'Enfold', en: 'Enfold', href: '/juegos/la-lampara/', actualizado: '2026-12-25' },
 ];

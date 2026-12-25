@@ -12,6 +12,5 @@ window.PROPS={
   async chosen(N,c){const P=N.paper,i=c.line?P.findIndex((l,k)=>l===c.line&&this.ids[k]!==l):-1,go=i>=0?Promise.resolve(Papel.write(HOOK.tray(N),i,N.gone?CAPS[5].LINES[N.gone].t:null)):null;if(go)await go;if(c.e&&P.length&&N.dir&&!/^(no|alone)$/.test(CAPS[5].ending(JSON.parse(JSON.stringify(N)),c.e)))await Papel.sign(["Signed, 23:59","Firmado, 23:59"])},
   off(){if(this.on)Papel.show(false)},
   lang(){if(this.on)Papel.lang(L)},
-  end(at,N,k){Papel.show(false);const y=HOOK.epilogue(N,k);if(y.length){const s=mk("section"),d=mk("div","anio");s.append(mk("h3","",T(["One year later","Un año después"])),d);at.before(s);Papel.year(d,y.map(o=>({t:CAPS[5].LINES[o.line].t,y:o.t,g:o.g})))}
-   const p=HOOK.spoon;if(p&&N.from&&N.from.spoon){const s=mk("section"),b=mk("button","sec",T(p.b)),l=mk("p","why");s.append(mk("h3","",T(p.t)),mk("p","s",T(p.d)),b,l);b.onclick=()=>{b.disabled=true;let i=0;const f=()=>{S.tone(620,.12,.09,"triangle",420);if(++i<9)setTimeout(f,i%4?320:640);else l.textContent=T(p.a)};S.start();f()};at.before(s)}}}
+  end(at,N,k){Papel.show(false);const y=N.aft?[]:HOOK.epilogue(N,k);if(y.length){const s=mk("section"),d=mk("div","anio");s.append(mk("h3","",T(["One year later","Un año después"])),d);at.before(s);Papel.year(d,y.map(o=>({t:CAPS[5].LINES[o.line].t,y:o.t,g:o.g})))}}}
 };

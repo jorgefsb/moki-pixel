@@ -4,23 +4,23 @@
 (()=>{
 const C=()=>window.CAPS[3],on=()=>CH.n===3&&!!N,here=()=>BEATS[N.i],inside=()=>on()&&!!here().who;
 const X={ask:["Ask others, 1 min","Preguntar a otros, 1 min"],askS:["Ask, 1 min","Preguntar, 1 min"],warn:["Salomé is going to hear this one.","Ésta la va a oír Salomé."],goal:["Find out what Salomé needs","Averigua qué necesita Salomé"],who:["Who do you ask?","¿A quién le preguntas?"],back:["Never mind","Mejor no"],
- keep:["You can only keep one.","Sólo te quedas con una."],saw:["Saw it","Lo vio"],think:["Just a guess","Se lo imagina"],
+ keep:["Keep one. One was seen, the other is a guess.","Quédate con una. Una la vio, la otra se la imagina."],saw:["Saw it","Lo vio"],think:["Just a guess","Se lo imagina"],
  tAsk:["New: “Ask others”. Ask at least one person tonight: they saw something you didn't. It costs 1 minute.","Nuevo: «Preguntar a otros». Hoy pregúntale por lo menos a una persona: vio algo que tú no. Cuesta 1 minuto."],
- tKeep:["One of these they saw. The other they're guessing. Keep the one that helps you ask.","Una cosa la vieron. La otra se la imaginan. Quédate con la que te ayude a preguntar."],
- gSaw:["You have a new question.","Tienes una pregunta nueva."],gThink:["That's an opinion. You can still leave it unsaid.","Eso es una opinión. Todavía puedes no decirla."],
+ tKeep:["What they saw helps you ask her something. What they imagine makes you tell her who she is.","Lo que vieron te sirve para preguntarle algo. Lo que se imaginan te hace decirle quién es."],
+ got:["You have a new question for Salomé. You'll see tonight if it was true.","Tienes algo nuevo que decirle a Salomé. Al final de la noche ves si era cierto."],
  late:["Salomé can hear you asking about her.","Salomé te oye preguntar por ella."],heard:["Salomé heard you. She closed the patio door.","Salomé te oyó. Cerró la puerta del patio."],
  told:["What they told you","Lo que te contaron"],left:["said something else, too. You didn't keep it.","te dijo otra cosa. Ésa no te la quedaste."],
  listen:["Listen again","Volver a oír"],listenD:["Under the rain, very low: a spoon against a pot.","Debajo de la lluvia, muy quedito: una cuchara contra una olla."]};
 /* the words that change because tonight not everyone who talks is Salomé */
-const MINE={here:["Dinner's on the table","Ya está servida la cena"],look:()=>M.w<361?["Look","Mirar"]:["Look around","Ver alrededor"],hold:["Hear it right, 1 min","Oír bien, 1 min"],hold0:["Hear it right","Oír bien"],heard:["What you think you heard","Lo que creíste oír"],said:["What was said","Lo que sí dijo"],
+const MINE={here:["Dinner's on the table","Ya está servida la cena"],look:()=>M.w<361?["Look","Mirar"]:["Look around","Ver alrededor"],hold:["Hold to hear, 1 min","Sostén para oír, 1 min"],hold0:["Hold to hear","Sostén para oír"],bad1:["That showed. Let go when they finish.","Se notó. Suelta cuando acaben."],bad2:["One more like that and they'll stop waiting for you.","Otra así y dejan de esperarte."],bad3:["That's three. They stop waiting for you.","Van tres. Dejan de esperarte."],short:["Don't let go. Hear the whole sentence.","No sueltes. Oye la frase completa."],goneW:["Three times you let go before they finished, or stared too long. After the third they stopped waiting for you.","Tres veces soltaste antes de que acabaran o te quedaste viendo de más. A la tercera dejaron de esperarte."],tCost:["Hearing it right takes 1 minute. Let go right at the end and you get it back.","Oír bien cuesta 1 minuto. Si sueltas justo al final, te lo regresa."],heard:["What you think you heard","Lo que creíste oír"],said:["What was said","Lo que sí dijo"],
  lock:["Hear it right to unlock this","Se abre si oyes bien"],lockT:["You heard it wrong. Press and hold on the face first.","Oíste mal. Primero deja el dedo en la cara."],
  same:["You heard it right the first time.","Habías oído bien."],lockTC:["You heard it wrong. Tap the face first.","Oíste mal. Primero toca la cara."],relC:["That's what was said.","Eso fue lo que dijo."],keepC:["Wait for the end of the sentence","Espera a que acabe la frase"],back:["Back","Volver"],goalS:["Before dinner","Antes de la cena"],
- tHold:["You may have misheard. Keep your finger on the face to hear what was really said. It costs 1 minute.","Quizá oíste mal. Deja el dedo en la cara para oír lo que sí se dijo. Cuesta 1 minuto."],
- tHoldK:["You may have misheard. Press and hold the face or the space bar to hear what was really said. It costs 1 minute.","Quizá oíste mal. Mantén presionada la cara, o la barra espaciadora, para oír lo que sí se dijo. Cuesta 1 minuto."],
+ tHold:["You may have misheard. Keep your finger on the face to hear what was really said. Let go as soon as they finish.","Quizá oíste mal. Deja el dedo en la cara para oír lo que sí se dijo. Suelta en cuanto termine."],
+ tHoldK:["You may have misheard. Press and hold the face or the space bar to hear what was really said. Let go as soon as they finish.","Quizá oíste mal. Mantén presionada la cara, o la barra espaciadora, para oír lo que sí se dijo. Suelta en cuanto termine."],
  tHoldC:["You may have misheard. Tap the face to hear what was really said. The first one each night is free. After that, each one costs 1 minute.","Quizá oíste mal. Toca la cara para oír lo que sí se dijo. La primera de cada noche no cuenta. Después, cada una cuesta 1 minuto."],
  tHoldKC:["You may have misheard. Click the face or press the space bar to hear what was really said. The first one each night is free. After that, each one costs 1 minute.","Quizá oíste mal. Haz clic en la cara o presiona la barra espaciadora para oír lo que sí se dijo. La primera de cada noche no cuenta. Después, cada una cuesta 1 minuto."],
  tLook:["New: “Look around”. What you notice gives you another reply. One look is free. Look again and people notice.","Nuevo: «Ver alrededor». Lo que notes te da otra respuesta. Una vez es gratis. Si miras más, se dan cuenta."],
- over:["You stared. That got awkward.","Te quedaste viendo de más. Ya fue incómodo."],away:["They noticed you looking somewhere else.","Se dieron cuenta de que mirabas a otro lado."],waits:["Dinner waits","La cena espera"],
+ early1:["Too soon. They were still talking. Mistake # of 3.","Muy pronto. Seguían hablando. Llevas # de 3."],late1:["Too long. That got awkward. Mistake # of 3.","De más. Ya fue incómodo. Llevas # de 3."],over:["You stared. That got awkward.","Te quedaste viendo de más. Ya fue incómodo."],away:["They noticed you looking somewhere else.","Se dieron cuenta de que mirabas a otro lado."],waits:["Dinner waits","La cena espera"],
  cmp2:["What you said and what was heard","Lo que dijiste y lo que se oyó"],cmp2D:["Other people mishear too. You just couldn't see it.","Los demás también oyen mal. Lo que pasa es que tú no lo veías."],
  cmp:["What you heard and what was said","Lo que oíste y lo que te dijeron"],never:["You never found out what was really said.","Nunca supiste qué te dijeron."],clean:["Tonight you heard everything.","Esta noche oíste todo bien."],treeD:["It fills in with what her family says and what you ask her.","Se destapa con lo que cuenta su familia y con lo que le preguntas a ella."]};
 const POT='<svg viewBox="0 0 34 18" aria-hidden="true"><path d="M5 7h24v6.2a3.6 3.6 0 0 1-3.6 3.6H8.6A3.6 3.6 0 0 1 5 13.200zM1.500 8.200h3v2.400h-3zM29.500 8.200h3v2.400h-3zM4 4.600h26v1.700H4zM15.300 2.400h3.400v1.700h-3.400z"/></svg>';
@@ -48,12 +48,13 @@ async function acted(k,e,name,was){const r=run,id={under:"c3_e_under",nine:"c3_e
 const knock=(v,f)=>{const k=f||1;S.tone(410*k,.11,.3*v,"triangle",330*k);S.tone(1180*k,.05,.09*v,"sine",900*k)};
 const taps=(v,f)=>[0,250,680].forEach((t,i)=>setTimeout(()=>knock(v*(i===2?1.25:1),f),t));
 
+window.Taps=taps;
 function once(){if(set)return;set=1;
  for(const k in MINE){const was=UI[k];Object.defineProperty(UI,k,{configurable:true,enumerable:true,get:()=>CH.n!==3?was:typeof MINE[k]==="function"?MINE[k]():MINE[k]})}
  Object.defineProperty(C(),"roof",{configurable:true,get:()=>!inside()});
  const wrap=(n,f)=>{const was=window[n];window[n]=function(...a){return on()?f(was,...a):was(...a)}};
  wrap("idle",was=>{if(!inside())return was();cut();show(here().f)});
- wrap("effect",(was,c,b,q)=>c.m?[c.m,c.x||c.h||c.o<0?1:0]:was(c,b,q));
+ wrap("effect",(was,c,b,q)=>N.sec&&b.id==="c3_asked"&&!c.trip&&!c.half&&!c.lie?c.told?[["You promised. And you told. "+(c.m?c.m[0]:""),"Lo prometiste. Y lo dijiste. "+(c.m?c.m[1]:"")],1]:[["You kept it: not a word.","Cumpliste: ni una palabra."],0]:c.m?[c.m,c.x||c.h||c.o<0?1:0]:was(c,b,q));
  wrap("teach",was=>{was();const can=st===""&&phase==="ask"&&!!here().ask&&!N.ask[here().id]&&!off();btn.hidden=!can;btn.classList.remove("hey");btn.classList.toggle("warn",C().asked(N)>=2);if(can&&!sv.tut.ask&&(N.taught=(N.taught||0)+1)<3){coach(X.tAsk);btn.classList.add("hey");$("#vL").classList.remove("hey")}});
  {const was=window.show;window.show=f=>was(on()&&PIC[f]||f)}
  wrap("spots",was=>{if(inside()&&here().f!=="c3_mesa")show("c3_cocina");was()});
@@ -78,17 +79,17 @@ function who(){const b=here(),o=$("#opts");$("#spots").textContent="";$("#det").
 function dots(){const s=$("#spots");s.textContent="";if(M.side)return;Object.keys(here().ask).forEach(id=>{const p=C().WHO[id],x=M.x0+p.x/100*M.Sw,y=M.y0+p.y/100*M.Sh;if(x<30||x>M.w-30)return;const b=mk("button","c3dot"+(p.x>60?" l":""));b.style.left=x+"px";b.style.top=Math.max(M.up?96:104,y)+"px";b.append(mk("i"));if(!M.up)b.append(mk("span","",T(p.s)));b.setAttribute("aria-label",T(p.n));b.onclick=()=>hear(id);s.append(b)})}
 /* one person, two sentences. They are said one after the other, and nobody tells you which is which */
 async function hear(id){if(st!=="who")return;const r=run,b=here(),q=b.ask[id];st="talk";sel=id;$("#spots").textContent="";S.tick();
- const m0=N.min;N.min=Math.min(RIDE,m0+1);hit(m0>=RIDE);knock(.8);show("c3_"+id);cam(.51,.38,M.up?1.12:1.18);cards=q.flip?["think","saw"]:["saw","think"];const first=!sv.tut.ask;two(true);
+ const m0=N.min;N.min=Math.min(RIDE,m0+1);hit(m0>=RIDE);knock(.8);show("c3_"+id);cam(.51,.38,M.up?1.12:1.18);cards=q.flip?["think","saw"]:["saw","think"];const first=!sv.tut.ask;two(true);/* what you are choosing for is said before the cards, so they never move */$("#hint").textContent=T(X.keep);if(first)coach(X.tKeep);
  const o=[...$("#opts").children];for(const x of o){const p=x.querySelector("p");let fast=0;skip=()=>fast=1;x.classList.add("on");const t0=clk(),d=window.__fast?10:260+p.children.length*150;await follow(null,()=>{if(r!==run||fast)return false;const k=(clk()-t0)/d;lit(p,k);return k<1});if(r!==run)return;lit(p,1);await wait(window.__fast?5:240)}
- if(r!==run)return;st="two";if(first)coach(X.tKeep);$("#hint").textContent=T(X.keep);o[0].focus({preventScroll:true})}
+ if(r!==run)return;st="two";o[0].focus({preventScroll:true})}
 function two(quiet){const q=here().ask[sel],o=$("#opts");$("#det").textContent=T(C().WHO[sel].n);const l=$("#line");l.className="";l.textContent="";o.textContent="";o.className="c3two";
- cards.forEach((h,i)=>{const x=mk("button","c3card"+(quiet?"":" on")),p=mk("p");T(h==="saw"?q.saw:q.think).split(" ").forEach((w,k)=>{if(k)p.append(" ");p.append(mk("span",quiet?"":"w",w))});x.append(p,mk("b","tag "+h,T(X[h])));x.onclick=()=>take(h,x);o.append(x)});if(!quiet)$("#hint").textContent=T(X.keep)}
-/* the core move: keep one. The other falls off the screen, and only then you find out what each one was */
+ cards.forEach((h,i)=>{const x=mk("button","c3card"+(quiet?"":" on")),p=mk("p");T(h==="saw"?q.saw:q.think).split(" ").forEach((w,k)=>{if(k)p.append(" ");p.append(mk("span",quiet?"":"w",w))});x.append(p);x.onclick=()=>take(h,x);o.append(x)});if(!quiet)$("#hint").textContent=T(X.keep)}
+/* the core move: keep one. The other falls off the screen. Which one was true, you find out when the night is over */
 async function take(h,el){if(st!=="two")return;const r=run,b=here(),q=b.ask[sel];st="took";coach();$("#hint").textContent="";sv.tut.ask=1;const m0=N.min;const res=C().ask(N,b,sel,h);N.min=m0;
  [...$("#opts").children].forEach(x=>x.classList.add(x===el?"kept":"fell"));knock(1);if(navigator.vibrate&&!still)try{navigator.vibrate(18)}catch(e){}setTimeout(()=>S.tone(230,.35,.07,"triangle",90),130);
  const W=C().WHO[sel].s;N.talk.push({n:[W[0]+": “"+q[h==="saw"?"saw":"think"][0]+"”",W[1]+": «"+q[h==="saw"?"saw":"think"][1].replace(/\.$/,"")+"»."]});
- await wait(420);if(r!==run)return;$("#opts").classList.add("tags");h==="saw"?S.good():S.tone(196,.5,.07,"sine",150);await wait(1900);if(r!==run)return;
- home(1);if(res.late){toast(X.late,1);S.bad()}else toast(h==="saw"?X.gSaw:X.gThink,h!=="saw")}
+ await wait(420);if(r!==run)return;S.tone(294,.6,.06,"triangle");await wait(1300);if(r!==run)return;
+ home(1);if(res.late){toast(X.late,1);S.bad()}else toast(X.got)}
 function home(asked){st="";sel="";G.classList.remove("c3ask");place();$("#spots").textContent="";const b=here();setPhase("ask");cam();if(inside())show(b.f);else idle();save();hud();paint(1);$("#talk").className="";$("#hint").textContent="";fuse();teach();
  if(asked){const n=[...$("#opts").children].find(x=>x.classList.contains("pen"));if(n)n.classList.add("c3new")}}
 const place=()=>{G.classList.toggle("c3in",inside());S.muff(false)};

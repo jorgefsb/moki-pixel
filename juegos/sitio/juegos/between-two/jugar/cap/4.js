@@ -39,6 +39,12 @@ const OLD={
       {t:["What I said was, “{y}”","Lo que dije fue: «{y}»."],a:["…That's not how it sounded.","…Así no sonó."],f:"manos",o:1,k:"c4_heard"},
       {t:["It's late. Let's talk tomorrow.","Ya es tarde. Lo hablamos mañana."],a:["Tomorrow.","Mañana."],f:"tel",o:-1,q:"later",z:["We're done here.","Hasta aquí llegamos."]}],
   s:{t:["(silence)","(silencio)"],a:["That. Exactly that.","Eso. Justo eso."],f:"seria",o:-1,z:["I meant it.","Lo dije en serio."]}}};
+/* the third night you helped Nico play Lala without asking her */
+OLD.fixed={...OLD.told,t:["You knew Nico was going to play Lala. You let me walk in.","Sabías que Nico iba a poner a Lala. Y me dejaste entrar."],h:["You wanted me to cry in front of everybody.","Querías que llorara enfrente de todos."],
+  to:[{t:["I helped him with the speaker. I never asked you.","Le ayudé con la bocina. A ti no te pregunté."],a:["…No. And I was ten steps away.","…No. Y yo estaba a diez pasos."],f:"manos",o:1,r:1},
+      {t:["It was nine seconds.","Fueron nueve segundos."],a:["I counted them.","Los conté."],f:"tel",o:-1,q:"calm",z:["You make everything bigger.","Todo lo haces grande."]},
+      {t:["I'll set it up again, the right way.","Te lo vuelvo a armar, ahora bien."],a:["It's not a speaker.","No es una bocina."],f:"seria",o:-1,x:1,q:"fix",z:["You ruined it.","Tú lo echaste a perder."]}],
+  s:{t:["(silence)","(silencio)"],a:["Nobody said anything that night either.","Esa noche tampoco dijo nada nadie."],f:"seria",o:-1,z:["You'd have said no.","Ibas a decir que no."]}};
 /* no crooked line to quote: she tells you what your silence sounds like */
 OLD.hush={...OLD.quote,t:["When you go quiet, I hear “go already.” I still think about it.","Cuando te quedas sin decir nada, yo oigo «ya vete». Todavía me acuerdo."],
  to:OLD.quote.to.map((o,i)=>i===1?{...o,t:["I never meant that. I didn't know what to say.","Nunca quise decir eso. No supe qué decirte."]}:o)};
@@ -53,14 +59,14 @@ const fill=(o,v)=>{if(Array.isArray(o)&&o.length===2&&typeof o[0]==="string")ret
 /* ---------- the night ---------- */
 const BEATS=[
  /* YOUR SIDE: the fight. You can't hear yourself yet */
- {id:"c4_chair",w:"judge",f:"seria",hf:"seria",d:["Thirty chairs. Yours is the only one she hasn't folded.","Treinta sillas. La tuya es la única que no ha doblado."],
+ {id:"c4_chair",w:"judge",f:"seria",hf:"seria",d:["Everyone has gone home. She asked you not to get up, and you did. Yours is the only chair she hasn't folded.","Ya se fueron todos. Te pidió que no te levantaras y te levantaste. Tu silla es la única que no ha doblado."],
   t:["That was a good chair. Front row. I looked at it for four minutes.","Buena silla te tocó. Primera fila. La estuve viendo cuatro minutos."],
   h:["I gave you the best chair and you couldn't even stay in it.","Te di la mejor silla y ni quedarte pudiste."],
   ho:[{t:["Nobody noticed.","Nadie se dio cuenta."],a:["I did.","Yo sí."],f:"seria",o:-1,q:"calm",z:["You don't count.","Tú no cuentas."]},
       {t:["I came, didn't I?","Vine, ¿no?"],a:["For a while.","Un rato."],f:"tel",o:-1,z:["I've done my part.","Yo ya cumplí."]}],
   to:[{t:["I was gone a minute. You can play it for me later.","Salí un minuto. Luego me la pones."],a:["Four.","Cuatro."],f:"seria",o:-1,q:"later",z:["I didn't need to hear it.","No me urgía oírla."]},
       {t:["Teo wouldn't shut up. I took care of it.","Teo no se callaba. Lo resolví."],a:["I asked you for one thing. It wasn't that.","Te pedí una sola cosa. No era ésa."],f:"seria",o:-1,x:1,q:"fix",z:["Without me your night was ruined.","Sin mí se te arruinaba la noche."]},
-      {t:["It was fine. You couldn't hear a thing in here.","No pasó nada. Acá adentro ni se oyó."],a:["It was fine. Okay.","No pasó nada. Bueno."],f:"tel",o:-1,q:"calm",z:["You're making a scene.","Estás haciendo un drama."]}],
+      {t:["It was fine. You couldn't hear a thing up here.","No pasó nada. Acá arriba ni se oyó."],a:["It was fine. Okay.","No pasó nada. Bueno."],f:"tel",o:-1,q:"calm",z:["You're making a scene.","Estás haciendo un drama."]}],
   s:{t:["(silence)","(silencio)"],a:["That's what the chair said.","Eso mismo dijo la silla."],f:"seria",o:-1,z:["I have nothing to say to you.","No tengo nada que decirte."]}},
  {id:"c4_thanks",w:"leave",f:"tel",hf:"ciudad",d:["She counts on her fingers. One finger stays up.","Cuenta con los dedos. Se queda con uno en el aire."],
   t:["I thanked everyone tonight. Even the ice guy. I left somebody out.","Hoy les di las gracias a todos. Hasta al señor del hielo. Me faltó alguien."],
@@ -158,15 +164,15 @@ const LOOK={c4_chair:["c4_s_chair","c4_s_city"],c4_door:["c4_s_door","c4_s_city"
 const SEEN={
  c4_chair:{s:"c4_s_chair",t:["You put my nickname on it.","Le pusiste mi apodo."],g:["I noticed.","Me di cuenta."],a:["I haven't gotten around to peeling it off.","No me ha dado tiempo de despegarlo."],f:"manos",o:1},
  c4_door:{s:"c4_s_door",t:["That's my shoe on the door. I held it shut with my foot.","Esa marca es de mi zapato. Atranqué la puerta con el pie."],g:["I never left.","Nunca me fui."],a:["With your foot. For four minutes.","Con el pie. Cuatro minutos."],f:"risa",o:2,r:1,k:"c4_side"},
- c4_cut:{s:"c4_s_rec",t:["Is it recording us right now?","¿Nos está grabando ahorita?"],g:["I want this to last.","Quiero que esto quede."],a:["It records everything. You're in minute twenty-seven, and now you're in this one, too.","Graba todo. Sales en el minuto veintisiete y ahora sales en éste."],f:"risa",o:1,l:1}};
+ c4_cut:{s:"c4_s_rec",t:["Is it recording us right now?","¿Nos está grabando ahorita?"],g:["I want this to last.","Quiero que esto quede."],a:["It records everything. You're in minute twenty-seven, and now you're in this one, too.","Graba todo. Sales en el minuto veintisiete y ahora sales en éste."],f:"risa",o:1,l:1,again:["So? Do I cut it or keep it?","¿Entonces? ¿La quito o la dejo?"]}};
 
 /* ---------- the rules ---------- */
 const FILTERS=["later","calm","fix"];
 const BASE=BEATS.slice();
 const v4=N=>N.c4||(N.c4={said:[],hits:{later:0,calm:0,fix:0},echo:0,ph:[],cut:null,msg:null,side:0,old:"quote",q:null,noise:null});
 const CAP={
- n:4,key:"c4",roof:1,title:["The silence","El silencio"],cover:"c4_silla",
- clock:{start:50,ride:60,hour:23,label:["Tonight she's playing her recordings on the roof. The last one is four minutes of her late grandmother Lala's empty kitchen. She asked you not to get up.","Hoy pone sus grabaciones en la azotea. La última son cuatro minutos de la cocina vacía de Lala, su abuela, que ya murió. Te pidió que no te levantaras."]},
+ n:4,key:"c4",up:1,/* what became of the door goes before the buttons */roof:1,title:["The silence","El silencio"],cover:"c4_silla",
+ clock:{start:50,ride:60,hour:23,label:["Thirty chairs on the roof. She asked you for one thing: don't get up during the last recording.","Treinta sillas en la azotea. Te pidió una sola cosa: que no te levantes en la última grabación."]},
  goal:["Get her to hear what you meant","Que ella oiga lo que quisiste decir"],
  verb:{id:"echo",t:["Hear yourself","Oírte"],how:["Press and hold one of your own lines to hear how it reaches her. It costs 1 minute.","Deja el dedo puesto en una de tus frases y oyes cómo le llega a ella. Cuesta 1 minuto."]},
  intro:{who:"Teo",t:{
@@ -176,14 +182,14 @@ const CAP={
  FRAME:{c4_chair:[.51,.4,1.1],c4_thanks:[.53,.48,1.16],c4_old:[.51,.37,1.36],c4_nine:[.51,.42,1.08],c4_door:[.53,.42,1.2],c4_turn:[.51,.37,1.36],c4_cut:[.53,.5,1.14],c4_end:[.51,.42,1.06]},
  AWAY:{c4_thanks:["c4_silla",.5,.62,1.7],c4_old:["azotea",.62,.62,1.6],c4_door:["c4_escalera",.5,.3,1.7],c4_turn:["pierde0",.12,.2,2],c4_cut:["audifonos",.6,.66,1.5],c4_end:["c4_silla",.51,.5,1.25]},
  start(N,c){N.c4=null;const v=v4(N),ls=x=>Array.isArray(x)?x.filter(Boolean):[],two=x=>Array.isArray(x)&&x.length===2&&x.every(s=>typeof s==="string"&&s),know=ls(c.know),broken=ls(c.prom).filter(p=>p.kept===false&&two(p.t)).pop(),h=ls(c.heard).filter(x=>x.b!=="c3_asked"&&two(x.y)&&two(x.s)&&x.y[0]!==x.s[0]&&!/silenc/.test(x.y[0])).pop();
-  v.old=know.includes("c3_told")?"told":broken?(/^(telefono|tel|secreto|sec)$/.test(broken.id||"")?"broke":"owed"):h?"quote":"hush";v.q=broken&&/^(owed|broke)$/.test(v.old)?{y:broken.t,s:broken.t}:h?{y:h.y,s:h.s}:null;N.o=3;
+  v.old=know.includes("c3_told")?"told":(c.ends||{})[3]==="fixed"?"fixed":broken?(/^(telefono|tel|secreto|sec)$/.test(broken.id||"")?"broke":"owed"):h?"quote":"hush";v.q=broken&&/^(owed|broke)$/.test(v.old)?{y:broken.t,s:broken.t}:h?{y:h.y,s:h.s}:null;N.o=3;
   const free=Object.keys(NOISE).filter(id=>id==="c4_door"||!N.w.includes(BASE.find(b=>b.id===id).w));v.noise=free[(N.nid||Math.random()*9|0)%free.length];this.load(N)},
  load(N){const v=v4(N);BASE.forEach((b,i)=>BEATS[i]=b);BEATS[2]=fill(OLD[v.old],v.q||QUOTE);const i=BEATS.findIndex(b=>b.id===v.noise);if(i>=0)BEATS[i]={...BEATS[i],...NOISE[v.noise],w:N.w[0],nb:0}},
  options(N,b,clear,see){if(!b.nb&&N.w.includes(b.w)&&!clear)return b.ho;const s=SEEN[b.id];return s&&N.seen.includes(s.s)?b.to.concat(s):b.to},
  need:N=>!(N.c4&&N.c4.nine)||N.r>0&&(N.k.includes("c4_side")||N.k.includes("c4_name")),
  /* where this night turned. The fight itself never decides it, only what came nine nights later */
- turn(N,k,f){const v=v4(N),q={later:"later",small:"calm",saved:"fix"}[k];if(k==="rehearsed")return null;if(q)return v.hits[q]>1&&f.by(p=>p.q===q)||f.bad();const both=N.k.includes("c4_side")||N.k.includes("c4_name");return!both?f.at("c4_door"):N.h>=2?f.bad():N.o>=4&&N.r?f.at("c4_end"):f.by(p=>p.g<=0&&p.id!=="c4_end")},
- why(N,k){if(k!=="polite")return null;const v=v4(N),both=N.k.includes("c4_side")||N.k.includes("c4_name");
+ turn(N,k,f){const v=v4(N),q={later:"later",small:"calm",saved:"fix"}[k];if(k==="rehearsed")return null;if(q)return v.hits[q]>1&&f.by(p=>p.q===q)||f.bad();const both=N.k.includes("c4_side")||N.k.includes("c4_name");return!both?f.at("c4_door"):N.h>=2?f.bad():N.o>=4&&N.r?f.at("c4_end"):f.by(p=>p.g<0&&p.id!=="c4_end")||f.by(p=>p.g===0&&p.id!=="c4_end")},
+ why(N,k){if(k!=="polite")return null;if((N.bad||0)>=3)return UI.goneW;const v=v4(N),both=N.k.includes("c4_side")||N.k.includes("c4_name");
   if(!both)return["You never told her where you were during those four minutes, or what hurt you.","Nunca le dijiste dónde estabas en esos cuatro minutos, ni qué te dolió."];
   if(N.h>=2)return["Twice you said one thing and she heard another. You could have heard your line first.","Dos veces dijiste algo y ella oyó otra cosa. Podías oír tu frase antes de decirla."];
   if(N.o>=4&&N.r)return v.broke?["She asked for silence, and you broke it.","Te pidió silencio y lo rompiste."]:["She asked for silence, and you talked.","Te pidió silencio y hablaste."];
@@ -199,22 +205,23 @@ const CAP={
   if(!v.nine){this.nine(N);N.o+=c.o||0;N.h+=c.h||0;N.x+=c.x||0;N.r+=c.r||0}
   if(c.q){v.hits[c.q]++;v.lq=c.q}if(c.cut)v.cut=c.cut},
  /* nine days pass: the fight weighs, but it doesn't decide. The clock starts again on the recording */
- nine(N){const v=v4(N),f=v.said.filter(s=>!s.z).length;v.nine=1;N.o=f>1?1:f?0:-1;N.h=0;N.x=0;N.r=0;N.min=53;N.hf=0;N.breaths=0;N.away=0},
+ nine(N){const v=v4(N),f=v.said.filter(s=>!s.z).length;v.nine=1;N.o=f>1?1:f?0:-1;N.h=0;N.x=0;N.r=0;N.min=53;N.hf=0;N.breaths=0;N.away=0;N.bad=0;N.fr=0;N.badAt=null},
  /* the roof opens the way your message left her, and the last scene shows how far apart you are */
  far(N){return N.o<4||N.h>1},
- scene(N){const v=v4(N),i=N.i;if(i===3)BASE[3].f=BEATS[3].f=v.msg===2?"base":"seria",BASE[3].d=v.msg===2?["She opened a chair for you next to hers. A small speaker is already playing the recording from that night.","Abrió una silla para ti junto a la suya. En una bocina chiquita ya suena la grabación de esa noche."]:["She came up anyway. On the floor, a small speaker is playing the recording from that night.","Subió de todos modos. En el piso, una bocina chiquita toca la grabación de esa noche."];
-  if(i===7)BASE[7].d=this.far(N)?["Lala's kitchen. Your chair is over by the wall. She puts a finger to her lips.","La cocina de Lala. Tu silla está allá, contra la pared. Ella se pone un dedo en la boca."]:["Lala's kitchen. Your chair is right next to hers. She puts a finger to her lips.","La cocina de Lala. Tu silla está junto a la suya. Ella se pone un dedo en la boca."];return i===3||i===7?BASE[i].d:null},
+ scene(N){const v=v4(N),i=N.i;if(i===3)BASE[3].f=BEATS[3].f=v.msg===2?"base":"seria",BASE[3].d=v.msg===2?["You brought a chair. She'd already opened one for you, next to hers. A small speaker is playing the recording from that night.","Llegaste con tu silla. Ella ya había abierto otra para ti, junto a la suya. En una bocina chiquita suena la grabación de esa noche."]:["She came up anyway. On the floor, a small speaker is playing the recording from that night.","Subió de todos modos. En el piso, una bocina chiquita toca la grabación de esa noche."];
+  if(i===7)BASE[7].d=this.far(N)?["Lala's kitchen. Before pressing play, she moved your chair over to the wall. She puts a finger to her lips.","La cocina de Lala. Antes de ponerla, llevó tu silla hasta la pared. Ella se pone un dedo en la boca."]:["Lala's kitchen. Your chair is right next to hers. She puts a finger to her lips.","La cocina de Lala. Tu silla está junto a la suya. Ella se pone un dedo en la boca."];return i===3||i===7?BASE[i].d:null},
  message(N,i){const v=v4(N),m=MSG[i];v.msg=i;if(m.o)N.o+=m.o;return m},
  tray(N){const v=v4(N);return FILTERS.map(q=>({t:SHORT[EAR[q].k],on:v.ph.includes(q)}))},
  ending(N,e){const v=v4(N),H=v.hits,n=H.later+H.calm+H.fix,both=N.k.includes("c4_side")||N.k.includes("c4_name");
+  if((N.bad||0)>=3)return"polite";
   if(N.o>=4&&N.h<=1&&N.r>0&&both&&v.echo<5){if(e==="quiet"&&!v.broke)return"chair";return N.o>=5&&N.h===0?"laugh":"polite"}
   if(v.echo>=5)return"rehearsed";if(n>=2){const top=FILTERS.slice().sort((a,b)=>H[b]-H[a]||(b===v.lq)-(a===v.lq))[0];return{later:"later",calm:"small",fix:"saved"}[top]}
   return"polite"},
  finish(N,c,end){const v=v4(N),win=!!ENDS[end].win,h=(N.heard||[]).filter(x=>x.y&&x.s).slice(-3).map(x=>({b:x.b,y:x.y,s:x.s,ok:win?1:0}));
-  return{...c,v:1,ends:{...(c.ends||{}),4:end},near:Math.max(-3,Math.min(6,N.o-N.h)),know:[...new Set([...(c.know||[]),...N.k])],heard:[...(Array.isArray(c.heard)?c.heard:[]).map(x=>win?{...x,ok:1}:x),...h],fixedHeard:win?1:0,past:{...(c.past||{}),c4:{heard:win}},cut:v.cut}},
+  return{...c,v:1,ends:{...(c.ends||{}),4:end},near:Math.max(-3,Math.min(6,N.o-N.h)),know:[...new Set([...(c.know||[]),...N.k])],heard:[...(Array.isArray(c.heard)?c.heard:[]).map(x=>win?{...x,ok:1}:x),...h],fixedHeard:win?1:0,past:{...(c.past||{}),c4:{heard:win,/* you owned the broken promise to her face */own:/^(owed|broke)$/.test(v.old)&&v.said.some(s=>s.b==="c4_old"&&s.t[0]===OLD.owed.to[0].t[0])?1:0}},cut:v.cut}},
  /* the choice with no right answer: what became of the door */
  before(N,k){const v=v4(N),w=!!ENDS[k].win,know=(N.k||[]).includes("c4_side"),who=know?["Somebody holding it shut for me,","Alguien que me estaba cuidando la puerta"]:["Somebody I know,","Alguien que conozco"],put=x=>x.map((t,i)=>t.replace("{who}",who[i]));
-  if(v.cut==="keep")return[!w&&know?["She sent in the recording with the door left in. The radio host asked what that noise was. “Somebody holding it shut,” she said, and changed the subject.","La mandó con la puerta. En la radio le preguntaron qué era ese ruido. «Alguien que la estaba deteniendo», dijo, y cambió de tema."]:w?put(["She sent in the recording with the door left in. The radio host asked what that noise was. “{who}” she said. She hears you every time she plays it.","La mandó con la puerta. En la radio le preguntaron qué era ese ruido. «{who}», dijo. Cada vez que la pone, te vuelve a oír."]):["She sent in the recording with the door left in. The radio host asked what that noise was. “Somebody leaving,” she said.","La mandó con la puerta. En la radio le preguntaron qué era ese ruido. «Alguien que se fue», dijo."]];
+  if(v.cut==="keep")return[!w&&know?["She sent in the recording with the door left in. The radio host asked what that noise was. “Somebody holding it shut,” she said, and changed the subject.","La mandó con la puerta. En la radio le preguntaron qué era ese ruido. «Alguien que la estaba deteniendo», dijo, y cambió de tema."]:w?put(["She sent in the recording with the door left in. The radio host asked what that noise was. “{who}” she said.","La mandó con la puerta. En la radio le preguntaron qué era ese ruido. «{who}», dijo."]):["She sent in the recording with the door left in. The radio host asked what that noise was. “Somebody leaving,” she said.","La mandó con la puerta. En la radio le preguntaron qué era ese ruido. «Alguien que se fue», dijo."]];
   if(v.cut==="cut")return[w?["She sent in the recording without the door. It's perfect. Nobody will ever know you were there, and some nights that bothers you.","La mandó sin la puerta. Quedó perfecta. Nadie va a saber que ahí estuviste, y hay noches en que eso te pesa."]:["She sent in the recording without the door. Nobody will ever know you were there.","La mandó sin la puerta. Nadie va a saber que ahí estuviste."]];
   return[["She sent in the recording. She didn't tell you what she did with the door.","La mandó. No te dijo qué hizo con la puerta."]]}
 };
