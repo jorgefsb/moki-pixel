@@ -1,0 +1,18 @@
+/* Weekly challenge, in the personal brand kit (brandkit.jorgesuarez.com.mx). Reto semanal, con el brandkit de la marca personal. */
+.reto{--r-bg:#161616;--r-ink:#F4E8D5;--r-sec:#B7B3AD;--r-line:#8A7E70;--r-or:#FF6B35;--r-tinta:#22211F;
+ background:var(--r-bg);color:var(--r-ink);border-radius:18px;padding:20px 22px;font:16px/1.5 Inter,system-ui,sans-serif;max-width:520px}
+.reto-t{font-family:Outfit,system-ui,sans-serif;font-weight:700;font-size:22px;line-height:1.15;margin:0 0 6px}
+.reto-s{color:var(--r-sec);font-size:14px;margin:4px 0 12px}
+.reto-l{list-style:none;margin:8px 0;padding:0;counter-reset:l}
+.reto-l li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #2a2a2a;counter-increment:l}
+.reto-l li::before{content:counter(l);font-family:Outfit,sans-serif;color:var(--r-or);width:1.6em;flex:none}
+.reto-l li:first-child b{color:var(--r-or)}
+.reto-a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reto-mia{margin-top:10px;color:var(--r-or)}
+.reto-f{display:grid;gap:8px}
+.reto-f input[type=email],.reto-f input:not([type]){font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--r-line);background:#0A0A0A;color:var(--r-ink);min-height:44px}
+.reto-ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--r-sec)}
+.reto-ok input{width:22px;height:22px;flex:none;accent-color:var(--r-or)}
+.reto-b{font:600 16px Inter,sans-serif;background:var(--r-or);color:var(--r-tinta);border:0;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;justify-self:start}
+.reto-b:disabled{opacity:.6}
+.reto :focus-visible{outline:3px solid var(--r-or);outline-offset:2px}

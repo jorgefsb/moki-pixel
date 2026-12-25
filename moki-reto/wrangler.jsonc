@@ -1,0 +1,16 @@
+{
+  // TEST COPY ONLY. Copia de prueba nada más.
+  // Its own Worker and its own data, with invented players. It has no route on moki.jorgesuarez.com.mx,
+  // so it never touches the live site, its domain, its data or its settings.
+  // Su propio Worker y sus propios datos, con jugadores inventados. No tiene ruta en el dominio del sitio.
+  "name": "moki-reto-prueba",
+  "main": "entrada.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./sitio", "binding": "ASSETS", "html_handling": "auto-trailing-slash" },
+  // Only invented addresses on the list, and nothing indexed. Sólo correos inventados y nada en buscadores.
+  "vars": { "PRUEBA": "1" },
+  "durable_objects": { "bindings": [{ "name": "RETO", "class_name": "Reto" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Reto"] }]
+}
