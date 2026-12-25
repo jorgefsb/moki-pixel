@@ -3,8 +3,12 @@
 // Vive en su propio Worker, moki-voces, en la misma dirección del sitio.
 import { DurableObject } from 'cloudflare:workers';
 import PREGUNTAS from './voces.json';
+import AVISOS from './avisos.json';
 
 const RUTA = '/juegos/portal/voces';
+const RUTA_AVISOS = RUTA + '/avisos';
+const POCAS = 20; // con menos, del público sólo sale el total y no cómo se reparte
+const POR_DIA = ['empieza', 'arranque', 'unidad', 'otra', 'comparte'];
 const ORIGENES = ['publico', 'equipo', 'bot'];
 const json = (x, status = 200) => new Response(JSON.stringify(x), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
 
@@ -46,6 +50,39 @@ export class Voces extends DurableObject {
     this.hecho.set(k, r);
     return r;
   }
+  // Avisos del juego (empieza, unidad, termina...): sólo cuántas veces pasó cada cosa por día. Vive en otra casa ('avisos'), así que no toca las respuestas.
+  tablaAvisos() {
+    if (!this.lista) this.sql.exec('CREATE TABLE IF NOT EXISTS avisos (juego TEXT, clave TEXT, cubeta TEXT, origen TEXT, dia TEXT, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (juego, clave, cubeta, origen, dia))');
+    this.lista = true;
+  }
+  anota(juego, avisos, origen, id) {
+    this.tablaAvisos();
+    const ahora = Date.now();
+    this.sql.exec('DELETE FROM recibos WHERE t < ?', ahora - 3 * 864e5);
+    if (this.sql.exec('SELECT 1 FROM recibos WHERE id = ?', id).toArray().length) return;
+    this.sql.exec('INSERT INTO recibos VALUES (?, ?)', id, ahora);
+    const dia = new Date(ahora - 6 * 3600e3).toISOString().slice(0, 10);
+    for (const [clave, cubeta] of avisos) this.sql.exec('INSERT INTO avisos VALUES (?, ?, ?, ?, ?, 1) ON CONFLICT DO UPDATE SET n = n + 1', juego, clave, cubeta, origen, dia);
+    this.hecho.clear();
+  }
+  leeAvisos(juego, origen = 'publico', desde = '') {
+    this.tablaAvisos();
+    const k = 'avisos|' + juego + '|' + origen + '|' + desde;
+    if (this.hecho.has(k)) return this.hecho.get(k);
+    const claves = AVISOS[juego], total = {}, detalle = {}, dias = {};
+    for (const c of Object.keys(claves)) { total[c] = 0; detalle[c] = Object.fromEntries(claves[c].map((x) => [x, 0])); }
+    for (const f of this.sql.exec('SELECT clave, cubeta, dia, n FROM avisos WHERE juego = ? AND origen = ? AND dia >= ?', juego, origen, desde)) {
+      if (!claves[f.clave] || !claves[f.clave].includes(f.cubeta)) continue;
+      total[f.clave] += f.n; detalle[f.clave][f.cubeta] += f.n;
+      if (POR_DIA.includes(f.clave)) { const d = (dias[f.dia] ||= Object.fromEntries(POR_DIA.map((x) => [x, 0]))); d[f.clave] += f.n; }
+    }
+    const pocas = origen === 'publico' ? Object.keys(claves).filter((c) => total[c] < POCAS) : [];
+    for (const c of pocas) delete detalle[c];
+    const r = { total, detalle, pocas, dias };
+    if (this.hecho.size > 200) this.hecho.clear();
+    this.hecho.set(k, r);
+    return r;
+  }
 }
 
 // Una casa con IPv6 trae millones de direcciones: se frena por la red (/64), no por la dirección suelta.
@@ -79,5 +116,31 @@ export async function voces(request, env) {
   return json({ juego, p, n: await casa.suma(juego, p, o, origen, id) });
 }
 
+// Sólo desde nuestras páginas, igual que las respuestas.
+const esNuestra = (request, url) => { const de = request.headers.get('origin'); return de ? de === url.origin : request.headers.get('sec-fetch-site') === 'same-origin'; };
+
+/** Avisos del tablero de cada juego. Todo sale de la lista cerrada de avisos.json: nada de texto libre ni de datos de la persona. */
+export async function avisos(request, env) {
+  const url = new URL(request.url);
+  if (url.pathname !== RUTA_AVISOS) return null;
+  const casa = env.VOCES.get(env.VOCES.idFromName('avisos'));
+  if (request.method === 'GET') {
+    const juego = url.searchParams.get('juego') || '', origen = url.searchParams.get('origen') || 'publico', desde = url.searchParams.get('desde') || '';
+    if (!Object.hasOwn(AVISOS, juego) || !ORIGENES.includes(origen) || (desde && !/^\d{4}-\d\d-\d\d$/.test(desde))) return json({ error: 'no' }, 400);
+    return json({ juego, origen, ...(await casa.leeAvisos(juego, origen, desde)) });
+  }
+  if (request.method !== 'POST') return json({ error: 'no' }, 405);
+  if (!esNuestra(request, url)) return json({ error: 'no' }, 403);
+  let d;
+  try { const t = await request.text(); if (t.length > 1000) return json({ error: 'no' }, 413); d = JSON.parse(t); } catch { return json({ error: 'no' }, 400); }
+  const { juego, avisos: lista, id, origen = 'publico' } = d || {};
+  if (typeof juego !== 'string' || !Object.hasOwn(AVISOS, juego) || !ORIGENES.includes(origen) || typeof id !== 'string' || !/^[a-z0-9]{8,40}$/.test(id)) return json({ error: 'no' }, 400);
+  const vale = (a) => Array.isArray(a) && a.length === 2 && typeof a[0] === 'string' && Object.hasOwn(AVISOS[juego], a[0]) && AVISOS[juego][a[0]].includes(a[1]);
+  if (!Array.isArray(lista) || !lista.length || lista.length > 20 || !lista.every(vale) || new Set(lista.map((a) => a[0])).size !== lista.length) return json({ error: 'no' }, 400);
+  if (await casa.frena(casaDe(request.headers.get('cf-connecting-ip') || '-'))) return json({ error: 'espera' }, 429);
+  await casa.anota(juego, lista, origen, id);
+  return json({ ok: true });
+}
+
 /** Va en su propio Worker (moki-voces) para no tocar el portal. Ver LEEME.md. */
-export default { async fetch(request, env) { return (await voces(request, env)) || json({ error: 'no' }, 404); } };
+export default { async fetch(request, env) { return (await avisos(request, env)) || (await voces(request, env)) || json({ error: 'no' }, 404); } };
