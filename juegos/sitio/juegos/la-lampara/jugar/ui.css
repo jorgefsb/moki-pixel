@@ -86,4 +86,4 @@ canvas{display:block}#juego{position:fixed;left:var(--lx,0px);top:var(--ly,0px);
 
 .obra{font:500 13px/1.2 Outfit,sans-serif;letter-spacing:.02em;color:#F4E8D5;opacity:.82;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 /* la frase de quien vuelve sí convive con el botón de la tormenta */
-#ui .tit .lema.vu{display:block;max-width:17em;text-wrap:balance}[data-marco=vertical] #ui .tit .lema.vu,#ui[data-marco=vertical] .tit .lema.vu{max-width:none}
+#ui .tit .lema.vu{display:block;position:static;max-width:17em;margin:0 0 .7em;text-wrap:balance}
