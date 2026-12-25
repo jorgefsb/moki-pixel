@@ -1,0 +1,23 @@
+{
+  "between-two": {
+    "empieza": ["n1", "n2", "n3", "n4", "n5"],
+    "intento": ["1", "2", "3a5", "6omas"],
+    "arranque": ["0a30", "31a60", "61a120", "mas120"],
+    "unidad": ["n1", "n2", "n3", "n4", "n5"],
+    "minutos": ["0a2", "3a5", "6a9", "10a15", "mas15"],
+    "termina": ["1-bus", "1-phones", "1-turn", "1-fixer", "1-hurt", "1-held", "1-closed", "1-nice", "1-gone", "2-pass", "2-ride", "2-crumbs", "2-broke", "2-many", "2-none", "2-talk", "2-far", "3-under", "3-nine", "3-herself", "3-told", "3-fixed", "3-notes", "3-hurt", "3-gone", "3-guest", "4-chair", "4-laugh", "4-polite", "4-saved", "4-small", "4-later", "4-rehearsed", "5-stay_ok", "5-far_ok", "5-along_ok", "5-bye_ok", "5-stay_no", "5-far_no", "5-along_no", "5-bye_no", "5-no", "5-alone"],
+    "otra": ["si"],
+    "comparte": ["imagen", "liga", "reto"],
+    "aclaro": ["0", "1a2", "3omas"],
+    "miro": ["si", "no"],
+    "verbos": ["hablar", "mezcla", "callar"],
+    "reloj": ["si", "no"],
+    "promesas": ["todas", "algunas", "ninguna"],
+    "dijo-y-oi": ["completa", "saltada"],
+    "mal-oido-n1": ["0", "1a2", "3omas"],
+    "mal-oido-n2": ["0", "1a2", "3omas"],
+    "mal-oido-n3": ["0", "1a2", "3omas"],
+    "mal-oido-n4": ["0", "1a2", "3omas"],
+    "mal-oido-n5": ["0", "1a2", "3omas"]
+  }
+}
