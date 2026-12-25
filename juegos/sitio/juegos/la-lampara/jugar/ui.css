@@ -88,3 +88,5 @@ canvas{display:block}#juego{position:fixed;left:var(--lx,0px);top:var(--ly,0px);
 /* la frase de quien vuelve sí convive con el botón de la tormenta */
 #ui .tit .lema.vu{display:block;position:static;max-width:17em;margin:0 0 .7em;text-wrap:balance}
 #ui .tit:has(.vu) .abajo{grid-row:4;align-self:end}#ui .tit:has(.vu) .pie{grid-row:5}[data-marco=vertical] .empieza{justify-content:center}
+/* Nudo ahora está en el horizonte, justo donde iba la frase: en pantalla ancha la frase baja junto al botón */
+@media(min-height:461px){html:not([data-marco=vertical]) .tit:not(:has(.vu)){grid-template-rows:auto auto auto 1fr auto auto}html:not([data-marco=vertical]) .tit:not(:has(.vu)) .lema{grid-row:4;align-self:end;margin:0 0 .5em}html:not([data-marco=vertical]) .tit:not(:has(.vu)) .abajo{grid-row:5}html:not([data-marco=vertical]) .tit:not(:has(.vu)) .pie{grid-row:6}}
