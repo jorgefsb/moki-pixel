@@ -19,5 +19,5 @@
  b.onclick=()=>{const v=document.querySelector(".mkr .mkr-k");/* from the answers, share the one on screen */Compartir.abre({juego,idioma,pregunta:v&&v.dataset.p})};
  if(barra)barra.append(b);else{const g=document.getElementById("grande")||document.querySelector(".top .mini");if(g)g.before(b)}
  /* what people answered: only on the main page of the game, before its last call to play */
- if(m[2]===""&&f.preguntas.length){const donde=document.querySelector("[data-voces]"),fin=document.querySelector("main .cierre")||document.querySelector("main .sigue"),el=donde||document.createElement("section");if(!donde){if(fin)fin.before(el);else document.querySelector("main").append(el)}Compartir.resultados(el,{juego,idioma})}
+ if(m[2]===""&&f.preguntas.length){const donde=document.querySelector("[data-voces]"),fin=document.querySelector("main .cierre")||document.querySelector("main .sigue"),el=donde||document.createElement("section");if(!donde){if(fin)fin.before(el);else document.querySelector("main").append(el)}Compartir.resultados(el,{juego,idioma});/* on a phone the site already keeps its own play button in view */if(document.querySelector(".pega"))el.classList.add("mkr-1")}
 })();

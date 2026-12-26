@@ -50,3 +50,4 @@
 @media(max-width:400px){.sub .caja:has(.comp){gap:0 4px}.sub .caja:has(.comp) .tabs{gap:10px;min-width:0;overflow-x:auto;scrollbar-width:none}.sub .comp{margin-right:-12px}}
 /* above Moki Jump while you play the header is already full: tighter on a phone, and out of the way on the smallest ones (its page has the button) */
 @media(max-width:400px){.top>.comp{margin-inline:-6px;padding:0}}@media(max-width:350px){.top>.comp{display:none}}
+@media(max-width:820px){.mkr-1 .mkr-j{display:none}}
