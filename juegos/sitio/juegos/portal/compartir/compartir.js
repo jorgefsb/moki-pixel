@@ -38,7 +38,7 @@ const X={
  nadie:["{q} Nobody has answered yet. Be the first?","{q} Todavía nadie la contesta. ¿La estrenas?"],sinRed:["{q} Tell me yours:","{q} Cuéntame la tuya:"],
  corte:["{t} {m}, as of {f}","{t} {m} al {f}"],cero:["Nobody has answered yet. What would you say?","Todavía nadie contesta. ¿Tú qué dices?"],
  van:["{t} {m} so far {d}.","Hasta ahora hay {t} {m} {d}."],vanCero:["Nobody has left a mark {d} yet. Yours could be the first.","Todavía no hay {m} {d}. La primera puede ser la tuya."],
- noVe:["The totals can't be read right now. Your answer still counts.","Ahorita no se alcanzan a leer los totales. Tu respuesta sí cuenta."],
+ lee:["Reading the {m}…","Leyendo las {m}…"],noVe:["The totals can't be read right now. Your answer still counts.","Ahorita no se alcanzan a leer los totales. Tu respuesta sí cuenta."],
  ojo:["This counts {m}, not people: anyone can answer again on another device.","Se cuentan {m}, no personas: alguien puede contestar otra vez en otro aparato."],
  nuevas:["New since you last looked: {n}.","{n} desde la última vez que viniste."],nada:["Nothing new since you last looked.","Nada nuevo desde la última vez que viniste."],
  rayaTu:["Pick yours, then see the rest.","Escoge la tuya y luego ves las demás."],ver:["Just show me","Nada más quiero ver"],tu:["you","tú"],
@@ -174,10 +174,10 @@ const boton=(el,o)=>{el.addEventListener("click",()=>abre(typeof o==="function"?
 
 /* ---------- what people answered, on the page of the game ---------- */
 function resultados(el,o){const f=F[o.juego],v=f&&voces(f.juego);el.textContent="";if(!v){el.hidden=true;return null}el.hidden=false;const L=idioma(o),TT=(a,m)=>di(a,L,m),P=f.preguntas,M={m:TT(f.marca.varias),d:TT(f.marca.donde)},vu=typeof Vuelta==="function"?Vuelta({game:f.juego,voz:v,ids:Object.fromEntries(P.map(q=>[q.id,q.o.length]))}):null,
-  pide=new URLSearchParams(location.search).get("p"),visto={};let i=Math.max(0,P.findIndex(q=>q.id===(o.pregunta||pide)));
+  pide=new URLSearchParams(location.search).get("p"),visto={};let i=Math.max(0,P.findIndex(q=>q.id===(o.pregunta||pide))),lee=true;/* until the totals arrive or give up, it says it is reading, not that it failed */const sin=()=>TT(lee?X.lee:X.noVe,M);
  el.classList.add("mkr");el.id=el.id||f.ancla||"voces";el.style.cssText=`--c-fondo:${f.color.fondo};--c-tinta:${f.color.tinta};--c-ac:${f.color.acento};--c-seg:${f.color.segundo};--c-tu:${f.color.tuya};--c-ma:${f.color.marca};--c-ti:${f.letra.titulo};--foto:url("${srcFoto(f,f.fotos.find(p=>p.id===f.marca.foto)||f.fotos[0])}")`;
  const ca=mk("div","mkr-ca"),tt=mk("p","mkr-t"),nv=mk("p","mkr-nv"),pz=mk("div","mkr-pz"),pi=mk("div","mkr-pi"),oj=mk("p","mkr-oj",TT(X.ojo,M));tt.setAttribute("role","status");nv.hidden=true;ca.append(mk("h2","",TT(f.marca.titulo)),tt,nv);el.append(ca,pz,pi,oj);
- const suma=()=>{const c=P.map(q=>v.count(q.id,q.o.length)),live=c.some(x=>x.live),t=c.reduce((a,x)=>a+x.total,0);tt.textContent=TT(!live?X.noVe:t?X.van:X.vanCero,{...M,t:num(t,L),m:TT(t===1?f.marca.una:f.marca.varias)});oj.hidden=!live;
+ const suma=()=>{const c=P.map(q=>v.count(q.id,q.o.length)),live=c.some(x=>x.live),t=c.reduce((a,x)=>a+x.total,0);tt.textContent=!live?sin():TT(t?X.van:X.vanCero,{...M,t:num(t,L),m:TT(t===1?f.marca.una:f.marca.varias)});oj.hidden=!live;
   if(vu&&live){const n=vu.nuevas();nv.hidden=n==null;if(n!=null)nv.textContent=TT(n?X.nuevas:X.nada,{n:cuantas(f,n,L)+(L?(f.marca.fem===false?" más":" más"):"")})}return live};
  const muestra=(foco)=>{const q=P[i],mi=v.mine(q.id),c=v.count(q.id,q.o.length),jug=!!q.jugado,ver=mi!=null||jug||o.abierto||visto[q.id],h=mk("h3","",TT(q.q)),ops=mk("div","mkr-o"+(ver?" ve":"")),pie=mk("div","mkr-p");pz.textContent="";h.tabIndex=-1;const kk=mk("p","mkr-k",TT(X.de,{a:i+1,b:P.length}));kk.dataset.p=q.id;pz.append(kk,h,ops,pie);
   const k=marca1(Math.max(...c.n),innerWidth<700?30:45);
@@ -185,10 +185,10 @@ function resultados(el,o){const f=F[o.juego],v=f&&voces(f.juego);el.textContent=
    const x=mk("div",j===mi?"tu":""),a=mk("b","",TT(t)),z=mk("span","mkr-m"),n=c.n[j];if(j===mi)a.append(mk("small","",TT(X.tu)));if(c.live||j===mi){const r=k.each>1?Math.round(n/k.each):n-(j===mi?1:0),g=j===mi?trazo(f,q.id)||(f.marca.tipo==="estrella"?estrellas(1,5)[0]:{d:[DTU],w:15}):null;z.innerHTML=(g?svg(g,"tu"):"")+marcas(f,Math.max(0,r),j+3+i*7).map(m=>svg(m)).join("")}
    x.append(a,z);if(c.live)x.append(mk("em","",c.total>=20?pct(n,c.total):cuantas(f,n,L)));ops.append(x)});
   if(!ver){const b=mk("button","mkr-l",TT(X.ver));b.onclick=()=>{visto[q.id]=1;muestra(1)};pie.append(mk("p","",TT(X.rayaTu)),b)}
-  else{const n=vu&&vu.nuevas(q.id),ln=[!c.live?TT(X.noVe):c.total?TT(X.corte,{t:num(c.total,L),m:TT(c.total===1?f.marca.una:f.marca.varias),f:hoy(L)})+".":TT(X.vanCero,M)];if(n)ln.push(TT(X.estaN,{n:cuantas(f,n,L)+(L?" más":"")})+".");if(jug&&mi==null)ln.push(TT(X.jugaron));if(c.live&&k.each>1)ln.push(TT(X.vale,{n:num(k.each,L)})+".");pie.append(mk("p","",ln.join(" ")));const b=mk("button","mkr-s",TT(X.comparteQ));b.onclick=()=>abre({...o,tarjeta:"gente",pregunta:q.id});pie.append(b)}
+  else{const n=vu&&vu.nuevas(q.id),ln=[!c.live?sin():c.total?TT(X.corte,{t:num(c.total,L),m:TT(c.total===1?f.marca.una:f.marca.varias),f:hoy(L)})+".":TT(X.vanCero,M)];if(n)ln.push(TT(X.estaN,{n:cuantas(f,n,L)+(L?" más":"")})+".");if(jug&&mi==null)ln.push(TT(X.jugaron));if(c.live&&k.each>1)ln.push(TT(X.vale,{n:num(k.each,L)})+".");pie.append(mk("p","",ln.join(" ")));const b=mk("button","mkr-s",TT(X.comparteQ));b.onclick=()=>abre({...o,tarjeta:"gente",pregunta:q.id});pie.append(b)}
   if(foco)h.focus({preventScroll:true})};
  const nav=k=>{const b=mk("button","mkr-s",TT(k<0?X.ant:X.sig));b.onclick=()=>{i=(i+k+P.length)%P.length;muestra()};return b};pi.append(nav(-1),nav(1));if(o.jugar!==false&&f.jugar){const a=mk("a","mkr-j",TT(f.jugarT||X.juega));a.href=o.jugar||f.jugar+(L?"":(f.jugar.includes("?")?"&":"?")+"lang=en");pi.append(a)}
- suma();muestra();const ya=v.load().then(()=>{if(suma()&&vu)vu.visto();muestra()});
+ suma();muestra();const tope=setTimeout(()=>{lee=false;suma();const p=pz.querySelector(".mkr-o.ve")&&!v.count(P[i].id,P[i].o.length).live&&pz.querySelector(".mkr-p p");if(p)p.textContent=p.textContent.replace(TT(X.lee,M),TT(X.noVe))},6000),ya=v.load().then(()=>{clearTimeout(tope);lee=false;if(suma()&&vu)vu.visto();muestra()});
  if(pide&&P[i].id===pide)ya.then(()=>el.scrollIntoView&&el.scrollIntoView({block:"start"}));
  return{listo:ya,ve(id){i=Math.max(0,P.findIndex(q=>q.id===id));muestra()}}}
 
