@@ -460,3 +460,90 @@ main h1,.cat h1,.abre h1,.dis h1,.lam h1{font-size:60px;line-height:1.05}main h1
 
 /* Créditos: al final, en chico y plegado */
 .creditos{margin-top:0;padding-block:0 28px;font-size:14px;line-height:22px;color:var(--sec)}.creditos summary{font:400 14px/22px Inter,sans-serif;min-height:44px;border:0;color:var(--sec);text-decoration:underline;text-underline-offset:4px}.creditos p{max-width:60em}
+
+/* === meta-gauntlet-20261226: portal-v2 === */
+body.portal-v2{background:radial-gradient(1200px 560px at 18% -10%,rgba(255,107,53,.09),transparent 62%),var(--negro)}
+.portal-v2 .cat{padding-block:clamp(22px,2.8vw,36px) clamp(48px,5.5vw,76px)}
+.portal-v2 .hero-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 32px}
+.portal-v2 .eyebrow{display:block;color:var(--nar);font:600 13px/18px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;margin-bottom:8px}
+.portal-v2 .cat h1{font-size:clamp(34px,3.8vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:22ch}
+.portal-v2 .cat .lee{color:var(--sec);font-size:17px;line-height:25px;max-width:48ch;margin-top:8px}
+
+/* Pure cinematic 3-card showcase — artwork breathes unobstructed */
+.portal-v2 .cat .cartas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,28px);margin-top:26px;align-items:stretch}
+.portal-v2 .cat .carta,.portal-v2 .cat .carta.prox{display:flex;flex-direction:column;grid-column:auto;grid-template-columns:none;padding:0;margin:0;border-radius:20px;background:var(--sup);border:1px solid #262320;overflow:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .28s,box-shadow .28s}
+.portal-v2 .cat .carta:hover{transform:translateY(-5px);border-color:rgba(255,107,53,.5);box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.portal-v2 .cat .carta .foto{position:relative;display:block;border-radius:0;box-shadow:none;height:auto;aspect-ratio:16/10.5;background:#111;overflow:hidden}
+.portal-v2 .cat .carta .foto img,.portal-v2 .cat .carta .foto video{width:100%;height:100%;aspect-ratio:16/10.5;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.portal-v2 .cat .carta:hover .foto img{transform:scale(1.04)}
+.portal-v2 .cat .mj .foto img{object-position:76% 42%}
+.portal-v2 .cat .b .foto img,.portal-v2 .cat .b .foto video{object-position:50% 22%}
+.portal-v2 .cat .prox .foto img{object-position:44% 48%}
+.portal-v2 .cat .foto::after{content:"";position:absolute;inset:auto 0 0;height:36%;background:linear-gradient(180deg,transparent,rgba(22,22,22,.85));pointer-events:none}
+.portal-v2 .cat .pie,.portal-v2 .cat .prox .pie{display:flex;flex-direction:column;align-items:stretch;flex:1;padding:18px 20px 20px;margin:0;gap:0}
+.portal-v2 .cat .carta h2,.portal-v2 .cat .prox h2{font-size:26px;line-height:1.12;margin:0;display:block;letter-spacing:-.01em}
+.portal-v2 .cat .subtit{font:500 13.5px/19px Inter,sans-serif;color:#a89f94;margin-top:5px;letter-spacing:.01em}
+.portal-v2 .cat .subtit em{font-style:normal;color:var(--amb)}
+.portal-v2 .cat .pie>p,.portal-v2 .cat .prox .pie>p{margin-top:10px;font-size:15.5px;line-height:23px;color:var(--papel);opacity:.88;min-height:0;flex:1 1 auto}
+.portal-v2 .cat .carta .fila,.portal-v2 .cat .prox .fila{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:18px;position:static;flex:none;width:100%}
+.portal-v2 .cat .bot,.portal-v2 .cat .carta.prox .bot{min-height:46px;padding:10px 18px;border-radius:12px;font:600 15.5px/20px Inter,sans-serif}
+.portal-v2 .cat .bot.p{background:var(--nar);color:var(--tinta)}
+.portal-v2 .cat .bot.p:hover{background:#ff8252}
+.portal-v2 .cat .bot.s{border:1px solid #3a3530;color:var(--papel);background:transparent;padding-inline:16px}
+.portal-v2 .cat .bot.s:hover{border-color:var(--papel);background:rgba(244,232,213,.06)}
+
+/* Integrated mini-game section (#salto) */
+.portal-v2 .salto{margin-top:8px;border-top:1px solid #24211e;border-bottom:1px solid #24211e;background:#11100f}
+.portal-v2 .salto .tit{background:transparent;color:var(--papel);padding-block:28px 16px}
+.portal-v2 .salto .tit .caja{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 28px;padding-block:0}
+.portal-v2 .salto .tit .mini-et{display:block;font:600 12px/16px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--nar);margin-bottom:5px}
+.portal-v2 .salto .tit h2{font-size:clamp(25px,2.8vw,34px);color:var(--papel);margin:0}
+.portal-v2 .salto .tit p{color:var(--sec);font-size:15.5px;line-height:23px;max-width:44ch;margin:0}
+.portal-v2 .salto .mando{padding-block:16px 24px}
+
+/* Build-in-public filmstrip (.cine) */
+.portal-v2 .cine{padding-block:clamp(44px,5.5vw,72px) clamp(32px,4.5vw,52px)}
+.portal-v2 .tira{scrollbar-width:thin;scrollbar-color:#443e38 transparent;padding-bottom:16px}
+.portal-v2 .tira::-webkit-scrollbar{height:6px}
+.portal-v2 .tira::-webkit-scrollbar-track{background:transparent}
+.portal-v2 .tira::-webkit-scrollbar-thumb{background:#3b3630;border-radius:999px}
+.portal-v2 .tira figure{background:var(--sup);border:1px solid #272420;border-radius:16px;padding:10px;transition:border-color .2s,transform .2s}
+.portal-v2 .tira a{text-decoration:none}
+.portal-v2 .tira a:hover figure{border-color:rgba(255,107,53,.6);transform:translateY(-2px)}
+.portal-v2 .tira a figcaption::after{display:none!important;content:none!important}
+.portal-v2 .tira img{border-radius:10px}
+.portal-v2 .tira figcaption{padding:2px 4px 4px;font-size:14.5px;line-height:21px}
+.portal-v2 .tira .tag-j{display:inline-flex;align-items:center;gap:5px;margin-top:8px;color:var(--nar);font:600 13px/18px Inter,sans-serif}
+.portal-v2 .tira .tag-d1{display:block;margin-top:8px;color:#8f877d;font:500 13px/18px Inter,sans-serif}
+
+/* Open Lab / Current Challenge (.reto) */
+.portal-v2 .reto{background:var(--sup);border:1px solid #272420;border-radius:24px;padding:clamp(24px,4vw,44px);margin-block:12px clamp(44px,6vw,72px)}
+.portal-v2 .reto .vin{border-radius:18px;overflow:hidden;border:1px solid #2d2925}
+.portal-v2 .niv li{padding:18px 0;border-top:1px solid #2a2622}
+.portal-v2 .niv li:first-child{border-top:0;padding-top:0}
+
+/* Build-in-Public Workshop Hub (#archivo) — process numbers belong HERE */
+.portal-v2 #archivo{padding-top:clamp(16px,3vw,32px)}
+.portal-v2 .bip-stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:20px;padding-top:18px;border-top:1px solid #272420}
+.portal-v2 .bip-stat{font:400 14.5px/20px Inter,sans-serif;color:var(--sec)}
+.portal-v2 .bip-stat b{font:700 22px/26px Outfit,sans-serif;color:var(--papel);display:block}
+.portal-v2 .bip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.portal-v2 .bip-card{display:flex;flex-direction:column;padding:20px;border-radius:16px;background:var(--sup);border:1px solid #2a2724;text-decoration:none;transition:border-color .2s,transform .2s}
+.portal-v2 .bip-card:hover{border-color:rgba(255,107,53,.55);transform:translateY(-2px)}
+.portal-v2 .bip-card:hover h3{color:var(--nar)}
+.portal-v2 .bip-tag{display:inline-block;align-self:flex-start;padding:3px 9px;border-radius:999px;background:rgba(255,107,53,.13);color:var(--nar);font:600 12px/16px Inter,sans-serif;margin-bottom:10px}
+.portal-v2 .bip-card h3{font-size:19px;line-height:24px;margin:0}
+.portal-v2 .bip-card p{font-size:14.5px;line-height:21px;color:var(--sec);margin-top:8px}
+.portal-v2 .mas{margin-top:22px}
+.portal-v2 .mas summary{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid #35302b;background:var(--sup);color:var(--papel);font:600 15px/20px Inter,sans-serif;cursor:pointer}
+.portal-v2 .mas summary:hover{border-color:var(--nar)}
+
+@media(max-width:1020px){
+  .portal-v2 .cat .cartas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .portal-v2 .bip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .portal-v2 .cat .cartas{grid-template-columns:minmax(0,1fr);gap:20px}
+  .portal-v2 .bip-grid{grid-template-columns:minmax(0,1fr)}
+  .portal-v2 .reto{padding:20px;border-radius:18px}
+}
