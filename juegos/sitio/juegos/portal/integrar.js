@@ -108,6 +108,10 @@
      2. Archivo completo de Moki Jump en Shadow DOM
      ------------------------------------------------------------------ */
   var mokiShadow = null;
+  var anchorCancelled = false;
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (ev) {
+    addEventListener(ev, function () { anchorCancelled = true; }, { passive: true, capture: true });
+  });
 
   function renderBitacoraInRoot(root, data, l) {
     function t(obj) { return (obj && (obj[l] || obj.es)) || ""; }
@@ -455,8 +459,43 @@
         });
       }
 
-      /* Scroll tras montar el contenido dinámico */
-      setTimeout(scrollToHash, 60);
+      /* Mantener el ancla mientras CSS, imágenes y novedades cambian la altura. */
+      function alineado(instant) {
+        if (anchorCancelled || !location.hash) return;
+        var raw;
+        try { raw = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+        var target = document.getElementById(raw) || shadow.getElementById(raw);
+        if (!target) return;
+        if (instant) target.scrollIntoView({ behavior: "instant", block: "start" });
+        else scrollToHash();
+      }
+      scrollToHash();
+      var frame = 0;
+      function realinear() {
+        if (anchorCancelled || frame) return;
+        frame = requestAnimationFrame(function () {
+          frame = 0;
+          alineado(true);
+        });
+      }
+      var observer = window.ResizeObserver ? new ResizeObserver(realinear) : null;
+      if (observer) {
+        observer.observe(document.body);
+        observer.observe(host);
+      }
+      Array.from(shadow.querySelectorAll("link[rel=stylesheet]")).forEach(function (lk) {
+        lk.addEventListener("load", realinear, { once: true });
+      });
+      addEventListener("load", realinear, { once: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(realinear);
+      [250, 800, 1600, 3000, 4500].forEach(function (ms) {
+        setTimeout(function () { alineado(true); }, ms);
+      });
+      setTimeout(function () {
+        anchorCancelled = true;
+        if (observer) observer.disconnect();
+        removeEventListener("load", realinear);
+      }, 6000);
     }).catch(function () {
       host.innerHTML = '<p class="lee">' +
         (l === "en"
