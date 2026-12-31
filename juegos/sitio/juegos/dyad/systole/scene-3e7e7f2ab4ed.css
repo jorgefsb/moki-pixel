@@ -107,3 +107,12 @@ header{padding-top:max(8px,env(safe-area-inset-top))}
 .intro{font-size:16px}#entry h1{font-size:44px}.credit{margin-top:.5em}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+
+#memory{padding:0;width:min(98vw,1360px);max-width:none;height:97vh;height:97dvh;max-height:97dvh;overflow:hidden;background:#0b0a0a}
+#memory[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#recallTop{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:2px clamp(13px,2.4vw,34px);color:var(--paper);background:#171a1c;font-size:14px}
+#resume{min-height:44px;font-weight:600;color:var(--ice)}
+#chart{display:block;width:100%;height:100%;border:0}
+.paths button,.paths a{min-height:44px;display:flex;align-items:center}
+.paths{gap:4px}
+@media(max-width:540px){#memory{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}

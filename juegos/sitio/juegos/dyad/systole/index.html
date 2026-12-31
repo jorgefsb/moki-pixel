@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'wasm-unsafe-eval';style-src 'self';font-src 'self';connect-src 'self';img-src 'self' data:;base-uri 'none';form-action 'none';object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'wasm-unsafe-eval';style-src 'self';font-src 'self';connect-src 'self';img-src 'self' data:;base-uri 'none';form-action 'none';object-src 'none';frame-src 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Dyad · La última toma · Moki Studio</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="scene-7ec0754cbd21.css">
-<script type="module" src="scene-04ff1b4ddc09.js"></script>
+<link rel="stylesheet" href="scene-3e7e7f2ab4ed.css">
+<script type="module" src="scene-7f81cfa0038a.js"></script>
 </head>
 <body>
 <main id="take">
@@ -68,11 +68,16 @@
 <p id="limits"></p>
 <p id="whoMade"></p>
 <div class="paths">
+<button type="button" id="curve" aria-haspopup="dialog"></button>
 <button type="button" id="reset"></button>
 <a id="full" href="../leo/?lang=es"></a>
 <a id="diary" href="../?lang=es#pruebas-leo"></a>
 <a href="NOTICE.txt" id="credits"></a>
 </div>
+</dialog>
+<dialog id="memory" aria-labelledby="arcName">
+<div id="recallTop"><span id="arcName"></span><button id="resume" type="button"></button></div>
+<iframe id="chart" title="Curva emocional de S1" referrerpolicy="no-referrer"></iframe>
 </dialog>
 </main>
 </body>
