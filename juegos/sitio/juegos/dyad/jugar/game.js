@@ -322,7 +322,7 @@ function offerMic(){
  const choice='<div class="opts">'+(canES?'<button id="enable">'+T('Preparar español','Use Spanish mic')+'</button>':'')+(canEN?'<button id="english">'+T('Probar inglés local','Try on-device English')+'</button>':'')+'<button id="type">'+T('Escribir sin micrófono','Type instead')+'</button></div>';
  const prompt='<label class="fast"><input id="quick" type="checkbox" '+(quick?'checked':'')+'><span>'+T('Enviar saludos y preguntas sencillas del primer encuentro tras 3 s. Puedo corregirlos.','Send simple greetings and questions after 3 seconds during introductions. I can edit them.')+'</span></label>';
  showDialog('<small>'+T('Voz en este dispositivo','On-device voice')+'</small><h2>'+T('¿Hablamos?','Shall we talk?')+'</h2><p>'+intro+'</p><p id="progress" role="status">'+(canES?detail+' ':fallback)+en+'</p>'+((canES||canEN)?prompt:'')+choice);
- by('type').onclick=()=>{quick=false;closeDialog();draft();input.focus()};
+ by('type').onclick=()=>{if(voice.busy())voice.cancel();quick=false;closeDialog();draft();input.focus()};
  const set=async selected=>{
   const job=++run,target=by('progress'),mode=selected==='es'?voice:native;
   const fast=by('quick').checked;
@@ -330,13 +330,25 @@ function offerMic(){
   buttons.forEach(x=>x.disabled=true);by('quick').disabled=true;
   target.textContent=T('Preparando el dictado…','Preparing dictation…');
   try{
-   await mode.prepare(selected,x=>{if(job===run)target.textContent=T('Preparando dictado · ','Preparing dictation · ')+x+'%'});
+   await mode.prepare(selected,x=>{
+    if(job!==run)return;
+    target.textContent=x==='retry'?T('Hubo una interrupción. Volviendo a intentar…','Interrupted. Trying again…'):x==='decode'?T('Descarga verificada. Iniciando el dictado aquí…','Download verified. Starting on-device dictation…'):T('Preparando dictado · ','Preparing dictation · ')+x+'%';
+   });
    if(job!==run||!by('sheet').open)return;
    if(!mode.ready(selected))throw Error('not ready');
    voiceLang=selected;quick=fast;
    closeDialog();micLabel();draft();by('mic').focus({preventScroll:true});
-  }catch{
-   if(job===run)target.textContent=selected==='es'?T('No se pudo preparar el idioma. Puedes reintentar o escribir sin micrófono.','The language pack did not load. Retry or type without a mic.'):T('Tu navegador no pudo iniciar el inglés. Prueba el español o escribe.','Your browser could not start English dictation. Try the Spanish mic or type.');
+  }catch(error){
+   if(job!==run)return;
+   const msg=error?.message;
+   if(selected!=='es')target.textContent=T('Tu navegador no pudo iniciar el inglés. Prueba el español o escribe.','Your browser could not start English dictation. Try the Spanish mic or type.');
+   else {
+    if(msg==='busy')target.textContent=T('El dictado se está cerrando. Espera un momento y reintenta.','Dictation is closing. Try again in a moment.');
+    else if(['init failed','init error','load timeout'].includes(msg))target.textContent=T('El idioma está listo, pero falló el inicio del dictado. Reintenta o escribe.','The pack is ready but dictation could not start. Retry or type.');
+    else if(msg==='model incomplete')target.textContent=T('La descarga no pasó la verificación. Vuelve a descargar o escribe.','Download verification failed. Try downloading again or type.');
+    else target.textContent=T('No se pudo preparar el idioma. Revisa la conexión y reintenta o escribe.','The language pack did not load. Check your connection and retry, or type.');
+    if(by('enable'))by('enable').textContent=T('Reintentar español','Retry Spanish mic');
+   }
   }finally{
    buttons.forEach(x=>x.disabled=false);
    if(by('quick'))by('quick').disabled=false;
@@ -546,7 +558,7 @@ by('sound').onclick=toggleSound;
 by('journal').onclick=()=>showDialog(getNotebook());
 by('menu').onclick=by('brand').onclick=settings;
 by('close').onclick=closeDialog;
-by('sheet').onclose=()=>{if(!pending)run++;micLabel()};
+by('sheet').onclose=()=>{if(!pending){run++;if(voice.busy())voice.cancel()}micLabel()};
 by('sheet').onclick=e=>{if(e.target===by('sheet')){
  const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog()
 }};
