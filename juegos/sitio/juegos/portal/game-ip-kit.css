@@ -1,0 +1,21 @@
+/* Game IP Kit v0.1 — scoped to Discover pages, no gameplay styles. */
+.ipkit{--ik-line:#665c51;--ik-paper:#f4e8d5;--ik-muted:#c6b9a8;background:#12110f;color:var(--ik-paper);border-block:1px solid var(--ik-line);container-type:inline-size}
+.ipkit .ip-wrap{max-width:1240px;margin:auto;padding:clamp(28px,6vw,72px) var(--m,20px);min-width:0}
+.ipkit .ip-kicker{font:700 13px/1.3 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffa500;margin:0 0 14px}
+.ipkit h2{font:700 clamp(32px,6vw,64px)/1.04 Outfit,sans-serif;letter-spacing:-.025em;margin:0;max-width:none}
+.ipkit .ip-title{margin:18px 0 0;color:var(--ik-muted);font-size:16px}
+.ipkit .ip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:32px 0}
+.ipkit .ip-grid figure{min-width:0;margin:0}
+.ipkit .ip-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}
+.ipkit figcaption{font-size:14px;color:var(--ik-muted)}
+.ipkit .ip-palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0}
+.ipkit .ip-swatch{height:48px;border:1px solid #a09585;border-radius:6px}
+.ipkit .ip-palette b,.ipkit .ip-palette code{display:block;font-size:13px;overflow-wrap:anywhere}
+.ipkit .ip-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.ipkit .ip-rows div{border-top:1px solid var(--ik-line);padding:22px 0;min-width:0}
+.ipkit h3{font:700 23px/1.2 Outfit,sans-serif;margin:0 0 9px}
+.ipkit .ip-rows p{font:400 16px/1.55 Inter,sans-serif;color:var(--ik-muted);margin:0;overflow-wrap:anywhere}
+.ipkit .ip-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.ipkit .ip-note{margin:14px 0 0;color:var(--ik-muted);font:400 13px/1.5 Inter,sans-serif}
+@container (max-width:620px){.ipkit .ip-grid,.ipkit .ip-rows{grid-template-columns:1fr}.ipkit .ip-palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.ipkit .ip-grid,.ipkit .ip-rows{grid-template-columns:1fr}.ipkit .ip-palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
