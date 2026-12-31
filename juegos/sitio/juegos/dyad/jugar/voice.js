@@ -92,7 +92,7 @@ const voice = (() => {
     if(!model?.ready || recognizer || ctx) return;
     const ticket=++armed;
     try {
-      ctx = new AudioContext();
+      ctx = new (window.AudioContext||window.webkitAudioContext)();
       await ctx.resume();
       if(ticket!==armed) return;
       const got = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true},video:false});

@@ -51,6 +51,7 @@ for(const row of train) row.size=size(row.f);
 function classify(input){
  const s=norm(input);
  if(!s) return 'unknown';
+ if(/\b(no (te )?(oigo|escucho|puedo oir|puedo escuchar)|no se oye|no hablas|no oigo|speak louder|i can t hear( you)?|can t hear you|i cannot hear you|can you speak up)\b/.test(s))return 'inaudible';
  // Polarity, explicit limits and withdrawal override semantic resemblance.
  if(/\b(no gracias|dejame en paz|me tengo que ir|me despido|hasta luego|adios|me voy a casa|leave me alone|gotta go|goodbye)\b/.test(s)) return s==='no gracias'?'no':'bye';
  if(/\b(no quiero hablar|no quiero seguir|no quiero verte|no quiero salir contigo|i don t want to see you)\b/.test(s))return 'bye';
@@ -63,6 +64,16 @@ function classify(input){
  if(/\b(no exageres|no (es|era) para tanto|que mas da|solo (es|era) una foto|no pasa nada|era (una )?broma|just a joke|no big deal)\b/.test(s))return 'push';
  if(/\b(perdon|perdoname|disculpa|disculpame|lo siento|me equivoque|quitar la foto|la retiro|la quito|sorry|apologi[sz]e|take it down)\b/.test(s))return 'apology';
  if(/\b(beso|besar(te)?|abrazo|abrazar(te)?|besame|kiss|hug|hugging|hugs|cuddle)\b/.test(s))return 'touch';
+ if(/\b(me (escuchas|oyes|entiendes)|me estas (oyendo|escuchando)|puedes (oirme|escucharme)|me puedes (oir|escuchar)|estas ahi|me oyes bien|al[oó] |can you hear|hear me|are you there|testing the mic)\b/.test(s))return 'hearing';
+ if(/\b(como (estas|te va|andas|te sientes)|todo bien|como va tu (noche|dia)|how are you|how s it going)\b/.test(s))return 'how';
+ if(/\b(que me cuentas|cuentame (algo|mas de ti)|que tal la noche|what s new|tell me something)\b/.test(s))return 'news';
+ if(/\b(conocer gente|conocerte|conocer a alguien|meet people|to meet you|meet somebody)\b/.test(s)&&!s.startsWith('hola')&&!s.includes('nice to meet'))return 'people';
+ if(/\b(yo tambien|yo igual|como tu|a mi tambien|me too|so do i)\b/.test(s))return 'more';
+ if(/\b(que te (puedo )?pregunto|de que (podemos )?hablar|de que hablamos|que digo|que te digo|what do i say|what can i ask)\b/.test(s))return 'help';
+ if(/^(no (la |las |lo |los )?(veo|distingo|alcanzo a ver)|no veo nada|where is it|i don t see( it| them)?|i can t see( it| them)?)$/.test(s))return 'why';
+ if(/^(bien|muy bien|mejor|todo tranquilo|bastante bien|estoy bien|good|fine|pretty good|i m fine|i m good)( gracias| thanks)?$/.test(s))return 'more';
+ if(/^(muchas gracias|gracias|thank you|thanks)( por (escucharme|decirmelo|contarmelo))?$/.test(s))return 'quiet';
+ if(/^(las? veo|veo (la sombra|las flores)|ya (la|las) vi|i see (it|them)|yes i see (it|them))$/.test(s))return 'photo';
  if(exact.has(s))return exact.get(s);
  if(/\b(no se si|no estoy segur[oa]|no se todavia|quiza|tal vez|maybe|i am not sure|not sure|i don t know|i m not sure|not really|not yet)\b/.test(s))return 'unknown';
  if(/\b(no puedo prometer|no te (lo )?prometo|no quiero prometer|no prometo|i cannot promise|i can t promise|no te perdono|no te (quiero|voy a))\b/.test(s))return 'no';
@@ -74,7 +85,7 @@ function classify(input){
  if(/\b(invito|ir|vamos|vayamos|ven|venir|go|come|meet|visit)\b.*\b(galeria|inauguracion|exposicion|concierto|mercado|fiesta|gallery|opening|party|concert|market)\b/.test(s))return 'show';
  if(/\b(jamas prometi|si (te )?(lo )?prometo|si (yo )?pudiera|if i promise)\b/.test(s)&&input.includes('?'))return 'unknown';
  if(/\b(prometo|te la (guardo|guardare|doy|llevo|enseno|mostrare)|cuenta conmigo|i promise)\b/.test(s))return 'promise';
- if(/\b(sombras?|flores|reflejo|camara|shadows?|flowers|reflection|camera)\b/.test(s))return 'photo';
+ if(/\b(sombras?|flores|reflejos?|espejo|silueta|luces|camara|manos|huellas|vasos|shadows?|silhouettes?|flowers|reflections?|camera|hands|footprints|glasses)\b/.test(s))return 'photo';
  if(/\b(retrato|selfie|tomarte|fotografiarte|portrait)\b/.test(s))return 'portrait';
  if(/\b(montana|cuadro|exposicion|paisaje|volcan|obra|galeria|arte|exhibition|gallery|mountain|art)\b/.test(s))return 'art';
  if(/^(hola|buenas|hello|hi |hey |buenos dias|que tal|que onda)/.test(s))return 'greet';
@@ -94,30 +105,8 @@ function classify(input){
  if(score[0][1]<.26 || (['yes','no','bye','push','promise','private','apology','touch'].includes(winner)&&score[0][1]<.53))return 'unknown';
  return winner;
 }
-// Map a possible speech act onto a phase, never onto an outcome.
-function action(p,intent,who,seen){
- if(intent==='bye')return 9;
- if(intent==='work') return 5;
- if(p===3 && intent==='personal')return 4;
- if(p===3) {
-  if(intent==='look')return 1;
-  if(intent==='quiet')return 2;
-  if(['greet','name','joke','warm','art','photo','date','why','walk','show'].includes(intent))return 0;
-  if(intent==='no')return 3;
- }
- if(p===5) {
-  if(intent==='art' && seen>1)return 3;
-  if(['joke','greet','warm','yes','show'].includes(intent))return 0;
-  if(['quiet','look','photo','art','walk'].includes(intent))return 1;
-  if(['personal','date'].includes(intent))return 2;
- }
- if(p===8 && ['yes','photo','private','promise'].includes(intent))return 0;
- if(p===8 && intent==='no')return 1;
- if(p===10)return ({apology:0,push:1,no:2,private:2})[intent];
- if(p===11)return ({promise:0,yes:0,private:1,no:2})[intent];
- if(p===13||p===17||p===16)return ({yes:0,promise:0,private:0,apology:0,no:p===16?0:1,push:p===16?1:undefined,date:0})[intent];
- if(p===14)return ({apology:0,push:1})[intent];
- if(p===15)return ({show:0,walk:1,date:who,yes:who,no:2})[intent];
-}
-return {classify,action};
+// The index is the ABI with the local Blood listener. No transitions here.
+const intents=["unknown","greet","name","work","look","quiet","warm","joke","personal","art","photo","portrait","touch","apology","push","promise","private","yes","no","walk","show","date","bye","other","why","recall","hearing","how","news","people","more","help","inaudible"];
+function id(label){return Math.max(0,intents.indexOf(label))}
+return {classify,id};
 })();

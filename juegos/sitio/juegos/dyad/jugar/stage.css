@@ -182,3 +182,41 @@ dialog::backdrop{background:#06090bb8;backdrop-filter:blur(9px)}
 @media(max-height:360px) and (orientation:landscape){.cameraData,.film{font-size:9px}}
 #try{pointer-events:auto}
 .brand:disabled{opacity:1}
+
+/* Visible playback and confirmation for both touch and keyboard input */
+#kicker{flex-wrap:wrap;row-gap:0}
+#kicker:has(#hear:not([hidden])){margin-bottom:4px}
+#hear{font:500 13px/1 var(--sans);letter-spacing:0;min-width:44px;min-height:44px;gap:6px;text-transform:none;padding:0 7px;color:var(--ice)}
+#hear svg{width:17px;height:17px}
+#hear[data-playing="1"] svg{color:var(--gold)}
+#talk #send{width:auto;padding:0 13px;border-radius:28px;min-height:42px;font-size:14px;font-weight:600}
+#talk.draft #send{background:var(--gold);color:#231808}
+#talk #send:disabled{opacity:.72;cursor:default}
+#talk #chat{padding-inline-end:4px}
+#prompt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#caption{margin:0;line-height:1.35;text-wrap:pretty}
+#prompt button{color:var(--gold);text-decoration:underline;text-underline-offset:3px;font:600 13px var(--sans);flex-shrink:0}
+#inside .fast{display:flex;align-items:center;gap:12px;padding:7px 0 12px;font:400 15px/1.45 var(--sans);color:var(--ice)}
+#quick{accent-color:var(--gold);width:22px;height:22px;flex:none}
+#world.typing #bottom{bottom:calc(var(--keyboard) + 6px);max-height:calc(100% - var(--keyboard) - 14px);z-index:7;background:#0d1015f2;border-radius:15px;padding:12px}
+#world.typing #moves,#world.typing #lab{display:none}
+#world.typing .sentence{font-size:18px}
+#world.typing #talk{margin-top:10px}
+@media(max-width:730px){
+ #talk #mic span{display:none}#talk #mic{width:50px;height:50px;min-width:48px;padding:0}
+ #kicker{letter-spacing:.14em;gap:8px}
+ #kicker:has(#hear:not([hidden])):before{display:none}
+ #talk #send{padding:0 12px;font-size:13px}
+ #prompt{margin-bottom:7px}#caption{font-size:13px}
+ #bottom:has(#talk:not([hidden])) .sentence{font-size:clamp(21px,6.2vw,30px)}
+ #world[data-phase="3"] #talk:not([hidden])+#moves{gap:1px 12px}
+ #world[data-phase="3"] #talk:not([hidden])+#moves button{font-size:12px}
+}
+@media(max-height:480px){#hear{min-height:38px}#kicker:has(#hear:not([hidden])){margin:0}#bottom:has(#talk:not([hidden])) .sentence{font-size:20px}}
+
+/* Give the draft room to be checked before it becomes a turn. */
+#chat #words{display:block;resize:none;border:none;color:var(--ivory);box-sizing:border-box;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:22px;padding:10px 0;max-height:114px;min-height:42px;text-overflow:clip;scrollbar-width:thin}
+#chat:has(#words:focus){outline-offset:2px}
+#talk.draft #chat{border-radius:24px}
+#talk.draft #send{min-height:44px}
+#talk.listening #mic{outline:2px solid var(--ice);outline-offset:3px}
