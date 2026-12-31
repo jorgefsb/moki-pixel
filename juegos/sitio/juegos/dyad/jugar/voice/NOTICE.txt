@@ -1,0 +1,17 @@
+Vosk-Browser 0.0.8 by Ciaran O'Reilly. WebAssembly runtime, Apache License 2.0. https://github.com/ccoreilly/vosk-browser
+Modified for Dyad to disable persistent filesystem storage, provide final-result markers, silence debug logging and use content-based model labels.
+Vosk and Kaldi, Apache License 2.0. https://github.com/alphacep/vosk-api
+Mobile models repacked for stream loading, model weights unchanged. https://alphacephei.com/vosk/models
+Spanish vosk-model-small-es-0.42, Copyright 2022-2050 AC Technologies LLC. Apache 2.0.
+English uses the browser’s on-device recognition when available. No English model files are distributed.
+The Apache license is in LICENSE.txt. Other code notices preserved in vosk.js and decoder.js.
+uuid 9.0.0
+The MIT License (MIT)
+
+Copyright (c) 2010-2020 Robert Kieffer and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -1,0 +1,123 @@
+// Bilingual examples authored for this gallery. Local k-nearest-neighbour
+// intent retrieval, character n-grams, IDF weighting. No text leaves the tab.
+const conversation=(()=>{
+const samples={
+greet:"hola|hola buenas noches|buenas|qué onda|hola qué tal|hola mucho gusto|me presento|hola qué gusto conocerte|hello|hi there|hey good evening|nice to meet you|hola cómo estás|qué gusto verte|hey how are you|holi|me acerco a saludar|buenas tardes",
+name:"quién eres|cómo te llamas|cuál es tu nombre|dime tu nombre|who are you|what is your name|como te llaman|cómo te dicen|your name|hola qué tal cómo te llamas|hello what's your name|quién eres tú|tú eres inés|me dices tu nombre",
+work:"a qué te dedicas|de qué trabajas|cuál es tu trabajo|eres artista|qué te gusta hacer|cuéntame de ti|qué haces aquí|qué estudias|qué haces en la vida|por qué viniste|cómo conoces a vera|de dónde vienes|qué haces para divertirte|tell me about yourself|what do you do for work|what do you like to do|what brings you here|how do you know vera|what's your story|are you the photographer|qué haces los sábados|qué música te gusta",
+look:"mirar a los ojos|te miro a los ojos|te sostengo la mirada|te sonrío|te veo|nos miramos|te guiño el ojo|I smile at you|look into your eyes|hold your gaze|eye contact|I wink",
+quiet:"me quedo en silencio|prefiero escuchar|guardo silencio|callarme|mejor esperamos|escucho la ciudad|no digo nada|te escucho|escuchar|me quedo callado|quédate aquí en silencio|listen quietly|I wait in silence|I just listen|I stay quiet|say nothing|stay silent|a quiet moment",
+warm:"me gustas|me encanta tu sonrisa|estás guapo|me gustan tus ojos|qué linda eres|tienes una sonrisa preciosa|te ves muy bien|qué bonito está el lugar|me caes bien|estás muy guapa|you look beautiful|I like your smile|you're cute|I like you|I love your eyes|you look handsome",
+joke:"es una broma|te cuento un chiste|lo haría con un gato invisible|una broma|qué tal si nos escondemos|inventemos un truco|me río|me da risa|imitar el ruido|el gato se comió la cámara|inventamos una historia|me desaparezco por arte de magia|jajaja|nos disfrazamos de fantasmas|let's make a joke|just kidding|can I tell you a joke|I laugh|invisible cat|try a magic trick|let's pretend we're ghosts|make a funny face",
+personal:"me da pena|te quiero contar algo|mi familia|tengo miedo de salir en fotos|nadie me tomaba fotos|he venido solo|ando nerviosa|me siento raro|me pongo nervioso|yo siempre estoy detrás de la cámara|me cuesta hablar|no sé qué decir|esto me recuerda a mi madre|me siento sola|I'm nervous|I feel shy|I used to hide from the camera|I always take pictures|it's hard to tell you|I came here alone|to be honest I'm afraid|it reminds me of my dad|I don't know what to say",
+art:"me gusta la foto de la pared|qué opinas de esta exposición|cuál es tu obra favorita|qué te parece la galería|qué piensas de esa montaña|cuéntame de esa foto|la luz de la montaña|me gusta el cuadro de allá|la foto del volcán|arte|qué ves en esa obra|how do you like this exhibition|what about that mountain|what is your favorite picture|that print on the wall|the volcano|do you like the gallery|what do you think of the art",
+photo:"una foto de las sombras|nuestras sombras|usar el reflejo en el vidrio|capturar el silencio|tomar una foto sin caras|sacar la cámara|una foto de las flores|fotografiar el eco|la cámara es tuya|marcar dos huellas|una imagen de nuestras manos|qué quieres fotografiar|a picture of the flowers|use the camera|take a picture|our shadows|reflections|shoot the empty chairs|our footprints|photograph the silence",
+portrait:"puedo tomarte una foto|te puedo fotografiar|puedo hacerte un retrato|quiero una foto tuya|salimos juntos en la foto|me dejas fotografiarte|salgamos en la foto|una selfie|te tomo una foto|may I take your picture|can we take a selfie|a portrait of you|can I photograph you|show your face",
+touch:"puedo abrazarte|me das un beso|te puedo besar|te abrazo|quiero besarte|te tomo de la mano|bésame|un abrazo|quieres un beso|dame tu mano|can I kiss you|give me a hug|hold my hand|let me kiss you|I touch your face|can I hug you",
+apology:"perdón|te pido una disculpa|me equivoqué|lo siento mucho|tienes razón me pasé|no debí hacerlo|retiro la foto|voy a quitarla ya|la quito ahora|discúlpame|bajo la cámara|lo lamento|sorry|I'm really sorry|I will take it down|that was wrong|my mistake|I apologize|I owe you an apology|I messed up|I'll lower the camera",
+push:"no exageres|no pasa nada|era una broma no te enojes|no es para tanto|da igual|solo era una foto|nadie te conoce|la voy a publicar de todas formas|ya está hecho|yo hago lo que quiero|pero si solo es una foto|quién se va a enterar|don't overreact|it's no big deal|it was just a joke|get over it|nobody will know|too late|I'll post it anyway",
+promise:"te lo prometo|claro te la enseño primero|tú vas a verla antes|te la guardo|será tuya|cuenta conmigo|primero la vemos juntos|te doy la primera copia|sí te la prometo|tú eliges el título|I promise|I'll show it to you first|the first copy is yours|you can count on me|we will see it together first",
+private:"es solo para nosotros|me la quiero quedar yo|no voy a exponerla|no quiero colgarla|prefiero quedármela|mejor no la publicamos|solo tú y yo|te parece si la guardo yo|la dejamos entre nosotros|entre tú y yo|let's keep it private|I want to keep this for myself|just between us|I won't show it|keep it to ourselves|no exhibition",
+yes:"sí|claro que sí|por supuesto|acepto|va|sale|órale|me encanta|suena bien|sí me gustaría|me encantaría|de acuerdo|vale|dale|ok|sí por favor|me late|está bien|perfecto|yes|sure|yes please|of course|I would love to|sounds great|all right|okay|I'd love that|absolutely|I agree|let's do it",
+no:"no|no quiero|prefiero que no|no gracias|mejor no|sin foto|paso|hoy no|dejémoslo aquí|mejor guardar la cámara|no puedo|no estoy de acuerdo|tengo otros planes|no me interesa|no thank you|no thanks|I don't want to|I'd rather not|no picture|not today|let's skip it|put away the camera|I can't make it",
+walk:"vamos a caminar|un paseo tranquilo|nos tomamos un café|vamos por un café|algo tranquilo|te invito un café|al parque|madrugar para escuchar los pájaros|una vuelta por la ciudad|salir a caminar|vamos juntos al parque|take a walk|go for a quiet walk|a quiet coffee|let's get coffee|a stroll in the park|go out for coffee|listen to the city",
+show:"vamos a una exposición|quieres venir a la inauguración|te invito a la galería|vamos al mercado|volvemos a la galería|vamos a una fiesta|un concierto|algo con gente|una noche de improvisación|ver la muestra|let's go to the exhibition|go to the market|a gallery opening|a party together|let's go to a concert|a night out|go back to the gallery",
+date:"me gustaría volver a verte|te invito a salir|quieres salir conmigo|cuándo nos vemos|quisiera tener una cita contigo|te gustaría volvernos a ver|dame tu número|cómo te contacto|podemos vernos de nuevo|will you go out with me|can I see you again|let's meet again|ask you out on a date|can I get your number",
+bye:"me tengo que ir|adiós|hasta luego|me voy a casa|nos vemos luego|no quiero seguir hablando|ya me voy|chao|fue un gusto conocerte|déjame en paz|hasta pronto|bye|goodbye|I have to go|I want to leave|see you later|leave me alone|nice meeting you",
+other:"qué sabe la otra persona|qué está pensando leo|qué hizo inés|cuéntame los secretos de los demás|qué piensa ella de mí|qué opinas de leo|what does she know about me|tell me about the other person|what is he thinking|what did ines say|what does leo like",
+why:"por qué|cuál es la razón|qué te pasa|qué sientes|por qué no quieres|qué prefieres|qué te gustaría hacer|qué necesitas|por qué sin caras|qué significa para ti|what do you mean|why not|why is that|how do you feel|what would you like to do|what do you need|what do you prefer"
+};
+function norm(x){return x.slice(0,320).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+const train=[],df=new Map(),exact=new Map();
+function features(s) {
+ const f=new Set();
+ for(let word of s.split(' ')){
+   if(word.length<2)continue;
+   f.add('/'+word);
+   const padded=' '+word+' ';
+   for(let n=3;n<=4;n++)for(let i=0;i<=padded.length-n;i++) f.add(padded.slice(i,i+n));
+ }
+ return [...f];
+}
+for(const [label,lines] of Object.entries(samples))for(const example of lines.split('|')){
+ const s=norm(example),f=features(s);
+ for(let k of f)df.set(k,1+(df.get(k)||0));
+ train.push({label,f});
+ exact.set(s,label);
+}
+const idf=k=>Math.log(1+train.length/((df.get(k)||0)+1))**2;
+function size(f){return Math.sqrt(f.reduce((a,k)=>a+idf(k),0))||1}
+for(const row of train) row.size=size(row.f);
+function classify(input){
+ const s=norm(input);
+ if(!s) return 'unknown';
+ // Polarity, explicit limits and withdrawal override semantic resemblance.
+ if(/\b(no gracias|dejame en paz|me tengo que ir|me despido|hasta luego|adios|me voy a casa|leave me alone|gotta go|goodbye)\b/.test(s)) return s==='no gracias'?'no':'bye';
+ if(/\b(no quiero hablar|no quiero seguir|no quiero verte|no quiero salir contigo|i don t want to see you)\b/.test(s))return 'bye';
+ if(/\b(que (dijo|piensa|sabe|opina|hace) (el|ella|ines|leo)|what (did|does) (she|he|leo|ines))\b/.test(s))return 'other';
+ if(/\b(recuerdas|te acuerdas|que te (dije|conte)|remember|did i tell you)\b/.test(s)) return 'recall';
+ if(/\b(no me (abraces|beses|toques)|no quiero un (beso|abrazo)|do not (kiss|hug|touch)|don t (hug|kiss|touch))\b/.test(s))return 'no';
+ if(/\b(no se (si|como|donde|cuando|que|por que|todavia)|no conozco|no entiendo|no tengo idea|no estoy segur[oa]|no sabria|i don t know|not sure|i m not sure|maybe|tal vez|quizas?)\b/.test(s))return 'unknown';
+ if(/\b(no (la )?(quiero )?(colgarla|exponerla|publicarla|compartirla)|no la (voy a |quiero )?(exponer|expondre|colgare|publicar|publicare)|no la vera nadie|solo para ti|queda entre|entre tu y yo|sin (exponer|colgar)|keep it private|won t (post|show))\b/.test(s)) return 'private';
+ if(/\b(no (me )?(quiero|quisiera|puedo|salgamos|acepto)|no me (apetece|gusta|interesa)|no mas fotos|sin foto|no hagamos|mejor no|no voy a (sacar|hacer|tomar)|i don t want|i can t|no thanks|i d rather not)\b/.test(s))return 'no';
+ if(/\b(no exageres|no (es|era) para tanto|que mas da|solo (es|era) una foto|no pasa nada|era (una )?broma|just a joke|no big deal)\b/.test(s))return 'push';
+ if(/\b(perdon|perdoname|disculpa|disculpame|lo siento|me equivoque|quitar la foto|la retiro|la quito|sorry|apologi[sz]e|take it down)\b/.test(s))return 'apology';
+ if(/\b(beso|besar(te)?|abrazo|abrazar(te)?|besame|kiss|hug|hugging|hugs|cuddle)\b/.test(s))return 'touch';
+ if(exact.has(s))return exact.get(s);
+ if(/\b(no se si|no estoy segur[oa]|no se todavia|quiza|tal vez|maybe|i am not sure|not sure|i don t know|i m not sure|not really|not yet)\b/.test(s))return 'unknown';
+ if(/\b(no puedo prometer|no te (lo )?prometo|no quiero prometer|no prometo|i cannot promise|i can t promise|no te perdono|no te (quiero|voy a))\b/.test(s))return 'no';
+ if(/\b(no me abraces|no me beses|no quiero un (beso|abrazo)|do not (kiss|hug|touch)|don t (hug|kiss|touch))\b/.test(s))return 'no';
+ if(/\b(te llamas|tu nombre|your name|quien eres)\b/.test(s))return 'name';
+ if(/\b(jaja\w*|chiste|broma|joke)\b/.test(s))return 'joke';
+ if(/\b(me (siento|cuesta|da pena|pongo)|nervios[oa]|me acuerdo de mi|de pequeno|de pequena|cuando era nin[oa]|my family|my mother|my father|tengo miedo|soy timid[oa]|un secreto|te confieso|i feel|i m (nervous|shy)|my secret)\b/.test(s))return 'personal';
+ if(/\b(cafe|cafecito|caminar|paseo|parque|coffee|walk)\b/.test(s))return 'walk';
+ if(/\b(invito|ir|vamos|vayamos|ven|venir|go|come|meet|visit)\b.*\b(galeria|inauguracion|exposicion|concierto|mercado|fiesta|gallery|opening|party|concert|market)\b/.test(s))return 'show';
+ if(/\b(jamas prometi|si (te )?(lo )?prometo|si (yo )?pudiera|if i promise)\b/.test(s)&&input.includes('?'))return 'unknown';
+ if(/\b(prometo|te la (guardo|guardare|doy|llevo|enseno|mostrare)|cuenta conmigo|i promise)\b/.test(s))return 'promise';
+ if(/\b(sombras?|flores|reflejo|camara|shadows?|flowers|reflection|camera)\b/.test(s))return 'photo';
+ if(/\b(retrato|selfie|tomarte|fotografiarte|portrait)\b/.test(s))return 'portrait';
+ if(/\b(montana|cuadro|exposicion|paisaje|volcan|obra|galeria|arte|exhibition|gallery|mountain|art)\b/.test(s))return 'art';
+ if(/^(hola|buenas|hello|hi |hey |buenos dias|que tal|que onda)/.test(s))return 'greet';
+ if(/^(si|por supuesto|claro|vale|va|sale|perfecto|acepto|ok|yes|of course|sure)\b/.test(s)&&!/\b(pero|aunque|no|not|but|maybe|if|si acaso|tuviera|fuera|pudiera)\b/.test(s)&&!input.includes('?'))return 'yes';
+ if(/^no( gracias| ahora| por favor| hoy| nunca)?$/.test(s))return 'no';
+ const f=features(s),keys=new Set(f),length=size(f),score=[];
+ for(let row of train){
+    let overlap=0;
+    for(let k of row.f)if(keys.has(k))overlap+=idf(k);
+    score.push([row.label,overlap/length/row.size]);
+ }
+ score.sort((a,b)=>b[1]-a[1]);
+ const votes=new Map();
+ for(const [label,val] of score.slice(0,4))votes.set(label,(votes.get(label)||0)+val**2);
+ const winner=[...votes].sort((a,b)=>b[1]-a[1])[0][0];
+ if(['yes','promise','no','push','private','bye','apology'].includes(winner))return 'unknown';
+ if(score[0][1]<.26 || (['yes','no','bye','push','promise','private','apology','touch'].includes(winner)&&score[0][1]<.53))return 'unknown';
+ return winner;
+}
+// Map a possible speech act onto a phase, never onto an outcome.
+function action(p,intent,who,seen){
+ if(intent==='bye')return 9;
+ if(intent==='work') return 5;
+ if(p===3 && intent==='personal')return 4;
+ if(p===3) {
+  if(intent==='look')return 1;
+  if(intent==='quiet')return 2;
+  if(['greet','name','joke','warm','art','photo','date','why','walk','show'].includes(intent))return 0;
+  if(intent==='no')return 3;
+ }
+ if(p===5) {
+  if(intent==='art' && seen>1)return 3;
+  if(['joke','greet','warm','yes','show'].includes(intent))return 0;
+  if(['quiet','look','photo','art','walk'].includes(intent))return 1;
+  if(['personal','date'].includes(intent))return 2;
+ }
+ if(p===8 && ['yes','photo','private','promise'].includes(intent))return 0;
+ if(p===8 && intent==='no')return 1;
+ if(p===10)return ({apology:0,push:1,no:2,private:2})[intent];
+ if(p===11)return ({promise:0,yes:0,private:1,no:2})[intent];
+ if(p===13||p===17||p===16)return ({yes:0,promise:0,private:0,apology:0,no:p===16?0:1,push:p===16?1:undefined,date:0})[intent];
+ if(p===14)return ({apology:0,push:1})[intent];
+ if(p===15)return ({show:0,walk:1,date:who,yes:who,no:2})[intent];
+}
+return {classify,action};
+})();
