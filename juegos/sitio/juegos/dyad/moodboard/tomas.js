@@ -22,4 +22,26 @@ const PLATES=[
 ['gesto','Inés en movimiento|Inés in motion','magi','ines-limite','“Espera. Te pedí que no saliera mi cara.”|“Wait. I asked you to keep my face out of it.”','En cuatro segundos cambia la intención de la mirada. El clip del museo marca un ritmo para observar. La situación y el personaje son distintos.|The gaze shifts over four seconds. The museum clip gives us a rhythm to study. It shows a different person in a different situation.','Inés mueve la mano al reaccionar. Durante 30 de 78 cuadros el cambio de la imagen fue mínimo. Falta conectar la mano con la expresión y el paso atrás.|Inés raises her hand. Across 30 of 78 frames the image barely changes. The hand, face and step back need to work together.','Sin oír la frase, ¿leerías un saludo o una petición de parar?|With the line muted, do you see a wave or a request to stop?'],
 ['pausa','Leo en movimiento|Leo in motion','magi','leo-limite','Que se note el cambio de distancia.|Let us feel the distance change.','La referencia cambia de expresión sin perder la mirada. Queremos esa sutileza en el momento en que Leo decide retirarse.|The expression changes without losing eye contact. We want that subtlety when Leo decides to pull back.','Bloodshot detectó muy poco cambio en 70 de 78 cuadros de Leo. El diálogo se escucha. El gesto casi se pierde.|Bloodshot found very little change across 70 of Leo’s 78 frames. We can hear the line. We can barely see the gesture.','¿En qué segundo sabrías que hay que bajar la cámara?|At what second would you know to put the camera down?']
 ];
-const RETAKES={};
+const RETAKES={
+  "patio": [
+    [
+      "patio-02.jpg",
+      "En la misma partida pusimos a Inés cerca de la entrada. Ahora los otros invitados se voltean hacia sus amigos. Cambiamos el encuadre. Las manos siguen rígidas.|In the same playthrough we moved Inés closer to the door. The others turn toward their friends. We changed the framing. Their hands are still stiff.",
+      "¿Quién te vio llegar?|Who noticed you first?"
+    ]
+  ],
+  "ines": [
+    [
+      "ines-02.jpg",
+      "Los ojos se mueven primero. La mejilla y la comisura ya no suben juntas. El pelo todavía parece tallado y el cuello pierde volumen al girar.|The eyes move first. The cheek and the corner of the mouth now move separately. The hair still looks carved and the neck loses volume as she turns.",
+      "¿Te vio antes de sonreír?|Did she see you before she smiled?"
+    ]
+  ],
+  "gesto": [
+    [
+      "ines-limite-02.jpg",
+      "La misma frase, el mismo encuadre. Inés levanta la mano, se echa hacia atrás y aparta la mirada. El movimiento de los dedos todavía es escaso.|Same line, same framing. Inés raises her hand, draws back and looks away. Her fingers still barely move.",
+      "¿Cuándo bajarías la cámara?|When would you lower the camera?"
+    ]
+  ]
+};
