@@ -17,7 +17,7 @@ const paths={
 };
 const icon=x=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[x]+'"/></svg>';
 function ico(id,pic,label){const el=by(id);el.innerHTML=icon(pic);el.setAttribute('aria-label',label);el.title=label}
-let engine,state=0,log=[],night=0,turn=0,side='',pending=false,run=0,storage=true,sound=false,firstGesture=false,spoken=false,subject=0,lastFocus,prevScene='',savedChoice=null,lastMove=0;
+let engine,state=0,log=[],night=0,turn=0,side='',pending=false,run=0,storage=true,sound=true,spoken=false,subject=0,lastFocus,prevScene='',savedChoice=null,lastMove=0;
 const initial=()=>night*33554432;
 function facts(){
  const who=(state>>6)&1,part=n=>(state>>n)&3;
@@ -64,9 +64,9 @@ function enableAudio(){
     for(let i=0;i<array.length;i++)array[i]=Math.random()*2-1;
     wind=audio.createBufferSource();wind.buffer=b;wind.loop=true;
     const filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=350;
-    const g=audio.createGain();g.gain.value=.16;wind.connect(filter).connect(g).connect(bus);wind.start();
+    const g=audio.createGain();g.gain.value=.06;wind.connect(filter).connect(g).connect(bus);wind.start();
   }
-  bus.gain.value=1;audio.resume().catch(()=>{});
+  bus.gain.value=pending?0:1;audio.resume().catch(()=>{});
  }catch{audio=null}
 }
 function cue(kind){
@@ -79,29 +79,94 @@ function cue(kind){
    n.connect(f).connect(g).connect(bus);n.start(now+dt,.2,duration);
  }
 }
-function speak(line){
- if(!sound||!line||!window.speechSynthesis||!document.hasFocus()||document.hidden||by('sheet').open||voice.busy())return;
- const available=speechSynthesis.getVoices().filter(v=>v.localService&&v.lang.toLowerCase().startsWith(lang));
- if(!available.length)return;
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(line),k=facts().who;
- u.voice=available[k%available.length];u.lang=u.voice.lang;u.pitch=k?.9:1;u.rate=.99;
- speechSynthesis.speak(u)
+// A whole scene reel is fetched for a guest, never a URL derived from
+// input, intent or response. WebAudio starts at a user gesture (also iOS).
+let scoreVoice=null, voiceEpoch=0, currentPerformance=null, feedbackTimer, explicitlyMuted=false;
+const reels=new Map();
+function ensureReel(who){
+ if(!audio||!sound)return;
+ if(!reels.has(who)){
+  const job=(async()=>{
+   const url=who?'./cast/leo.mp3':'./cast/ines.mp3';
+   const res=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!res.ok)throw Error('missing reel');
+   const decoded=await audio.decodeAudioData(await res.arrayBuffer());
+   const spans=actorSpans[who];
+   if(!spans||decoded.duration<spans.at(-1)[1]-.12)throw Error('bad reel');
+   return decoded;
+  })();
+  reels.set(who,job);
+  job.catch(()=>{if(reels.get(who)===job)reels.delete(who)});
+ }
+ return reels.get(who)
+}
+function indicate(status){
+ const e=by('hear');
+ e.hidden=!currentPerformance;
+ if(!currentPerformance)return;
+ const playing=status==='playing',preparing=status==='loading';
+ const label=playing?T('Detener voz','Stop voice'):preparing?T('Cargando voz…','Loading voice…'):status==='fail'?T('Reintentar audio','Retry audio'):sound?T('Escuchar','Listen · ES'):T('Activar voz','Hear voice · ES');
+ e.innerHTML=icon(playing?'pause':'sound')+'<span>'+label+'</span>';
+ e.setAttribute('aria-label',label);e.dataset.playing=playing?'1':'0';
+ e.disabled=!!pending;e.title=T('Voz del personaje','Spanish voice · English subtitles');
+}
+function quietCast(){
+ ++voiceEpoch;clearTimeout(feedbackTimer);
+ if(scoreVoice){
+  scoreVoice.onended=null;
+  try{scoreVoice.stop()}catch{}
+  scoreVoice.disconnect();scoreVoice=null;
+ }
+ window.speechSynthesis?.cancel();indicate('idle')
+}
+function gestureAudio(){
+ if(!explicitlyMuted){sound=true;soundButton();enableAudio()}
+}
+async function speak(){
+ quietCast();
+ if(!currentPerformance||!sound||pending||document.hidden||by('sheet').open)return;
+ const {who,id}=currentPerformance, epoch=voiceEpoch;
+ const fresh=()=>voiceEpoch===epoch&&sound&&!pending&&!document.hidden&&!by('sheet').open;
+ indicate('loading');
+ try{
+  if(!audio)throw Error('no audio');
+  const pair=actorSpans[who][id];
+  const decoded=await ensureReel(who);
+  if(!fresh())return;
+  if(audio.state!=='running'){
+   const resume=audio.resume().catch(()=>{});
+   await Promise.race([resume,new Promise(r=>setTimeout(r,450))]);
+  }
+  if(!fresh())return;
+  if(audio.state!=='running'||!pair)throw Error('tap required');
+  const src=audio.createBufferSource();src.buffer=decoded;src.connect(bus);
+  scoreVoice=src;src.onended=()=>{src.disconnect();if(epoch===voiceEpoch){scoreVoice=null;indicate('idle')}};
+  src.start(0,pair[0],pair[1]-pair[0]);indicate('playing')
+ }catch{
+   if(!fresh())return;
+   indicate('fail');
+   toast(T('Toca Reintentar audio. Puedes seguir con subtítulos.','Tap Retry audio. You can still use subtitles.'));
+ }
 }
 function soundButton(){ico('sound',sound?'sound':'mute',sound?T('Silenciar','Mute'):T('Activar sonido','Enable sound'));by('sound').setAttribute('aria-pressed',String(sound))}
 function toggleSound(){
- sound=!sound;soundButton();
- if(!sound){window.speechSynthesis?.cancel();if(audio)audio.suspend();return}
- enableAudio();cue('paper');
- if(!window.speechSynthesis?.getVoices().some(v=>v.localService&&v.lang.toLowerCase().startsWith(lang)))toast(T('Ambiente activo. No hay voz local para este idioma.','Ambience on. No local voice for this language.'));
- else speak(by('heading').textContent);
+ sound=!sound;explicitlyMuted=!sound;soundButton();
+ if(!sound){quietCast();if(audio)audio.suspend().catch(()=>{});return}
+ enableAudio();if(currentPerformance)speak();else cue('paper')
 }
+by('hear').onclick=()=>{
+ if(pending)return;
+ if(scoreVoice){quietCast();return}
+ explicitlyMuted=false;gestureAudio();speak()
+};
 function stopSpeech(){
- run++;pending=false;spoken=false;pressed=talking=false;by('words').readOnly=false;native.cancel();voice.cancel();window.speechSynthesis?.cancel();by('words').value='';by('caption').textContent='';by('talk').classList.remove('listening');by('send').disabled=false;
+ unschedule();clearTimeout(micTimer);run++;pending=false;spoken=false;pressed=talking=waitingPermission=false;downAt=0;preCapture='';quietCast();by('words').readOnly=false;native.cancel();voice.cancel();window.speechSynthesis?.cancel();by('words').value='';by('caption').textContent='';by('talk').classList.remove('listening');
+ by('recover').hidden=true;by('send').disabled=true;by('talk').classList.remove('draft');micLabel();
  if(bus)bus.gain.value=1;
 }
 function go(action){
  if(!engine||by('sheet').open||pending)return;
+ gestureAudio();
  const prev=facts();
  const next=engine.step(state,action);
  if(next===state)return;
@@ -114,7 +179,8 @@ function go(action){
  render();
 }
 function showDialog(html){
- stopSpeech();lastFocus=document.activeElement;by('inside').innerHTML=html;
+ const unsent=pending?preCapture:input.value;
+ stopSpeech();input.value=unsent;if(!by('talk').hidden)draft(true);lastFocus=document.activeElement;by('inside').innerHTML=html;
  const d=by('sheet');if(!d.open)d.showModal();d.scrollTop=0;by('close').focus({preventScroll:true})
 }
 function closeDialog(){by('sheet').close();lastFocus?.focus?.({preventScroll:true})}
@@ -144,8 +210,9 @@ function getNotebook(){
  return '<small>'+T('Cuaderno de campo','Field notes')+'</small><h2>'+T('Mi libreta','My notebook')+'</h2><p>'+T('Quiero construir un vínculo duradero. Hoy me basta descubrir si queremos volver a vernos.','I want to build a lasting bond. Tonight I want to find out whether we’d like to meet again.')+'</p><h3>'+T('Lo que observé','What I noticed')+'</h3><ul>'+records.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+(!records.length?'<p>'+T('Todavía no he hablado con nadie.','I haven’t met anyone yet.')+'</p>':'')+'<h3>'+T('Lo que Vera imagina','Vera’s guess')+'</h3><p>'+advisor+'</p><p class="faint">'+(storage?T('Partida guardada aquí. Se conservan decisiones, nunca tu voz ni tus frases.','Saved here. Only choices are kept, never your audio or your words.'):T('Esta partida dura hasta que cierres la pestaña.','This session will last until the tab closes.'))+'</p>';
 }
 function settings(){
- showDialog('<small>Dyad · Moki Studio</small><h2>'+T('La última foto','The last frame')+'</h2><p>'+T('Galería en primera persona. Toca una persona o una obra. Habla o escribe con tus palabras. Tus acciones también hablan.','A first-person gallery. Tap a person or an artwork. Speak or type in your own words. Your actions count too.')+'</p><div class="opts"><button id="lang">'+T('Play in English','Jugar en español')+'</button><button id="notebook">'+T('Mi libreta','My notebook')+'</button><button id="again">'+T('Empezar otra noche','Start another night')+'</button><a href="../?lang='+lang+'">'+T('Conocer Dyad','Discover Dyad')+'</a><a href="/juegos/portal/'+(lang==='en'?'en/':'')+'#juegos">'+T('Salir a Moki Studio','Back to Moki Studio')+'</a></div><p class="faint">'+T('Experimento en desarrollo · 0.2. Personajes ficticios. Un clasificador local interpreta intenciones y activa diálogos escritos. Blood resuelve los recuerdos y las decisiones. La lectura en voz alta depende de las voces locales.','Work in progress · 0.2. Fictional characters. An on-device classifier selects authored responses. Blood resolves memories and decisions. Read-aloud requires device voices.')+'</p><p class="faint">Basado en una idea y diseño de Mihai Pohonțu, en colaboración con Moki Studio.</p>');
- by('lang').onclick=()=>{closeDialog();lang=lang==='es'?'en':'es';side='';voice.unload();native.unload();save();try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}render(false)};
+ showDialog('<small>Dyad · Moki Studio</small><h2>'+T('La última foto','The last frame')+'</h2><p>'+T('Galería en primera persona. Toca una persona o una obra. Habla o escribe con tus palabras. Tus acciones también hablan.','A first-person gallery. Tap a person or an artwork. Speak or type in your own words. Your actions count too.')+'</p><div class="opts"><button id="lang">'+T('Play in English','Jugar en español')+'</button><button id="notebook">'+T('Mi libreta','My notebook')+'</button><button id="configureVoice">'+T('Ajustes de voz','Voice settings')+'</button><button id="again">'+T('Empezar otra noche','Start another night')+'</button><a href="../?lang='+lang+'">'+T('Conocer Dyad','Discover Dyad')+'</a><a href="/juegos/portal/'+(lang==='en'?'en/':'')+'#juegos">'+T('Salir a Moki Studio','Back to Moki Studio')+'</a></div><p class="faint">'+T('Experimento en desarrollo · 0.2.1. Inés y Leo tienen voces sintéticas en español. Un clasificador local interpreta tus frases. Blood decide las respuestas del guion, los recuerdos y las consecuencias. La conversación es limitada.','Work in progress · 0.2.1. Spanish synthetic voices with English subtitles. Your words are interpreted on this device. Blood selects scripted replies and resolves memories and choices. Conversation is limited.')+'</p><p class="faint">Basado en una idea y diseño de Mihai Pohonțu, en colaboración con Moki Studio.</p>');
+ by('lang').onclick=()=>{closeDialog();lang=lang==='es'?'en':'es';if(!ASR().ready(voiceLang))voiceLang=lang;save();try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}render(false)};
+ by('configureVoice').onclick=()=>{if(by('talk').hidden){toast(T('Elige a alguien antes de preparar el micrófono.','Choose a guest first.'));closeDialog();return}offerMic()};
  by('notebook').onclick=()=>showDialog(getNotebook());
  by('again').onclick=()=>{
   showDialog('<h2>'+T('¿Otra noche?','Another night?')+'</h2><p>'+T('Se sustituirá la partida guardada en este dispositivo.','The saved game on this device will be replaced.')+'</p><button id="confirm">'+T('Empezar de nuevo','Start again')+'</button>');
@@ -174,80 +241,191 @@ const native=(()=>{
     r.onresult=e=>{if(rec!==r)return;out=Array.from(e.results).map(t=>t[0].transcript).join(' ');events.partial(out)};
     r.onerror=e=>{if(rec===r){cancel();events.error(e.error)}};
     r.onend=()=>{if(rec===r){rec=null;clearTimeout(time);events.done(out)}};
-    r.start();time=setTimeout(()=>{if(rec===r)r.stop()},15000)
+    r.start();time=setTimeout(()=>{if(rec===r){try{r.stop()}catch{cancel();events.error('timeout')}}},15000)
   }catch(e){cancel();events.error(e.name)}
  }
  return {start,cancel,ready:l=>loaded.startsWith(l),available:()=>!!api(),unload(){cancel();loaded=''},prepare,stop(){try{rec?.stop()}catch{cancel()}}};
 })();
-const ASR=()=>PACK[lang]?voice:native;
+// The speech language is independent from the UI and from the cast.
+let voiceLang=lang, quick=false, timerAuto, draftSeq=0, downAt=0, waitingPermission=false, heldKey=false;
+const ASR=()=>PACK[voiceLang]?voice:native;
+function unschedule(){
+ ++draftSeq;clearTimeout(timerAuto);
+ by('correct').hidden=true;
+}
+function caption(t){by('caption').textContent=t}
+function sizeWords(){
+ input.style.height='auto';
+ input.style.height=Math.min(114,Math.max(42,input.scrollHeight))+'px';
+}
+function draft(edit=false){
+ sizeWords();
+ unschedule();
+ const valid=!!input.value.trim();
+ by('send').disabled=pending||!valid;
+ by('talk').classList.toggle('draft',valid);
+ by('recover').hidden=true;
+ if(edit)spoken=false;
+ if(valid)caption(T('Revisa tu frase y toca Enviar.','Check your words, then tap Send.'));
+ else caption(ASR().ready(voiceLang)?T('Dictado en '+(voiceLang==='es'?'español':'inglés')+'. Toca para hablar y para terminar.',(voiceLang==='es'?'Spanish':'English')+' mic. Tap to speak, then tap to stop.'):T('Habla con el micrófono o escribe y toca Enviar.','Use the mic or type and tap Send.'));
+}
+function afterDictation(t,original){
+ draft();
+ if(!t){caption(T('No oí una frase. Toca el micrófono para repetir.','No words heard. Tap the mic to try again.'));return}
+ if(!quick||original||!spoken)return;
+ // A deliberate review gate for uncertain or high-consequence phrases.
+ const category=conversation.classify(input.value);
+ if(!['hearing','inaudible','how','greet','name','news','help','people','more'].includes(category)||facts().p!==3){
+   caption(T('Confirma lo que entendí. Puedes corregirlo antes de enviar.','Check what I heard. You can edit before sending.'));
+   return
+ }
+ const mark=draftSeq,rev=turn,phrase=input.value;
+ by('correct').hidden=false;
+ let left=3;
+ const tick=()=>{
+  if(mark!==draftSeq||turn!==rev||phrase!==input.value||pending||document.hidden||by('sheet').open)return;
+  if(left===0){unschedule();talk(phrase);return}
+  caption(T('Envío en '+left+' s.','Sending in '+left+' s.'));
+  --left;timerAuto=setTimeout(tick,1000)
+ };
+ tick()
+}
 function micLabel(){
- const ready=ASR().ready(lang),el=by('mic');
- const label=ready?T('Mantén para hablar','Hold to speak'):T('Hablar','Speak');
- el.classList.toggle('ready',ready);el.innerHTML=icon('mic')+'<span>'+label+'</span>';el.title=label;el.setAttribute('aria-label',label);
+ const ready=ASR().ready(voiceLang),el=by('mic');
+ const label=talking?T('Terminar','Finish'):pending?T('Espera','Wait'):T('Hablar','Speak');
+ el.classList.toggle('ready',ready);el.innerHTML=icon(talking?'pause':'mic')+'<span>'+label+(ready?' · '+voiceLang.toUpperCase():'')+'</span>';
+ el.title=label;el.setAttribute('aria-label',label+(ready?' · '+voiceLang.toUpperCase():''));el.setAttribute('aria-pressed',String(talking))
+}
+function voiceProblem(code){
+ if(['NotAllowedError','SecurityError','not-allowed','service-not-allowed','denied'].includes(code))
+   return T('Micrófono bloqueado. Revisa el permiso del sitio y el del sistema. Puedes escribir.','Mic blocked. Check both site and system permissions. You can still type.');
+ if(['NotFoundError','DevicesNotFoundError','audio-capture'].includes(code))
+   return T('No se detectó micrófono. Revisa la entrada de audio.','No microphone found. Check your audio input.');
+ if(['NotReadableError','AbortError','TrackStartError'].includes(code))
+   return T('No pude leer el micrófono. Revisa si otra app lo está usando.','Microphone unavailable. Check whether another app is using it.');
+ if(code==='no-speech')return T('No oí ninguna frase. Toca para intentarlo otra vez.','No words heard. Tap to try again.');
+ if(code==='timeout')return T('El reconocimiento tardó demasiado. Prueba una frase más corta.','Recognition timed out. Try a shorter phrase.');
+ if(voiceLang==='en')return T('Falló el reconocimiento local en inglés. Puedes usar el micrófono en español.','On-device English recognition failed. Try Spanish voice or type in English.');
+ return T('Falló el dictado local. Puedes reintentarlo o escribir.','On-device dictation failed. Try again or type.')
+}
+function showRecovery(code){
+ caption(voiceProblem(code));by('recover').hidden=false;
+ by('recover').textContent=T('Opciones de voz','Voice options');
 }
 function offerMic(){
- const pack=PACK[lang];
- const can=pack?window.isSecureContext&&navigator.mediaDevices?.getUserMedia:native.available();
- const why=can?(pack?T('Descarga opcional de unos 46 MB para este idioma. Se procesa aquí. Solo se enciende el micrófono mientras pulsas. Puedes editar la transcripción antes de enviarla.','Optional download of about 46 MB for this language. Speech stays on this device. Hold to speak, then edit your transcript before sending.'):T('Se usará el reconocimiento local del navegador. Puede pedir descargar el idioma. Tu audio no se envía a un servidor.','Use on-device browser recognition. Your browser may offer a language download. Audio is not sent to a server.')):T('Este navegador no admite reconocimiento local. Escribe lo que dirías o usa un gesto.','This browser lacks on-device recognition. Type what you would say or use a gesture.');
- showDialog('<small>'+T('Voz en este dispositivo','On-device speech')+'</small><h2>'+T('¿Hablamos?','Shall we talk?')+'</h2><p id="progress" role="status">'+why+'</p><div class="opts">'+(can?'<button id="enable">'+T('Preparar voz local','Prepare local speech')+'</button>':'')+'<button id="type">'+T('Prefiero escribir','I’ll type')+'</button></div>');
- by('type').onclick=()=>{closeDialog();by('words').focus()};
- if(!can)return;
- by('enable').onclick=async()=>{
-  const job=++run,target=by('progress'),mode=ASR(),chosen=lang;by('enable').disabled=true;
-  target.textContent=T('Preparando…','Preparing…');
+ const canES=!!(window.isSecureContext&&navigator.mediaDevices?.getUserMedia&&window.WebAssembly&&window.Worker);
+ const canEN=native.available();
+ const fallback=canES?'':T('Este navegador no ofrece el micrófono local en español. ','This browser does not offer a local Spanish mic. ');
+ const intro=T('Inés y Leo hablan en español. Tu voz se procesa aquí, sin subirla ni guardarla. Revisa lo que se entendió y toca Enviar para que te respondan.','Inés and Leo speak Spanish with English subtitles. Your voice stays on your device and isn’t saved. Review your words and tap Send for a reply.');
+ const detail=T('El dictado en español descarga unos 46 MB. Toca para empezar y para terminar, o mantén pulsado. Límite de 15 segundos.','Spanish dictation uses a 46 MB download. Tap to start and stop, or hold to talk. Limit of 15 seconds.');
+ const en=canEN?T('El inglés usa el reconocimiento local del navegador.','English uses your browser’s on-device language pack.'):T('No se detectó dictado local en inglés.','On-device English dictation is unavailable here.');
+ const choice='<div class="opts">'+(canES?'<button id="enable">'+T('Preparar español','Use Spanish mic')+'</button>':'')+(canEN?'<button id="english">'+T('Probar inglés local','Try on-device English')+'</button>':'')+'<button id="type">'+T('Escribir sin micrófono','Type instead')+'</button></div>';
+ const prompt='<label class="fast"><input id="quick" type="checkbox" '+(quick?'checked':'')+'><span>'+T('Enviar saludos y preguntas sencillas del primer encuentro tras 3 s. Puedo corregirlos.','Send simple greetings and questions after 3 seconds during introductions. I can edit them.')+'</span></label>';
+ showDialog('<small>'+T('Voz en este dispositivo','On-device voice')+'</small><h2>'+T('¿Hablamos?','Shall we talk?')+'</h2><p>'+intro+'</p><p id="progress" role="status">'+(canES?detail+' ':fallback)+en+'</p>'+((canES||canEN)?prompt:'')+choice);
+ by('type').onclick=()=>{if(voice.busy())voice.cancel();quick=false;closeDialog();draft();input.focus()};
+ const set=async selected=>{
+  const job=++run,target=by('progress'),mode=selected==='es'?voice:native;
+  const fast=by('quick').checked;
+  const buttons=[by('english'),by('enable')].filter(Boolean);
+  buttons.forEach(x=>x.disabled=true);by('quick').disabled=true;
+  target.textContent=T('Preparando el dictado…','Preparing dictation…');
   try{
-   await mode.prepare(lang,x=>{if(job===run)target.textContent=T('Preparando voz local · ','Preparing local speech · ')+x+'%'});
-   if(job!==run||lang!==chosen||!by('sheet').open){if(lang===chosen)micLabel();return}
-   closeDialog();micLabel();by('mic').focus({preventScroll:true});toast(T('Mantén pulsado el micrófono para hablar.','Hold the microphone to speak.'));
-  }catch{
-   if(job===run)target.textContent=T('No se pudo preparar la voz local. Continúa por escrito, sin enviar tu audio.','Local recognition unavailable. Type instead. No audio was sent.');
+   await mode.prepare(selected,x=>{
+    if(job!==run)return;
+    target.textContent=x==='retry'?T('Hubo una interrupción. Volviendo a intentar…','Interrupted. Trying again…'):x==='decode'?T('Descarga verificada. Iniciando el dictado aquí…','Download verified. Starting on-device dictation…'):T('Preparando dictado · ','Preparing dictation · ')+x+'%';
+   });
+   if(job!==run||!by('sheet').open)return;
+   if(!mode.ready(selected))throw Error('not ready');
+   voiceLang=selected;quick=fast;
+   closeDialog();micLabel();draft();by('mic').focus({preventScroll:true});
+  }catch(error){
+   if(job!==run)return;
+   const msg=error?.message;
+   if(selected!=='es')target.textContent=T('Tu navegador no pudo iniciar el inglés. Prueba el español o escribe.','Your browser could not start English dictation. Try the Spanish mic or type.');
+   else {
+    if(msg==='busy')target.textContent=T('El dictado se está cerrando. Espera un momento y reintenta.','Dictation is closing. Try again in a moment.');
+    else if(['init failed','init error','load timeout'].includes(msg))target.textContent=T('El idioma está listo, pero falló el inicio del dictado. Reintenta o escribe.','The pack is ready but dictation could not start. Retry or type.');
+    else if(msg==='model incomplete')target.textContent=T('La descarga no pasó la verificación. Vuelve a descargar o escribe.','Download verification failed. Try downloading again or type.');
+    else target.textContent=T('No se pudo preparar el idioma. Revisa la conexión y reintenta o escribe.','The language pack did not load. Check your connection and retry, or type.');
+    if(by('enable'))by('enable').textContent=T('Reintentar español','Retry Spanish mic');
+   }
+  }finally{
+   buttons.forEach(x=>x.disabled=false);
+   if(by('quick'))by('quick').disabled=false;
   }
- }
-}
-let talking=false,pressed=false,micTimer;
-function press(){
- if(pending||pressed||!ASR().ready(lang)||by('sheet').open)return;
- const token=++run,el=by('words'),original=el.value.trim(),tag=turn;
- const fresh=()=>token===run&&tag===turn;
- const status=t=>by('caption').textContent=t;
- const release=()=>{
-  clearTimeout(micTimer);pressed=talking=pending=false;by('talk').classList.remove('listening');
-  by('send').disabled=false;el.readOnly=false;if(bus)bus.gain.value=1;
  };
- pressed=true;pending=true;el.readOnly=true;by('send').disabled=true;
+ if(canES)by('enable').onclick=()=>set('es');
+ if(canEN)by('english').onclick=()=>set('en')
+}
+let talking=false,pressed=false,micTimer,preCapture='';
+function cancelMic(){
+ const original=preCapture;
+ stopSpeech();input.value=original;draft(true);
+ caption(T('Dictado cancelado. Toca para volver a hablar.','Dictation cancelled. Tap to speak again.'));
+}
+function press(){
+ if(pending||pressed||!ASR().ready(voiceLang)||by('sheet').open)return;
+ unschedule();quietCast();
+ const token=++run,original=input.value.trim(),tag=turn;preCapture=original;
+ const fresh=()=>token===run&&tag===turn;
+ const release=()=>{
+  preCapture='';clearTimeout(micTimer);pressed=talking=pending=waitingPermission=false;by('talk').classList.remove('listening');
+  input.readOnly=false;if(bus)bus.gain.value=1;micLabel();indicate('idle');
+ };
+ pressed=true;pending=true;waitingPermission=true;input.readOnly=true;by('send').disabled=true;by('hear').disabled=true;
+ by('recover').hidden=true;
  if(bus)bus.gain.value=0;
- window.speechSynthesis?.cancel();
- status(T('Esperando permiso del micrófono…','Waiting for microphone permission…'));
+ micLabel();caption(T('Permite el micrófono para empezar.','Allow the microphone to start.'));
+ micTimer=setTimeout(()=>{if(fresh()){ASR().cancel();release();input.value=original;draft();showRecovery('timeout');run++}},28000);
  ASR().start({
-  start(){if(!fresh())return;talking=true;by('talk').classList.add('listening');status(T('Escuchando · Suelta para revisar','Listening · Release to review'))},
-  partial(t){if(fresh())el.value=(original+' '+t).trim().slice(0,260)},
-  wait(){if(fresh())status(T('Transcribiendo…','Transcribing…'))},
-  done(t){if(!fresh())return;release();el.value=(original+' '+t).trim().slice(0,260);spoken=true;status(t?T('Revisa o corrige, luego envía.','Review or edit, then send.'):T('No oí una frase. Inténtalo de nuevo o escribe.','No phrase detected. Try again or type.'));},
-  error(){if(!fresh())return;release();el.value=original;status(T('No se abrió el micrófono. Puedes escribir.','Could not use the microphone. You can type.'))}
+  start(){if(!fresh())return;waitingPermission=false;talking=true;micLabel();by('talk').classList.add('listening');caption(T('Escuchando… Suelta o toca Terminar.','Listening… Release or tap Finish.'))},
+  partial(t){if(fresh()){input.value=(original+' '+t).trim().slice(0,260);sizeWords()}},
+  wait(){if(fresh()){talking=false;micLabel();caption(T('Transcribiendo…','Transcribing…'))}},
+  done(t){if(!fresh())return;release();input.value=(original+' '+t).trim().slice(0,260);spoken=!!t;afterDictation(t,original);run++},
+  error(code){if(!fresh())return;release();input.value=original;draft();showRecovery(code);run++}
  });
 }
 function releaseMic(){
- if(!pressed)return;
- pressed=false;
- if(!talking){const prior=by('words').value;stopSpeech();by('words').value=prior;by('caption').textContent=T('Cuando tengas permiso, mantén pulsado para hablar.','After granting permission, hold to speak.');return}
- ASR().stop()
+ if(!pressed||!talking)return;
+ pressed=false;talking=false;micLabel();ASR().stop()
 }
 const input=by('words'),mic=by('mic');
-mic.onpointerdown=e=>{if(e.button!==0||!ASR().ready(lang))return;mic.setPointerCapture(e.pointerId);press()};
-mic.onpointerup=releaseMic;
-mic.onpointercancel=()=>{if(pressed)stopSpeech()};
+function micDown(){
+ if(talking){releaseMic();downAt=0;return}
+ if(pending)return;
+ downAt=performance.now();press()
+}
+function micUp(){
+ if(!downAt)return;
+ const held=performance.now()-downAt;
+ downAt=0;
+ if(held>390&&talking)releaseMic();
+ else if(held>390&&waitingPermission){cancelMic();caption(T('Vuelve a tocar para hablar cuando tengas permiso.','Tap again to speak after granting access.'))}
+}
+mic.onpointerdown=e=>{if(e.button!==0||!ASR().ready(voiceLang))return;mic.setPointerCapture(e.pointerId);micDown()};
+mic.onpointerup=micUp;
+mic.onpointercancel=()=>{if(pressed)cancelMic()};
 mic.oncontextmenu=e=>e.preventDefault();
-mic.onkeydown=e=>{if(ASR().ready(lang)&&[' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)press()}};
-mic.onkeyup=e=>{if([' ','Enter'].includes(e.key))releaseMic()};
-mic.onclick=e=>{if(!ASR().ready(lang))offerMic();else if(!e.detail&&!pending&&!spoken)toast(T('Mantén pulsado mientras hablas.','Keep holding while you speak.'))};
+mic.onkeydown=e=>{if(ASR().ready(voiceLang)&&[' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat){heldKey=true;micDown()}}};
+mic.onkeyup=e=>{if([' ','Enter'].includes(e.key)&&heldKey){e.preventDefault();heldKey=false;micUp()}};
+mic.onclick=e=>{
+ if(!ASR().ready(voiceLang)){offerMic();return}
+ if(!e.detail&&!heldKey&&!e.pointerType&&e.isTrusted){if(talking)releaseMic();else if(!pending)press()}
+};
+by('recover').onclick=offerMic;
+by('correct').onclick=()=>{draft(true);input.focus();input.select()};
+input.addEventListener('input',()=>{if(!pending)draft(true)});
+input.addEventListener('focus',()=>{if(!pending&&input.value)draft(true)});
 function talk(message){
  if(pending||!message.trim()||by('talk').hidden||by('sheet').open)return;
- const f=facts(),intent=conversation.classify(message),act=conversation.action(f.p,intent,f.who,f.seen);
+ const intent=conversation.classify(message),act=engine.listen(state,conversation.id(intent));
+ gestureAudio();
  input.blur();stopSpeech();
+ if(intent==='inaudible'&&explicitlyMuted)toast(T('El altavoz está apagado. Toca Activar voz.','Sound is off. Tap Hear voice.'));
  if(act===4||act===5){
    const changed=engine.step(state,act);
    if(changed!==state){state=changed;log.push(act);save()}
- }else if(Number.isInteger(act)&&engine.step(state,act)!==state){go(act);return}
+ }else if(act>=0&&engine.step(state,act)!==state){go(act);return}
  side=intent;
  cue('click');render();
 }
@@ -260,7 +438,7 @@ function buttons(s){
     if(id==='again'){restart();return}
     if(id==='rewind'){rewind();return}
     if(id==='reflect'){showDialog(getNotebook());return}
-    if(id==='return'){side='';render();return}
+    if(id==='return'){stopSpeech();side='';gestureAudio();render();return}
     if(id==='assist'){helpToSpeak();return}
     go(id)
    };el.append(btn)
@@ -281,7 +459,7 @@ function helpToSpeak(){
  };
  const rows=cues[p]||[];
  showDialog('<small>'+T('Ayuda para expresarte','Expression assistance')+'</small><h2>'+T('A tu manera','In your own words')+'</h2><p>'+T('Elige un borrador y cámbialo antes de enviarlo. También puedes preguntar por su trabajo o despedirte.','Pick a draft, then edit before sending. You can also ask about their work or say goodbye.')+'</p><div class="opts">'+rows.map(([es,en],j)=>'<button data-draft="'+j+'">'+T(es,en)+'</button>').join('')+'</div>');
- all('[data-draft]').forEach((b,i)=>b.onclick=()=>{closeDialog();input.value=T(...rows[i]);input.focus()})
+ all('[data-draft]').forEach((b,i)=>b.onclick=()=>{closeDialog();input.value=T(...rows[i]);draft(true);input.focus()})
 }
 function frame(){
  const width=W.clientWidth,height=W.clientHeight;
@@ -321,14 +499,18 @@ function finder(){
  by('pocket').onclick=()=>go(3)
 }
 function render(narrate=true){
- turn++;const f=facts(),s=scriptFor(f,T),p=f.p;
+ unschedule();quietCast();turn++;const f=facts(),s=scriptFor(f,T),p=f.p;
+ const id=engine.line(state,side?conversation.id(side):-1);
+ currentPerformance=id<0?null:{who:f.who,id};
+ if(currentPerformance)s.say=T(...castText[f.who][id]);
+ indicate('idle');
  const replay=prevScene===s.scene;prevScene=s.scene;
  const name=f.who?'Leo':'Inés',lens=p===9;
  document.documentElement.lang=lang==='es'?'es-MX':'en';document.title='Dyad · '+T('La última foto','The last frame');
  W.dataset.scene=s.scene;W.dataset.phase=p;
  W.dataset.person=String(f.who);
  W.classList.toggle('noPrint',!f.photo);W.classList.toggle('aside',!!side);
- by('lab').textContent=T('Experimento en desarrollo','Work in progress')+'   ·   v0.2';
+ by('lab').textContent=T('Experimento en desarrollo','Work in progress')+'   ·   v0.2.1';
  by('where').textContent=s.at;
  by('brand').title=T('Acerca de Dyad','About Dyad');
  ico('journal','book',T('Mi libreta','My notebook'));ico('menu','menu',T('Menú y ajustes','Menu and settings'));soundButton();
@@ -348,10 +530,10 @@ function render(narrate=true){
  if(p===0){frame();spots()}else by('spots').replaceChildren();
  if(lens){finder();return}
  if(side){
-  s.by=name;s.title='';s.say=replyFor(f,side,T);s.line='';
+  s.by=name;s.title='';s.line='';
   if(p!==3)s.actions.unshift(['return','back',T('Retomar el hilo','Back to the question')]);
  }
- by('kicker').textContent=s.by;
+ by('speaker').textContent=s.by;
  by('heading').textContent=s.title||(s.say?'«'+s.say+'»':s.line);
  by('heading').className=s.title?'title':'sentence';
  by('bodyline').textContent=s.title&&s.say?'«'+s.say+'»':(s.say||s.title?s.line:'');
@@ -361,14 +543,14 @@ function render(narrate=true){
  by('talk').hidden=!s.speak;
  if(s.speak){
   micLabel();
-  input.placeholder=s.hint;input.setAttribute('aria-label',T('Escribir una respuesta libre','Type a free response'));ico('send','skip',T('Enviar','Send'));
+  input.placeholder=s.hint;input.setAttribute('aria-label',T('Escribir una respuesta libre','Type a free response'));by('send').textContent=T('Enviar','Send');by('send').setAttribute('aria-label',T('Enviar','Send'));by('correct').textContent=T('Corregir','Edit');draft();
   s.actions.push(['assist','book',T('Ayuda','Help')]);
   if(p!==3&&p!==13)s.actions.push([9,'exit',T('Despedirme','Say goodbye')]);
  }
  buttons(s);
  if(!replay&&!matchMedia('(prefers-reduced-motion:reduce)').matches)by('line').animate([{opacity:.2,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:260});
- if(!by('sheet').open&&!document.activeElement?.matches('input'))by('heading').focus({preventScroll:true});
- if(narrate&&s.say&&p!==12)speak(s.say);
+ if(!by('sheet').open&&!document.activeElement?.matches('input,textarea'))by('heading').focus({preventScroll:true});
+ if(narrate&&currentPerformance)speak();
  if(p===12&&savedChoice!==null){toast(T('Es el mismo sábado. Prueba otra decisión.','Same Saturday. Try a different choice.'));savedChoice=null}
  by('bottom').scrollTop=0
 }
@@ -376,21 +558,33 @@ by('sound').onclick=toggleSound;
 by('journal').onclick=()=>showDialog(getNotebook());
 by('menu').onclick=by('brand').onclick=settings;
 by('close').onclick=closeDialog;
-by('sheet').onclose=()=>{run++;micLabel()};
+by('sheet').onclose=()=>{if(!pending){run++;if(voice.busy())voice.cancel()}micLabel()};
 by('sheet').onclick=e=>{if(e.target===by('sheet')){
  const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog()
 }};
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden){if(pending)stopSpeech();window.speechSynthesis?.cancel();audio?.suspend()}
- else if(sound)enableAudio()
+ if(document.hidden){unschedule();if(pending)cancelMic();else if(input.value)draft(true);quietCast();audio?.suspend()}
+ else if(sound&&audio)enableAudio()
 });
-window.addEventListener('blur',()=>{if(pending)stopSpeech()});
+window.addEventListener('blur',()=>{unschedule();if(pending)cancelMic();else if(input.value)draft(true)});
 window.addEventListener('pagehide',()=>{stopSpeech();voice.unload();native.unload();audio?.suspend()});
-window.addEventListener('resize',frame);
+window.addEventListener('resize',()=>{frame();if(!by('talk').hidden)sizeWords()});
+function keyboard(){
+ const v=window.visualViewport;
+ if(!v)return;
+ const gap=document.activeElement===input?Math.max(0,innerHeight-v.height-v.offsetTop):0;
+ W.style.setProperty('--keyboard',gap+'px');W.classList.toggle('typing',gap>74);
+ if(gap>74)by('composer').scrollIntoView({block:'nearest'})
+}
+window.visualViewport?.addEventListener('resize',keyboard);input.addEventListener('blur',keyboard);input.addEventListener('focus',keyboard);
+
 window.addEventListener('pageshow',e=>{if(e.persisted&&engine)render(false)});
 document.addEventListener('keydown',e=>{
  if(!engine||by('sheet').open||e.repeat)return;
- if(e.key==='Escape'){if(pending){stopSpeech();return}if(e.target===input){input.blur();return}settings();return}
+ if(e.key==='Escape'){if(pending){cancelMic();return}if(e.target===input){input.blur();return}settings();return}
+ if(e.target===input && e.key==='Enter' && !e.isComposing && !e.shiftKey){
+  e.preventDefault();if(!pending && !by('send').disabled)by('chat').requestSubmit();return
+ }
  if(e.target===input||e.ctrlKey||e.altKey||e.metaKey)return;
  if(state%64===9){
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();by(e.key==='ArrowLeft'?'left':'right').click()}
@@ -400,11 +594,11 @@ document.addEventListener('keydown',e=>{
 async function init(){
  frame();
  try{
-  const request=await fetch('./engine.wasm');
+  const request=await fetch('./engine.wasm?v=021');
   if(!request.ok)throw Error('engine missing');
   engine=(await WebAssembly.instantiate(await request.arrayBuffer(),{})).instance.exports;
-  if(engine.step(0,0)!==3||engine.witness(0,0)!==0)throw Error('bad engine');
-  restore();render(false);by('brand').disabled=false;
+  if(engine.step(0,0)!==3||engine.witness(0,0)!==0||engine.line(3,26)!==47||engine.listen(3,1)!==0)throw Error('bad engine');
+  restore();voiceLang=lang;render(false);by('brand').disabled=false;
   if(!storage)toast(T('El guardado no está disponible. Puedes jugar en esta pestaña.','Saving is unavailable. You can play in this tab.'));
  }catch(e){
   by('tools').hidden=true;by('brand').disabled=true;
