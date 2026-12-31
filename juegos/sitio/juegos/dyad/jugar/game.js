@@ -121,8 +121,8 @@ function closeDialog(){by('sheet').close();lastFocus?.focus?.({preventScroll:tru
 function getNotebook(){
  const f=facts(),{p,who:k,seen,photo:q,boundary:b,pledge:g,origin:o,follow:l}=f,n=k?'Leo':'Inés';
  const records=[];
- if(seen&2)records.push(T('Dos hermanas firmaron la fotografía de la montaña.','Two sisters signed the mountain print.'));
- if(seen&1)records.push(T('Vera cierra la exposición el sábado a las seis.','Vera closes submissions Saturday at six.'));
+ if(seen&2)records.push(T('Una hermana sostuvo el tripié en la tormenta.','One sister held the tripod during the storm.'));
+ if(seen&1)records.push(T('Vera recibe fotos hasta las seis del sábado.','Vera accepts photographs until six on Saturday.'));
  if(o===1)records.push(T('En las fotos familiares hacía reír a todos.','I used to make people laugh for family photos.'));
  if(o===2)records.push(T('En casa era yo quien tomaba las fotos.','I used to be the family photographer.'));
  if(o===3)records.push(T('Dejé pasar un recuerdo.','I let a memory pass.'));
@@ -131,7 +131,7 @@ function getNotebook(){
    if(v&2)records.push(j?T('Leo graba sonidos para películas.','Leo records sound for films.'):T('Inés imprime libros pequeños.','Inés prints tiny books.'));
    if(v&1)records.push(T('Compartí algo personal con ','I shared something personal with ')+(j?'Leo.':'Inés.'));
  }
- if(f.opening)records.push(k?T('Leo escuchó la vibración de los vasos.','Leo noticed the glasses vibrating.'):T('Inés se hizo a un lado para darme sitio.','Inés made room for me.'));
+ if(f.opening)records.push(k?T('Leo marcó un ritmo en el vaso al verme llegar.','Leo tapped the glass as I arrived.'):T('Inés se hizo a un lado para darme sitio.','Inés made room for me.'));
  if((p>=8&&p<22)||q||b)records.push(n+T(' pidió que no salieran caras.',' asked for no faces.'));
  if(b===1)records.push(T('Bajé la cámara al escuchar su límite.','I lowered the camera when asked.'));
  if(g===1)records.push(k?T('Prometí guardar la copia para Leo.','I promised to save the print for Leo.'):T('Inés elegiría el título antes de exponer.','Inés would name the photo before the show.'));
@@ -310,6 +310,7 @@ function finder(){
  ico('left','back',T('Encuadre anterior','Previous angle'));ico('right','skip',T('Siguiente encuadre','Next angle'));
  by('shutter').setAttribute('aria-label',T('Disparar','Release shutter'));by('shutter').title=by('shutter').getAttribute('aria-label');
  by('subject').style.backgroundImage='url("img/'+['sombras','flores',f.who?'leo':'ines'][subject]+'.webp")';
+ by('glass').style.setProperty('--exposure',by('subject').style.backgroundImage);
  const turn=by('viewfinder');
  function roll(d,id){subject=(subject+d+total)%total;cue('click');finder();if(id)by(id).focus({preventScroll:true})}
  for(const [id,d] of [['left',-1],['right',1]])by(id).onclick=e=>roll(d,e.detail?null:id);
@@ -362,7 +363,7 @@ function render(narrate=true){
   micLabel();
   input.placeholder=s.hint;input.setAttribute('aria-label',T('Escribir una respuesta libre','Type a free response'));ico('send','skip',T('Enviar','Send'));
   s.actions.push(['assist','book',T('Ayuda','Help')]);
-  if(p!==3)s.actions.push([9,'exit',T('Despedirme','Say goodbye')]);
+  if(p!==3&&p!==13)s.actions.push([9,'exit',T('Despedirme','Say goodbye')]);
  }
  buttons(s);
  if(!replay&&!matchMedia('(prefers-reduced-motion:reduce)').matches)by('line').animate([{opacity:.2,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:260});
@@ -403,9 +404,10 @@ async function init(){
   if(!request.ok)throw Error('engine missing');
   engine=(await WebAssembly.instantiate(await request.arrayBuffer(),{})).instance.exports;
   if(engine.step(0,0)!==3||engine.witness(0,0)!==0)throw Error('bad engine');
-  restore();render(false);
+  restore();render(false);by('brand').disabled=false;
   if(!storage)toast(T('El guardado no está disponible. Puedes jugar en esta pestaña.','Saving is unavailable. You can play in this tab.'));
  }catch(e){
+  by('tools').hidden=true;by('brand').disabled=true;
   by('heading').textContent='Dyad';
   by('bodyline').textContent='No se pudo abrir el motor de juego. / Could not load the game engine.';
   by('moves').innerHTML='<button id="try">Volver a intentar · Retry</button>';

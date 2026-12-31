@@ -56,7 +56,9 @@ function classify(input){
  if(/\b(no quiero hablar|no quiero seguir|no quiero verte|no quiero salir contigo|i don t want to see you)\b/.test(s))return 'bye';
  if(/\b(que (dijo|piensa|sabe|opina|hace) (el|ella|ines|leo)|what (did|does) (she|he|leo|ines))\b/.test(s))return 'other';
  if(/\b(recuerdas|te acuerdas|que te (dije|conte)|remember|did i tell you)\b/.test(s)) return 'recall';
- if(/\b(no te preocupes|no la (voy a |quiero )?(exponer|expondre|colgare|publicar|publicare)|no la vera nadie|solo para ti|queda entre|entre tu y yo|sin (exponer|colgar)|keep it private|won t (post|show))\b/.test(s)) return 'private';
+ if(/\b(no me (abraces|beses|toques)|no quiero un (beso|abrazo)|do not (kiss|hug|touch)|don t (hug|kiss|touch))\b/.test(s))return 'no';
+ if(/\b(no se (si|como|donde|cuando|que|por que|todavia)|no conozco|no entiendo|no tengo idea|no estoy segur[oa]|no sabria|i don t know|not sure|i m not sure|maybe|tal vez|quizas?)\b/.test(s))return 'unknown';
+ if(/\b(no (la )?(quiero )?(colgarla|exponerla|publicarla|compartirla)|no la (voy a |quiero )?(exponer|expondre|colgare|publicar|publicare)|no la vera nadie|solo para ti|queda entre|entre tu y yo|sin (exponer|colgar)|keep it private|won t (post|show))\b/.test(s)) return 'private';
  if(/\b(no (me )?(quiero|quisiera|puedo|salgamos|acepto)|no me (apetece|gusta|interesa)|no mas fotos|sin foto|no hagamos|mejor no|no voy a (sacar|hacer|tomar)|i don t want|i can t|no thanks|i d rather not)\b/.test(s))return 'no';
  if(/\b(no exageres|no (es|era) para tanto|que mas da|solo (es|era) una foto|no pasa nada|era (una )?broma|just a joke|no big deal)\b/.test(s))return 'push';
  if(/\b(perdon|perdoname|disculpa|disculpame|lo siento|me equivoque|quitar la foto|la retiro|la quito|sorry|apologi[sz]e|take it down)\b/.test(s))return 'apology';
@@ -70,13 +72,14 @@ function classify(input){
  if(/\b(me (siento|cuesta|da pena|pongo)|nervios[oa]|me acuerdo de mi|de pequeno|de pequena|cuando era nin[oa]|my family|my mother|my father|tengo miedo|soy timid[oa]|un secreto|te confieso|i feel|i m (nervous|shy)|my secret)\b/.test(s))return 'personal';
  if(/\b(cafe|cafecito|caminar|paseo|parque|coffee|walk)\b/.test(s))return 'walk';
  if(/\b(invito|ir|vamos|vayamos|ven|venir|go|come|meet|visit)\b.*\b(galeria|inauguracion|exposicion|concierto|mercado|fiesta|gallery|opening|party|concert|market)\b/.test(s))return 'show';
+ if(/\b(jamas prometi|si (te )?(lo )?prometo|si (yo )?pudiera|if i promise)\b/.test(s)&&input.includes('?'))return 'unknown';
  if(/\b(prometo|te la (guardo|guardare|doy|llevo|enseno|mostrare)|cuenta conmigo|i promise)\b/.test(s))return 'promise';
  if(/\b(sombras?|flores|reflejo|camara|shadows?|flowers|reflection|camera)\b/.test(s))return 'photo';
  if(/\b(retrato|selfie|tomarte|fotografiarte|portrait)\b/.test(s))return 'portrait';
  if(/\b(montana|cuadro|exposicion|paisaje|volcan|obra|galeria|arte|exhibition|gallery|mountain|art)\b/.test(s))return 'art';
  if(/^(hola|buenas|hello|hi |hey |buenos dias|que tal|que onda)/.test(s))return 'greet';
  if(/^(si|por supuesto|claro|vale|va|sale|perfecto|acepto|ok|yes|of course|sure)\b/.test(s)&&!/\b(pero|aunque|no|not|but|maybe|if|si acaso|tuviera|fuera|pudiera)\b/.test(s)&&!input.includes('?'))return 'yes';
- if(/^no\b/.test(s))return 'no';
+ if(/^no( gracias| ahora| por favor| hoy| nunca)?$/.test(s))return 'no';
  const f=features(s),keys=new Set(f),length=size(f),score=[];
  for(let row of train){
     let overlap=0;

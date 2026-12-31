@@ -25,6 +25,7 @@ footer{padding:32px var(--gap);font-size:14px;flex-wrap:wrap}footer a{color:var(
 html[lang^=es] [lang=en],html[lang=en] [lang=es]{display:none}
 @media(max-width:730px){header{gap:12px;font-size:14px}nav{gap:14px}article{min-height:79svh;padding-bottom:7vw;background:linear-gradient(0deg,#0d1114 5%,#0d1114e9 32%,transparent 60%),url(./jugar/img/galeria.webp) 50% top/auto min(105vw,64svh) no-repeat,#0d1114}
 section{grid-template-columns:1fr}article p{font-size:20px}section img{max-height:54vh}footer{text-align:left}.links{gap:14px}small{letter-spacing:.1em}}
+.studies{display:grid;gap:22px}.studies a,.studies img{display:block;width:100%;height:auto;aspect-ratio:auto;max-height:none}.studies a{border-radius:6px;overflow:hidden}.studies a:hover{outline:1px solid var(--gold)}.studies figcaption{margin-top:6px}#estudios{padding-block:clamp(34px,5vw,68px);gap:36px;grid-template-columns:1fr 1.35fr}@media(max-width:730px){#estudios{grid-template-columns:1fr;gap:12px}}
 </style>
 <script>const en=new URLSearchParams(location.search).get('lang')==='en';if(en){document.documentElement.lang='en';document.title='Dyad · The last frame — Moki Studio'}</script>
 </head><body>
@@ -40,11 +41,26 @@ section{grid-template-columns:1fr}article p{font-size:20px}section img{max-heigh
 <div lang="en"><small>Chapter I　/　The last frame</small><h2>Who owns a picture of two?</h2><p>Approach Inés or Leo in a Mexico City gallery. Speak, write, hold a gaze or listen. One choice on a rooftop can change Sunday’s conversation.</p><p>Tap or click to explore. Your game saves in this browser. The microphone is optional. You can correct the transcript before sending it.</p><p>Photographic scenes generated for the game. Fictional adult characters. Their replies combine on-device intent recognition and authored dialogue.</p><a class="play" href="./jugar/?lang=en">Enter the gallery ↗</a></div>
 </section>
 <figure style="background:#f4efe4;padding:clamp(30px,5vw,70px) 0"><img src="jugar/echo-gallery.svg" alt="Dyad · Eco" width="340" height="123" loading="lazy" style="display:block;width:min(68%,540px);height:auto;margin:auto"></figure>
+<section id="idea" style="padding-block:clamp(34px,5vw,70px)">
+<div lang="es"><small>La idea de Dyad</small><h2>Una vida. Muchas posibilidades de amar.</h2><p>«El otro no es un acertijo que resolver. Es un sistema con el cual encontrarte. Y tú también».</p></div>
+<div lang="en"><small>The idea behind Dyad</small><h2>One life. Many ways to love.</h2><p>“The other person is not a puzzle to solve. They are a system for you to encounter. And so are you.”</p></div>
+<div lang="es"><p>Los dos puntos de Echo se acercan sin fundirse. Cada persona conserva su identidad, incluso cuando sus historias se entrelazan.</p><p>Inés y Leo tienen sus propios planes. Pueden reírse contigo, pedir que bajes la cámara o proponerte un encuentro distinto. A veces entender a alguien significa dejarle espacio.</p></div>
+<div lang="en"><p>The two dots in Echo draw close and remain distinct. Each person keeps their identity even as their stories intersect.</p><p>Inés and Leo have their own plans. They can laugh with you, ask you to lower the camera or suggest a different date. Sometimes understanding a person means giving them space.</p></div>
+</section>
 <section id="diario">
 <div lang="es"><small>30 dic 2026 · CDMX · v0.2</small><h2>De una tarjeta a una mirada.</h2><p>¿Qué cambia si puedes acercarte a una persona antes de decidir qué decir?</p><p>En la primera prueba elegías frases sobre una ilustración. Ahora entras en una escena y puedes descubrir un detalle en la pared, compartirlo o guardártelo. Prueba a cambiar una sola decisión cuando llegue el sábado.</p></div>
 <div lang="en"><small>Dec 30, 2026 · Mexico City · v0.2</small><h2>From a card to a glance.</h2><p>What changes if you can approach someone before deciding what to say?</p><p>The first test offered lines next to an illustration. Now you enter a scene, discover a detail on the wall and share it or keep it to yourself. Try changing just one choice on Saturday.</p></div>
 <div lang="es"><p>Una promesa fue nuestra prueba para <a href="https://github.com/anomalyco/blood">Blood</a>. Compilamos las reglas a WebAssembly y repetimos el mismo encuentro. Cuando rompimos el acuerdo, una disculpa permitió retomar la conversación, pero no garantizó otra cita.</p><p>El reconocimiento de voz puede equivocarse. Por eso la transcripción se revisa antes de cambiar la historia. El próximo reto es probar el ritmo con personas que jueguen por primera vez.</p><p>El juego solo conserva decisiones en este navegador. La voz y las frases no se guardan ni se envían a un servicio de conversación. La lectura en voz alta requiere una voz local compatible. <a href="jugar/voice/NOTICE.txt">Créditos técnicos</a>.</p><a href="./jugar/?lang=es">Probar otra decisión ↗</a></div>
 <div lang="en"><p>We tested <a href="https://github.com/anomalyco/blood">Blood</a> with a promise. We compiled the rules to WebAssembly and replayed the same encounter. When we broke the agreement, an apology could reopen the conversation without guaranteeing a date.</p><p>Speech recognition can get things wrong. You get to review the transcript before the story changes. Next, we’ll test the pace with first-time players.</p><p>The game only saves choices in this browser. Audio and sentences are neither stored nor sent to a chat service. English dictation and speech playback require compatible local voices and language support. <a href="jugar/voice/NOTICE.txt">Technical credits</a>.</p><a href="./jugar/?lang=en">Try another choice ↗</a></div>
-</section></main>
+</section>
+<section id="estudios" aria-label="Art">
+<div lang="es"><small>Dirección artística — concepto, no gameplay</small><h2>Antes de entrar a la sala.</h2><p>¿Qué quieres ver en la cara de alguien cuando dejas de hablar? En estos estudios hechos con Buzzy probamos la distancia entre dos personas, el espacio para la voz y dos maneras de dibujar un recuerdo.</p></div>
+<div lang="en"><small>Art direction — concept, not gameplay</small><h2>Before entering the room.</h2><p>What do you look for in someone’s face when you stop talking? These Buzzy studies explore personal space, a quiet interface for voice and two ways of picturing a memory.</p></div>
+<div class="studies">
+<figure><a href="jugar/img/concept-museo.webp"><img loading="lazy" alt="Museo · Museum" src="jugar/img/concept-museo.webp"></a><figcaption lang="es">01 · Museo, voz e interfaz ↗</figcaption><figcaption lang="en">01 · Museum, voice and interface ↗</figcaption></figure>
+<figure><a href="jugar/img/concept-cafe.webp"><img loading="lazy" alt="Cafetería y graduación · Café and graduation" src="jugar/img/concept-cafe.webp"></a><figcaption lang="es">02 · Café y graduación en dos estilos ↗</figcaption><figcaption lang="en">02 · Café and graduation in two styles ↗</figcaption></figure>
+</div>
+</section>
+</main>
 <footer><p>Basado en una idea y diseño de Mihai Pohonțu, en colaboración con Moki Studio.</p><a href="/juegos/portal/#juegos">Moki Studio Games ↗</a></footer>
 </body></html>

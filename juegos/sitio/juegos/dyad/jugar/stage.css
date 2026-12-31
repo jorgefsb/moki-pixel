@@ -72,10 +72,11 @@ dialog::backdrop{background:#06090bb8;backdrop-filter:blur(9px)}
 #inside .faint{font-size:13px;line-height:1.55;color:#d9d4c9c9}
 #inside button:first-child{color:#211b16;background:var(--gold)}
 [data-scene=lens] #subject{inset:0;mask-image:none;-webkit-mask-image:none;background-size:cover;background-position:center}
+[data-scene=lens] #subject{filter:blur(19px) brightness(.61);transform:scale(1.1)}
 [data-scene=lens] #shade{background:linear-gradient(#090d12cc,transparent 22%,transparent 50%,#050709ef)}
 [data-scene=lens] #lab{display:none}
 #viewfinder{position:absolute;inset:0;touch-action:none;display:grid;place-items:center}
-#glass{position:absolute;width:min(54vh,80vw);aspect-ratio:1;top:43%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 160vmax #10101483;border:1px solid #ffffffb0;background:linear-gradient(90deg,transparent 33%,#fff5 33%,transparent 33.3%,transparent 66%,#fff5 66%,transparent 66.3%),linear-gradient(transparent 33%,#fff5 33%,transparent 33.3%,transparent 66%,#fff5 66%,transparent 66.3%)}
+#glass{position:absolute;width:min(54vh,80vw);aspect-ratio:1;top:43%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 160vmax #10101483;border:1px solid #ffffffb0;background:linear-gradient(90deg,transparent 33%,#fff5 33%,transparent 33.3%,transparent 66%,#fff5 66%,transparent 66.3%),linear-gradient(transparent 33%,#fff5 33%,transparent 33.3%,transparent 66%,#fff5 66%,transparent 66.3%),var(--exposure) center/cover no-repeat}
 #glass .cross,#glass .focus{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:67px;height:67px;border:1px solid #fff9;border-radius:50%}
 #glass .cross{width:24px;height:24px;border:none;background:linear-gradient(transparent 48%,white 48%,white 52%,transparent 52%),linear-gradient(90deg,transparent 48%,white 48%,white 52%,transparent 52%)}
 .cameraData,.film{position:absolute;top:12px;left:12px;color:white;font:12px monospace;text-shadow:0 1px 5px #000}.film{left:auto;right:12px}
@@ -172,3 +173,12 @@ dialog::backdrop{background:#06090bb8;backdrop-filter:blur(9px)}
 
 .brand picture,.brand img{display:block;pointer-events:none}.brand picture{width:clamp(140px,10.5vw,164px);filter:drop-shadow(0 1px 4px #000b)}.brand img{width:100%;height:auto}
 @media(max-width:700px),(max-height:530px){.brand picture{width:clamp(100px,28vw,126px);aspect-ratio:340/99;overflow:hidden}}
+#glass{overflow:hidden;isolation:isolate}
+#glass:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 32px 33px -17px #0a0910b8}
+#glass>*{z-index:1}
+@media(orientation:landscape) and (max-height:425px){.cameraData,.film{font-size:10px;letter-spacing:0;top:9px}.cameraData{left:8px}.film{right:8px}}
+@media(max-width:355px){#mic.ready{font-size:12px;padding-inline:12px}}
+@media(max-width:490px){.cameraData,.film{font-size:11px;letter-spacing:.02em}.cameraData{left:10px}.film{right:10px}}
+@media(max-height:360px) and (orientation:landscape){.cameraData,.film{font-size:9px}}
+#try{pointer-events:auto}
+.brand:disabled{opacity:1}

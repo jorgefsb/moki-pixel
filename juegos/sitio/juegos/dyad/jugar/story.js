@@ -21,12 +21,12 @@ function scriptFor(f,T){
  case 1:
   s.scene='camera';s.by=T('Vera · anfitriona','Vera · host');
   title('Una sola toma','One shot');
-  tell('Te presto mi cámara. A las seis de mañana cierro la exposición. Si quieres colgar algo, pregúntale antes a quien salga contigo.','Borrow my camera. Tomorrow at six I close submissions. If you want to hang something, ask whoever’s in it with you first.');
+  tell('Te presto mi cámara. Mañana a las seis dejo de recibir fotos. Si quieres colgar algo, pregúntale antes a quien salga contigo.','Borrow my camera. Tomorrow at six I close submissions. If you want to hang something, ask whoever’s in it with you first.');
   act(0,'back','Volver a la galería','Back to the gallery');break;
  case 2:
   s.scene='art';s.by=T('Sala 01   /   Plata sobre gelatina','Room 01   /   Gelatin silver print');
   title('Dos minutos antes','Two minutes before');
-  note('En la ficha, a lápiz. «Mi hermana sostuvo el tripié durante la tormenta. Es una foto de las dos, aunque no nos vean».','Penciled on the label. “My sister held the tripod through the storm. This is a picture of us both, even if you can’t see us.”');
+  note('En la ficha alguien escribió a lápiz «Mi hermana sostuvo el tripié durante la tormenta. Es una foto de las dos, aunque no nos vean».','Penciled on the label. “My sister held the tripod through the storm. This is a picture of us both, even if you can’t see us.”');
   act(0,'back','Volver a la galería','Back to the gallery');break;
  case 3:
   s.by=n+'  ·  '+(k?'32':'30');
@@ -66,7 +66,7 @@ function scriptFor(f,T){
     if(r===2)tell('Yo también me escondo. Detrás de un micrófono, en mi caso. Probemos una foto en la que no salga mi cara.','I hide too. Behind a microphone, in my case. Let’s try a picture that doesn’t show my face.');
     if(r===3)tell('Sí, la del tripié. Casi puedo oírles los dientes castañetear. ¿Hacemos la nuestra? Sin caras.','Yes, the one with the tripod. You can almost hear their teeth chatter. Shall we take ours? No faces.');
   }else{
-    if(r===0)tell('Ya sé. Dos fantasmas de vacaciones. Yo hago de fantasma uno. ¿La hacemos? Mi cara no sale, ¿va?','I know. Two ghosts on vacation. I’ll be ghost number one. Let’s do it. Keep my face out of the shot, okay?');
+    if(r===0)tell('Ya sé. Dos fantasmas de vacaciones. Yo hago de fantasma uno. ¿La hacemos? Que no salga mi cara, ¿va?','I know. Two ghosts on vacation. I’ll be ghost number one. Let’s do it. Keep my face out of the shot, okay?');
     if(r===1)tell('¡Mira! Si me muevo un poquito, nuestras sombras se dan la mano. Eso sí lo quiero. Mi cara no, ¿va?','Look! If I move just a little our shadows hold hands. I want that. No faces, okay?');
     if(r===2)tell('Gracias por contármelo. Ahora me toca a mí. Me encanta mirar fotos, pero me cuesta verme en ellas. Hoy, sin caras.','Thanks for telling me. My turn. I love looking at photos, but I hate seeing myself in them. No faces tonight.');
     if(r===3)tell('Las hermanas de la montaña. Eso, una foto de dos sin que se vea a nadie. ¿Nos inventamos una? Sin caras.','The sisters on the mountain. Exactly, a photo of two people you can’t see. Shall we make our own? No faces.');
@@ -94,7 +94,7 @@ function scriptFor(f,T){
  case 13:
   if(k)tell('Entonces no hay foto. Me gusta que esta noche no la tenga nadie más. ¿Seguimos el domingo en el café?','So there’s no picture. I like that no one else gets to keep tonight. Continue at the café on Sunday?');
   else tell('Un rollo con una foto pendiente. Ya tenemos pretexto para volver a vernos. ¿Café el domingo?','A roll with a frame left. Now we’ve got an excuse to meet again. Coffee on Sunday?');
-  talk('¿Quieres volver a verle?','Would you like to meet again?');
+  talk('¿Quieres otro encuentro?','Would you like to meet again?');
   act(0,'check','Asentir','Nod yes');act(1,'back','Despedirme','Say goodbye');break;
  case 14:
   s.at=T('Sábado · 18:10','Saturday · 6:10 pm');s.scene='lab';
@@ -152,7 +152,7 @@ function scriptFor(f,T){
    s.speak=false;
    s.by=T('Fin del capítulo I','End of chapter I')+'   /   '+n;
    s.at=T('La última foto','The last frame');
-   if(q)act('rewind','replay','Volver al sábado','Revisit Saturday');
+   if(q&&g)act('rewind','replay','Volver al sábado','Revisit Saturday');
    act('again','eye','Otra noche','Another night');
    act('reflect','book','Mi libreta','My notebook');
  }
