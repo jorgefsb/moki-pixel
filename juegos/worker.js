@@ -7,6 +7,7 @@ const JUEGOS = [
   { id: 'juegos-between-two', es: 'Between Two', en: 'Between Two', href: '/juegos/between-two/', actualizado: '2026-12-25' },
   { id: 'juegos-moki-jump', es: 'Moki Jump', en: 'Moki Jump', href: '/juegos/moki-jump/' },
   { id: 'juegos-la-lampara', es: 'Enfold', en: 'Enfold', href: '/juegos/la-lampara/', actualizado: '2026-12-25' },
+  { id: 'juegos-dyad', es: 'Dyad', en: 'Dyad', href: '/juegos/dyad/', actualizado: '2026-12-30' },
 ];
 
 // El menú de todo el sitio sale de /menu.json. Aquí sólo se le suman las páginas de juegos:

@@ -54,7 +54,7 @@ function scriptFor(f,T){
   s.scene='lens';s.by='';break;
  case 10:
   note('La mano tapa el objetivo antes del clic. Todavía queda una foto.','A hand covers the lens before it clicks. There’s still one shot left.');
-  talk('Responde a su límite…','Respond to that boundary…');act(0,'down','Bajar el objetivo','Lower the lens');act(2,'pocket','Guardar la cámara','Put the camera away');break;
+  talk('Dile algo…','Say something…');act(0,'down','Bajar la cámara','Lower the camera');act(2,'pocket','Guardar la cámara','Put the camera away');break;
  case 11:
   note(q===1?'Clic. Dos sombras sobre el muro.':'Clic. Las flores todavía tiemblan.',q===1?'Click. Two shadows on the wall.':'Click. The flowers are still shaking.');
   talk('¿Qué puedes prometer?','What can you promise?');
@@ -124,12 +124,12 @@ const castText=[[["Hola, soy Inés. Si Vera pregunta, llevamos diez minutos busc
 ["Abrí tu sobre tres veces. Ya tiene título. «Los que faltaban». ¿Qué hacemos cuando volvamos a vernos?","I opened your envelope three times. There’s a title now. “The Missing Ones”. What do we do next time?"],
 ["Ver mi título en la pared me dio un vuelco aquí. Gracias por llamar antes. ¿A dónde vamos la próxima vez?","Seeing my title on the wall made my heart jump. Thank you for calling first. Where should we go next?"],
 ["Gracias por quitarla. Vine a tomar este café porque sí quería hablarlo. Todavía me duele.","Thanks for taking it down. I came for coffee because I wanted to talk it through. It still hurts."],
-["Nadie más sabe lo que hay en ese cajón. Me da risa. ¿Qué hacemos la próxima vez?","Nobody else knows what’s in that drawer. I like that. Where should we go next?"],
+["Nadie más sabe lo que hay en ese cajón. Me da risa. ¿Qué hacemos la próxima vez?","Nobody else knows what’s in that drawer. That makes me laugh. Where should we go next?"],
 ["No he dejado de pensar en esa foto que no hicimos. ¿Me invitas a algún lado a buscarla?","I keep thinking of that picture we didn’t take. Want to go somewhere to look for it?"],
 ["A solas me daría un poco de pena todavía. ¿Me acompañas a la próxima inauguración?","I’d still feel a little shy on our own. Will you come with me to the next opening?"],
 ["El jueves cuido a mi sobrina. ¿Puedo cambiarte el plan por un desayuno el viernes?","I’m looking after my niece Thursday. Could we do a Friday breakfast instead?"],
 ["Jueves, seis en punto. Si se pone aburrido, podemos volver a buscar al gato de Vera.","Thursday at six. If it gets boring, we can go look for Vera’s cat again."],
-["Viernes, siete y media. Esta vez llevo yo la cámara.","Friday, half past seven. This time I’ll bring the camera."],
+["Viernes, siete y media. Esta vez llevo yo la cámara.","Friday at seven thirty. This time I’ll bring the camera."],
 ["Me gustó este rato. Todavía pienso en la cámara apuntándome. Hoy prefiero dejarlo aquí.","I liked spending time with you. I still think about that lens pointing at me. I’d like to stop here for today."],
 ["Que la hayas quitado importa. También importa que la colgaras. Necesito tiempo. Si quiero vernos te busco yo.","Taking it down matters. So does putting it up. I need time. I’ll reach out if I want to meet."],
 ["Me importa que me escuches cuando digo que no. Voy a volver con mis amigos.","It matters that you hear me when I say no. I’m going back to my friends."],
@@ -185,7 +185,7 @@ const castText=[[["Hola, soy Inés. Si Vera pregunta, llevamos diez minutos busc
 ["Me saturan los lugares llenos. ¿Y si mejor caminamos por la colonia al amanecer? Yo llevo café.","Crowds are a lot for me. Could we walk around the neighborhood at sunrise instead? I’ll bring coffee."],
 ["El jueves grabo hasta tarde. ¿Y si desayunamos juntos el viernes, antes de que despierte la ciudad?","I’m recording late on Thursday. Friday breakfast before the city wakes up?"],
 ["El jueves al amanecer. Dos cafés. Te voy a enseñar cómo suena la ciudad antes de que abra las ventanas.","Thursday at sunrise. Two coffees. I’ll show you what the city sounds like before it opens its windows."],
-["Viernes, siete y media. Esta vez llevo yo la cámara.","Friday, half past seven. This time I’ll bring the camera."],
+["Viernes, siete y media. Esta vez llevo yo la cámara.","Friday at seven thirty. This time I’ll bring the camera."],
 ["Me gustó este rato. Todavía pienso en la cámara apuntándome. Hoy prefiero dejarlo aquí.","I liked spending time with you. I still think about that lens pointing at me. I’d like to stop here for today."],
 ["Que la hayas quitado importa. También importa que la colgaras. Necesito tiempo. Si quiero vernos te busco yo.","Taking it down matters. So does putting it up. I need time. I’ll reach out if I want to meet."],
 ["Me importa que me escuches cuando digo que no. Voy a volver con mis amigos.","It matters that you hear me when I say no. I’m going back to my friends."],

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-MX"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d0c0b">
+<title>Curva emocional del jugador · Moki Studio</title>
+<meta name="description" content="Toca cada momento y descubre qué haces, qué ves y qué oyes en los juegos de Moki Studio.">
+<link rel="icon" href="/juegos/portal/img/favicon.svg">
+<style>
+@font-face{font-family:Outfit;src:url(/juegos/portal/fonts/font-4.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(/juegos/portal/fonts/font-2.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/juegos/portal/fonts/font-0.woff2);font-weight:600;font-display:swap}
+*{box-sizing:border-box}html{background:#0b0a0a;color:#f4e8d5;font:16px/1.45 Inter,system-ui,sans-serif}body{margin:0}a{color:inherit;text-underline-offset:5px;text-decoration-color:#ebdfc985}nav{padding:24px clamp(18px,2vw,38px);display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;max-width:2112px;margin:auto}nav a{display:flex;align-items:center;min-height:44px}nav a:first-child{color:#ff8d59;margin-right:auto;text-decoration:none;font:700 20px Outfit,system-ui}nav a[aria-current=page]{color:#ffbb78;text-decoration:none}a:focus-visible{outline:3px solid white;outline-offset:3px} #curva{display:block;min-height:72svh}#curva>p{padding:42px}h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+</style>
+</head><body>
+<main><h1 id="title">Curva emocional del jugador</h1>
+<div id="curva" data-moki-arc data-size="full"><p><a href="/juegos/portal/#juegos">Moki Studio · Juegos / Games</a></p></div></main>
+<nav aria-label="Moki Studio"></nav>
+<script>
+'use strict';
+const q=new URLSearchParams(location.search), en=q.get('lang')==='en', gameNames={'la-lampara':'Enfold','dyad':'Dyad','moki-jump':'Moki Jump','between-two':'Between Two'}, game=Object.hasOwn(gameNames,q.get('juego'))?q.get('juego'):'la-lampara';
+document.documentElement.lang=en?'en-US':'es-MX';
+document.title=gameNames[game]+' · '+(en?'Player emotion curve':'Curva emocional del jugador')+' · Moki Studio';
+document.querySelector('#title').textContent=document.title;
+const nav=document.querySelector('nav');
+for(const [key,title] of [['','MOKI / '+(en?'Games':'Juegos')],...Object.entries(gameNames)]){
+  const a=document.createElement('a');a.href=key?'?juego='+key+'&lang='+(en?'en':'es')+'#curva':'/juegos/portal/'+(en?'en/':'')+'#juegos';
+  if(key===game)a.setAttribute('aria-current','page');a.textContent=title;nav.append(a)
+}
+const s=document.createElement('script');s.src=game+'.js?v=3';s.onload=()=>{const js=document.createElement('script');js.src='curva.js?v=3';document.body.append(js)};document.head.append(s)
+</script></body></html>

@@ -210,7 +210,7 @@ function getNotebook(){
  return '<small>'+T('Cuaderno de campo','Field notes')+'</small><h2>'+T('Mi libreta','My notebook')+'</h2><p>'+T('Quiero construir un vínculo duradero. Hoy me basta descubrir si queremos volver a vernos.','I want to build a lasting bond. Tonight I want to find out whether we’d like to meet again.')+'</p><h3>'+T('Lo que observé','What I noticed')+'</h3><ul>'+records.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+(!records.length?'<p>'+T('Todavía no he hablado con nadie.','I haven’t met anyone yet.')+'</p>':'')+'<h3>'+T('Lo que Vera imagina','Vera’s guess')+'</h3><p>'+advisor+'</p><p class="faint">'+(storage?T('Partida guardada aquí. Se conservan decisiones, nunca tu voz ni tus frases.','Saved here. Only choices are kept, never your audio or your words.'):T('Esta partida dura hasta que cierres la pestaña.','This session will last until the tab closes.'))+'</p>';
 }
 function settings(){
- showDialog('<small>Dyad · Moki Studio</small><h2>'+T('La última foto','The last frame')+'</h2><p>'+T('Galería en primera persona. Toca una persona o una obra. Habla o escribe con tus palabras. Tus acciones también hablan.','A first-person gallery. Tap a person or an artwork. Speak or type in your own words. Your actions count too.')+'</p><div class="opts"><button id="lang">'+T('Play in English','Jugar en español')+'</button><button id="notebook">'+T('Mi libreta','My notebook')+'</button><button id="configureVoice">'+T('Ajustes de voz','Voice settings')+'</button><button id="again">'+T('Empezar otra noche','Start another night')+'</button><a href="../?lang='+lang+'">'+T('Conocer Dyad','Discover Dyad')+'</a><a href="/juegos/portal/'+(lang==='en'?'en/':'')+'#juegos">'+T('Salir a Moki Studio','Back to Moki Studio')+'</a></div><p class="faint">'+T('Experimento en desarrollo · 0.2.1. Inés y Leo tienen voces sintéticas en español. Un clasificador local interpreta tus frases. Blood decide las respuestas del guion, los recuerdos y las consecuencias. La conversación es limitada.','Work in progress · 0.2.1. Spanish synthetic voices with English subtitles. Your words are interpreted on this device. Blood selects scripted replies and resolves memories and choices. Conversation is limited.')+'</p><p class="faint">Basado en una idea y diseño de Mihai Pohonțu, en colaboración con Moki Studio.</p>');
+ showDialog('<small>Dyad · Moki Studio</small><h2>'+T('La última foto','The last frame')+'</h2><p>'+T('Galería en primera persona. Toca una persona o una obra. Habla o escribe con tus palabras. Tus acciones también hablan.','A first-person gallery. Tap a person or an artwork. Speak or type in your own words. Your actions count too.')+'</p><div class="opts"><button id="lang">'+T('Play in English','Jugar en español')+'</button><button id="notebook">'+T('Mi libreta','My notebook')+'</button><button id="configureVoice">'+T('Ajustes de voz','Voice settings')+'</button><button id="again">'+T('Empezar otra noche','Start another night')+'</button><a href="../?lang='+lang+'">'+T('Conocer Dyad','Discover Dyad')+'</a><a href="/juegos/portal/'+(lang==='en'?'en/':'')+'#juegos">'+T('Salir a Moki Studio','Back to Moki Studio')+'</a></div><p class="faint">'+T('Experimento en desarrollo · 0.2.1. Inés y Leo tienen voces sintéticas en español de México. Un clasificador local interpreta tus frases. Blood decide las respuestas del guion, los recuerdos y las consecuencias. La conversación es limitada.','Work in progress · 0.2.1. Synthetic voices in Mexican Spanish with US English subtitles. Your words are interpreted on this device. Blood selects scripted replies and resolves memories and choices. Conversation is limited.')+'</p><p class="faint">'+T('Basado en el GDD de Mihai Pohontu, en colaboración con Moki Studio.','Based on the game design document by Mihai Pohontu, in collaboration with Moki Studio.')+'</p>');
  by('lang').onclick=()=>{closeDialog();lang=lang==='es'?'en':'es';if(!ASR().ready(voiceLang))voiceLang=lang;save();try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}render(false)};
  by('configureVoice').onclick=()=>{if(by('talk').hidden){toast(T('Elige a alguien antes de preparar el micrófono.','Choose a guest first.'));closeDialog();return}offerMic()};
  by('notebook').onclick=()=>showDialog(getNotebook());
@@ -225,7 +225,7 @@ const native=(()=>{
  function cancel(){const r=rec;rec=null;clearTimeout(time);try{r?.abort()}catch{}}
  async function prepare(lang){
   const R=api();if(!R)throw Error('local only');
-  for(const l of lang==='es'?['es-MX','es-ES']:['en-US','en-GB']){
+  for(const l of lang==='es'?['es-MX']:['en-US']){
     const opts={langs:[l],processLocally:true};
     const check=await R.available(opts);
     if(check==='available'||(check==='downloadable'&&R.install&&await R.install(opts))){loaded=l;return}
@@ -316,9 +316,9 @@ function offerMic(){
  const canES=!!(window.isSecureContext&&navigator.mediaDevices?.getUserMedia&&window.WebAssembly&&window.Worker);
  const canEN=native.available();
  const fallback=canES?'':T('Este navegador no ofrece el micrófono local en español. ','This browser does not offer a local Spanish mic. ');
- const intro=T('Inés y Leo hablan en español. Tu voz se procesa aquí, sin subirla ni guardarla. Revisa lo que se entendió y toca Enviar para que te respondan.','Inés and Leo speak Spanish with English subtitles. Your voice stays on your device and isn’t saved. Review your words and tap Send for a reply.');
+ const intro=T('Inés y Leo hablan en español de México. Tu voz se procesa aquí, sin subirla ni guardarla. Revisa lo que se entendió y toca Enviar para que te respondan.','Inés and Leo speak Spanish with English subtitles. Your voice stays on your device and isn’t saved. Review your words and tap Send for a reply.');
  const detail=T('El dictado en español descarga unos 46 MB. Toca para empezar y para terminar, o mantén pulsado. Límite de 15 segundos.','Spanish dictation uses a 46 MB download. Tap to start and stop, or hold to talk. Limit of 15 seconds.');
- const en=canEN?T('El inglés usa el reconocimiento local del navegador.','English uses your browser’s on-device language pack.'):T('No se detectó dictado local en inglés.','On-device English dictation is unavailable here.');
+ const en=canEN?T('El inglés de Estados Unidos usa el dictado local del navegador.','US English uses your browser’s on-device language pack.'):T('No se detectó dictado local en inglés.','On-device English dictation is unavailable here.');
  const choice='<div class="opts">'+(canES?'<button id="enable">'+T('Preparar español','Use Spanish mic')+'</button>':'')+(canEN?'<button id="english">'+T('Probar inglés local','Try on-device English')+'</button>':'')+'<button id="type">'+T('Escribir sin micrófono','Type instead')+'</button></div>';
  const prompt='<label class="fast"><input id="quick" type="checkbox" '+(quick?'checked':'')+'><span>'+T('Enviar saludos y preguntas sencillas del primer encuentro tras 3 s. Puedo corregirlos.','Send simple greetings and questions after 3 seconds during introductions. I can edit them.')+'</span></label>';
  showDialog('<small>'+T('Voz en este dispositivo','On-device voice')+'</small><h2>'+T('¿Hablamos?','Shall we talk?')+'</h2><p>'+intro+'</p><p id="progress" role="status">'+(canES?detail+' ':fallback)+en+'</p>'+((canES||canEN)?prompt:'')+choice);
@@ -447,7 +447,7 @@ function buttons(s){
 function helpToSpeak(){
  const {p,who}=facts();
  const cues={
-  3:[['Hola, ¿cómo te llamas?','Hi, what’s your name?'],['¿A qué te dedicas?','What do you do?'],['Te confieso que me pongo nervioso.','I get nervous sometimes.']],
+  3:[['Hola, ¿cómo te llamas?','Hi, what’s your name?'],['¿A qué te dedicas?','What do you do?'],['A veces me cuesta empezar a hablar.','Sometimes I have trouble getting started.']],
   5:[['Con un truco de magia.','With a magic trick.'],['Siempre me escondo de las fotos.','I always hide from the camera.']],
   8:[['Vamos a hacer una foto.','Let’s take a picture.'],['Mejor sin foto.','No picture, thanks.']],
   10:[['Perdón, me equivoqué.','I’m sorry, I was wrong.'],['Era una broma.','It was just a joke.']],
@@ -506,7 +506,7 @@ function render(narrate=true){
  indicate('idle');
  const replay=prevScene===s.scene;prevScene=s.scene;
  const name=f.who?'Leo':'Inés',lens=p===9;
- document.documentElement.lang=lang==='es'?'es-MX':'en';document.title='Dyad · '+T('La última foto','The last frame');
+ document.documentElement.lang=lang==='es'?'es-MX':'en-US';document.title='Dyad · '+T('La última foto','The last frame');
  W.dataset.scene=s.scene;W.dataset.phase=p;
  W.dataset.person=String(f.who);
  W.classList.toggle('noPrint',!f.photo);W.classList.toggle('aside',!!side);
