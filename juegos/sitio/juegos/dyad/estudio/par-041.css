@@ -1,0 +1,21 @@
+/* Synchronized capture · scoped to Leo's fieldset */
+#diario #pruebas-leo .pair41 .film41{display:none;margin:10px 0 0}
+#diario #pruebas-leo .pair41 input[value=motion]:checked~.film41{display:block}
+#diario #pruebas-leo .pair41 input[value=motion]:checked~.pairNote41{display:none}
+#diario #pruebas-leo .pair41 .film41 video{width:100%;height:auto;aspect-ratio:16/9}
+#diario #pruebas-leo .film41 video:focus-visible{outline:3px solid var(--teal04);outline-offset:3px}
+#diario #pruebas-leo .film41 b{display:inline;font-size:inherit}
+#diario #pruebas-leo .film41 .links04{margin-top:4px;gap:4px 18px}
+#diario #pruebas-leo .pair41 .film41 p:not(.credit04){margin-top:10px;font-size:16px;line-height:1.4}
+#diario #pruebas-leo .film41 .credit04{margin:4px 0 0;font-size:14px;line-height:1.5}
+#diario #pruebas-leo .pair41{scroll-margin-top:95px}
+#diario #pruebas-leo #leo-en-movimiento{scroll-margin-top:38px}
+@media(max-width:470px){
+ #diario #pruebas-leo .pair41 label{font-size:13px;padding-inline:9px;margin-right:3px}
+}
+@media(max-width:375px){
+ #diario #pruebas-leo .pair41 label{font-size:12px;padding-inline:6px}
+}
+@media(max-width:345px){
+ #diario #pruebas-leo .pair41 label{font-size:12px;padding-inline:5px;margin-right:2px}
+}
