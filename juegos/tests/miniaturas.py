@@ -75,6 +75,18 @@ def test(b,locale,device):
   if not phone:
    p.mouse.move(1,1);p.wait_for_timeout(75);assert video.evaluate("v=>v.paused && !v.closest('.carta').matches('.viva,.en-marcha')")
  if device=='pointer':
+  # When focus leaves the catalog with a pointer still on a game, hover wins again.
+  cards.first.locator('.foto').hover()
+  cards.nth(1).locator('h2 a').focus();p.keyboard.press('Tab')
+  p.wait_for_function("document.querySelectorAll('.cat .carta')[1].matches('.viva')")
+  p.evaluate("document.activeElement.blur()")
+  p.wait_for_function("document.querySelector('.cat .carta').matches('.viva')",timeout=2300)
+  # Exercise the page transition handlers. This synthetic event does not switch OS tabs.
+  p.evaluate("window.dispatchEvent(new PageTransitionEvent('pagehide'))")
+  assert p.evaluate("Array.from(document.querySelectorAll('.cat video')).every(v=>v.paused)")
+  p.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow'))")
+  p.wait_for_function("document.querySelector('.cat .carta').matches('.viva')",timeout=2300)
+  p.mouse.move(1,1)
   # A quick sweep can't leave the wrong card playing.
   for i in range(len(names)):
    cards.nth(i).locator('.foto').hover()

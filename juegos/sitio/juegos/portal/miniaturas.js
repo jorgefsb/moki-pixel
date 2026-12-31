@@ -7,7 +7,7 @@
   const touch = matchMedia('(hover: none) and (pointer: coarse)');
   const connection = navigator.connection;
   const cards = new Map();
-  let active, cursor, keyboard, near, timer, raf, turn = 0;
+  let active, cursor, keyboard, preferKeys = false, near, timer, raf, turn = 0;
 
   function stop() {
     clearTimeout(timer);
@@ -19,7 +19,7 @@
   }
 
   function refresh() {
-    const next = cursor || keyboard || (touch.matches && near);
+    const next = (preferKeys && keyboard) || cursor || keyboard || (touch.matches && near);
     if (!next || document.hidden || motion.matches || connection?.saveData) return stop();
     if (next === active) return;
     stop();
@@ -48,13 +48,14 @@
     card.addEventListener('pointerenter', e => {
       if (e.pointerType === 'touch') return;
       cursor = item;
+      preferKeys = false;
       refresh();
     });
     const leave = () => { if (cursor === item) { cursor = null; refresh(); } };
     card.addEventListener('pointerleave', leave);
     card.addEventListener('pointercancel', leave);
     card.addEventListener('focusin', e => {
-      if (e.target.matches(':focus-visible')) { keyboard = item; cursor = null; refresh(); }
+      if (e.target.matches(':focus-visible')) { keyboard = item; preferKeys = true; refresh(); }
     });
     card.addEventListener('focusout', e => {
       if (keyboard === item && !card.contains(e.relatedTarget)) { keyboard = null; refresh(); }
