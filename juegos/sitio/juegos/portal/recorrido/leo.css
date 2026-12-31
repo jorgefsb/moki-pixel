@@ -1,0 +1,89 @@
+@import url('./curva.css?v=3');
+/* Dyad · Leo. Only the shared viewer for this chapter loads these rules. */
+.arc.leo{--soft:#abdfcf;--warm:#ffd195;--wash:#152023}
+.leo .arc-head{padding-block:10px}
+.leo .name{font:400 clamp(24px,2.7cqw,38px)/1.06 Georgia,serif}
+.leo .tools{gap:16px}
+.leo .reflection-intro{padding:clamp(20px,2.2cqw,36px) clamp(16px,3cqw,40px) 18px}
+.leo .reflection-intro h3{font-size:clamp(31px,3.15cqw,49px);max-width:34ch}
+.leo .reflection-intro p{max-width:80ch;color:#e1dccf;margin-top:9px}
+.leo .reflection-intro .by{font-size:13px;margin:12px 0}
+.leo .reflect{background:radial-gradient(ellipse at 87% 15%,#24484459,transparent 61%)}
+.leo .sketch{margin:0 clamp(16px,3cqw,40px);height:clamp(160px,17cqw,240px);background:repeating-linear-gradient(#b1dfc81c 0 1px,#162325 1px 12.5%);border:1px solid #b4eadb29;border-radius:12px}
+.leo .ink{background:var(--soft);border-color:#0e2021;z-index:1}
+.leo .ink,.leo .marks,.leo .sketch-trace{pointer-events:none}
+.leo .sketch-trace path,.leo .trace.mine path{stroke:#a8ead8;stroke-width:3px}
+.leo .trace.mine path{stroke-width:2.5;stroke-dasharray:8 5}
+.leo .minePin{position:absolute;box-sizing:border-box;pointer-events:none;background:var(--soft);width:13px;height:13px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #08181c}
+.leo .track .ink{display:none}
+.leo .track .dot{z-index:2}
+.leo .your-notes b{color:#abf3d8}
+.leo .your-notes{background:#213f3a6c;padding:14px;border-radius:9px;border:0}
+.leo .agency[aria-pressed=true]{text-decoration-color:#ffe1ae}
+.leo .trace.choice path{stroke:#f7e5b2;stroke-dasharray:2 6}
+.leo .recall,.leo .reflect .endlinks{padding:18px clamp(16px,3cqw,40px)}
+.leo .recall{gap:12px}
+.leo .range-label{font-size:14px}
+.leo .recall-row{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+.leo .recall-row .skip{justify-self:start}
+.leo .feeling-input{font-size:16px}
+.leo .recall-row .value{font-variant-numeric:tabular-nums;font-size:16px}
+.leo .reflect .skip{font-size:13px;color:#bdc6c1}
+.leo .reflect .endlinks{background:#0e1517}
+.leo .reflect .endlinks .draw{margin-left:0}
+.leo .reflect .endlinks a{margin-inline-start:auto}
+.leo .sketch .marks span{color:#c5e4da}
+.leo .sketch .strokes{inset:24px 0 42px}
+.leo .endlinks .by{max-width:48ch}
+.leo .rail .band b{font-size:clamp(12px,1.05cqw,15px);padding:10px 9px}
+.leo .desired:before{background:#ff8a68}
+.leo .descriptor b{font-weight:400}
+.leo .art-type{line-height:1.35}
+.leo .arc-info dd{font-size:clamp(15px,1.15cqw,19px)}
+.leo .recall-row input[type=range]{accent-color:var(--soft)}
+.leo .rail .dot span{font-size:clamp(12px,1.1cqw,16px)}
+.leo .track .dot i{background:#ffd3b9}
+.leo .track .dot[aria-pressed="true"] i{background:#fb784f}
+.leo .reflect .endlinks .ctrl{white-space:normal}
+.leo .reflect .endlinks .by{width:100%;max-width:none;font-size:13px}
+@container(max-width:930px){
+ .leo .recall{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .leo .tools{gap:12px}
+ .leo .recall-row .value{font-size:14px}
+ .leo .tools{font-size:13px}
+}
+@container(max-width:680px){
+ .leo .recall{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;padding-block:16px}
+ .leo .rail{min-width:calc(var(--n)*121px)}
+ .leo .rail .dot span{font-size:14px}
+ .leo .arc-info{min-height:238px}
+ .leo .descriptor{display:none}
+ .leo .reflection-intro p{font-size:15px;line-height:1.45}
+ .leo .reflection-intro{padding-block:16px}
+ .leo .name{font-size:23px;white-space:nowrap}
+ .leo .tools{gap:10px}
+ .leo .switch{background:#ffffff0c;color:var(--warm);padding-inline:8px;min-height:44px}
+ .leo .expand{color:var(--warm)}
+ .leo .marks span{font-size:clamp(10px,2.9cqw,13px)}
+ .leo .reflect .endlinks{gap:8px 16px}
+ .leo .reflect .endlinks .ctrl{flex:1 0 50%}
+ .leo .reflect .endlinks .by{line-height:1.5}
+ .leo .sketch .marks{bottom:12px}
+ .leo .recall-row .skip{font-size:13px}
+ .leo .arc-info dd{font-size:15px}
+}
+@container(max-width:365px){
+ .leo .arc-head{padding:8px 9px;gap:7px}
+ .leo .name{font-size:21px}
+ .leo .tools{font-size:12px;gap:7px}
+ .leo .switch{padding:7px}
+ .leo .reflect .endlinks a{margin-left:0}
+}
+.leo.embedded .expand{display:none}
+.leo .tools .switch{border:1px solid #ffffff1c}
+.leo .reflect .endlinks .draw{min-height:44px}
+.leo .arc-head .expand:focus-visible,.leo .arc-head .switch:focus-visible{outline:3px solid var(--soft);outline-offset:2px}
+@container(max-width:370px){.leo .sketch{margin-inline:10px}.leo .reflect .endlinks{padding:14px}.leo .rail .dot span{font-size:13px}}
+.leo .early{display:none}
+.leo .ink{box-shadow:0 0 0 2px #0e1517}
+@container(max-width:680px){.leo .early{display:inline-flex;font-size:15px;color:var(--warm)}.leo .reflection-intro{padding-block:14px 8px}.leo .reflection-intro p.by{margin:8px 0 0}}

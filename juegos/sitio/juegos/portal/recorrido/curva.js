@@ -21,23 +21,29 @@
     });
     path.setAttribute('d',d);path.setAttribute('vector-effect','non-scaling-stroke');svg.append(path);return svg;
   }
-  function boot(host){
+  function boot(host,carry){
     if(host.shadowRoot)return;
     const full=host.dataset.size==='full';
     const english=host.dataset.lang?host.dataset.lang==='en':document.documentElement.lang.startsWith('en');
     const L=english?1:0,t=(es,en)=>english?en:es,o=p=>p[L];
-    const m=data,points=m.points, n=points.length, outside=n, id=m.id;
+    const m=data,points=m.points,n=points.length,id=m.id;
+    const scope=new AbortController();
+    const leo=id==='dyad'&&m.edition==='dyad-leo', embedded=leo&&params.get('sesion')==='1'&&parent!==window;
+    const hasCoda=!leo,total=n+Number(hasCoda);
+    const back=t('Volver a Leo','Back to Leo');
+    let blindNow=carry?.blind??(leo||params.get('recuerdo')==='1');
     const book=host.attachShadow({mode:'open'}), css=el('link');css.rel='stylesheet';css.href=appRoot+'curva.css?v=3';
-    const root=el('div','arc '+id+(full?' full':''));root.lang=t('es-MX','en-US');root.setAttribute('role','region');root.setAttribute('aria-label',t('Curva emocional del jugador','Player emotion curve')+' · '+m.game);
+    if(leo)css.href=appRoot+'leo.css?v=04a';
+    const root=el('div','arc '+id+(leo?' leo':'')+(embedded?' embedded':'')+(full?' full':''));root.lang=t('es-MX','en-US');root.setAttribute('role','region');root.setAttribute('aria-label',t('Curva emocional del jugador','Player emotion curve')+' · '+m.game);
     const status=el('span','sr');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
-    let active=safeInt(params.get('momento'),1,n+1)-1, hasAgency=points.every(x=>Number.isFinite(x.o));
+    let active=carry?.active??(safeInt(params.get('momento'),1,total)-1), hasAgency=points.every(x=>Number.isFinite(x.o));
     const head=el('div','arc-head');
-    const goFull=(language=L,i=active,mode='')=>appRoot+'?juego='+id+'&lang='+(language?'en':'es')+'&momento='+(i+1)+mode+'#curva';
-    const about=(lang)=>'/juegos/'+id+'/'+(lang&&id!=='dyad'?'en/':'')+'?lang='+(lang?'en':'es')+'&momento='+(active+1)+'#curva';
-    const game=a(about(L),m.game,'name');head.append(game);
+    const goFull=(language=L,i=active,mode='')=>appRoot+'?juego='+(leo?m.edition:id)+'&lang='+(language?'en':'es')+'&momento='+(i+1)+mode+'#curva';
+    const about=(lang)=>leo?m.url[lang]:'/juegos/'+id+'/'+(lang&&id!=='dyad'?'en/':'')+'?lang='+(lang?'en':'es')+'&momento='+(active+1)+'#curva';
+    const game=a(about(L),m.game,'name');if(leo)game.title=back;head.append(game);
     const sub=el('div','descriptor');sub.append(el('b','',t('Curva emocional del jugador','Player emotion curve')),el('span','',t('Toca el hilo para recorrer la historia.','Tap the thread to follow the story.')));head.append(sub);
     const kit=el('div','tools');
-    const extraLink=a(full?about(L):goFull(),full?t('← Conocerlo','← Discover'):t('Ampliar ↗','Expand ↗'),'expand');
+    const extraLink=a(full?about(L):goFull(),leo?'← '+back:full?t('← Conocerlo','← Discover'):t('Ampliar ↗','Expand ↗'),'expand');
     const lang=a(goFull(1-L),t('English','Español'),'switch');lang.hreflang=t('en-US','es-MX');lang.lang=lang.hreflang;
     kit.append(extraLink,lang);head.append(kit);
     const display=el('div','intent'), hero=el('div','arc-hero'), visual=el('div','arc-art'), image=el('img','scene');
@@ -50,15 +56,15 @@
     const info=el('div','arc-info');const facts=el('dl'), lines=[];
     const terms=[[t('Qué haces','You do'),'a'],[t('Qué ves','You see'),'v'],[t('Qué oyes','You hear'),'h'],[t('Cámara','Camera'),'c']];
     for(const [txt,field] of terms){let item=el('div','pair'), value=el('dd');item.append(el('dt','',txt),value);facts.append(item);lines.push([field,value])}
-    const other=el('div','outside');other.append(el('h4','',o(m.extra[0])),el('p','',o(m.extra[1])));other.hidden=true;
+    const other=el('div','outside');if(hasCoda)other.append(el('h4','',o(m.extra[0])),el('p','',o(m.extra[1])));other.hidden=true;
     const controls=el('div','seeking'), prev=action(t('← Atrás','← Back'),()=>choose(active-1,true)), next=action(t('Siguiente →','Next →'),()=>choose(active+1,true),'ctrl hot');
     const index=el('span','pos');controls.append(prev,next,index);info.append(facts,other,controls);hero.append(visual,info);
     const panel=el('div','arc-panel'), viewport=el('div','viewport'), rail=el('div','rail'), track=el('div','track');const dots=[],groups=[];
     viewport.setAttribute('aria-label',t('Momentos. Usa las flechas para explorar.','Moments. Use the arrow keys to explore.'));viewport.setAttribute('role','group');
-    const total=n+1;rail.style.setProperty('--n',total);
+    rail.style.setProperty('--n',total);
     const tag=t('Fuera','Outside');
-    const phases=[...m.places,{k:'?',b:'#151415',n:[tag,tag]}];
-    const all=[...points,{e:['Sorpresa','Surprise'],i:5,k:'?',s:m.extraLive?1:0}];
+    const phases=leo?m.places:[...m.places,{k:'?',b:'#151415',n:[tag,tag]}];
+    const all=leo?points:[...points,{e:['Sorpresa','Surprise'],i:5,k:'?',s:m.extraLive?1:0}];
     for(const phase of phases){
       let count=all.filter(p=>p.k===phase.k).length;
       const box=el('div','band'+(phase.k==='?'?' unknown':''));box.style.flex=count+' 0 0';box.style.backgroundColor=phase.b;
@@ -74,7 +80,7 @@
       const area=phases.find(z=>z.k===p.k);
       dot.setAttribute('aria-label',(i+1)+' · '+o(area.n)+' · '+o(p.e)+(i===n?'':' · '+t('Intensidad ','Intensity ')+p.i+'/10')+(p.s?'':t(' · Idea',' · Proposal')));
       dot.setAttribute('aria-pressed','false');dot.tabIndex=-1;dots.push(dot);track.append(dot);
-      dot.onkeydown=e=>{const v={ArrowLeft:active-1,ArrowRight:active+1,Home:0,End:n}[e.key];if(v==null)return;e.preventDefault();choose(v,true);dots[active].focus({preventScroll:true})};
+      dot.onkeydown=e=>{const v={ArrowLeft:active-1,ArrowRight:active+1,Home:0,End:total-1}[e.key];if(v==null)return;e.preventDefault();choose(v,true);dots[active].focus({preventScroll:true})};
     });
     rail.append(track);viewport.append(rail);const flow=el('div','flow');flow.append(el('span','',o(m.end)),el('span','',o(m.to)));const hint=el('div','scroll-tip',t('Desliza la curva y toca un punto','Slide along the curve and tap a dot'));hint.append(el('b','','↔'));hint.hidden=true;panel.append(hint,viewport,flow);
     const meta=el('div','under'),legend=el('div','legend'),sublabel=el('span','desired',t('Intensidad buscada','Intended intensity'));
@@ -97,7 +103,7 @@
     dev.append(summary,emphasis,acting,neutral);
     const methodLine=el('div','note-box'),why=el('p','why');if(hasAgency)methodLine.append(why);methodLine.append(dev,para);prompt.append(question,methodLine);
     const credits=el('div','endlinks');
-    let hello=a(o(m.url),t('Jugar ','Play ')+m.game+' ↗','ctrl hot');credits.append(hello);
+    let hello=a(o(m.url),leo?back:t('Jugar ','Play ')+m.game+' ↗','ctrl hot');credits.append(hello);
     if(id==='dyad')credits.append(el('span','by',t('Basado en el GDD de Mihai Pohontu, en colaboración con Moki Studio.','Based on the game design document by Mihai Pohontu, in collaboration with Moki Studio.')));
     const send=action(t('Copiar este momento','Copy this moment'),async()=>{
       const target=new URL(goFull(),location.origin);
@@ -106,8 +112,8 @@
     },'draw');credits.append(send);
     display.append(hero,panel,meta,prompt,credits);
     const debrief=el('div','reflect');debrief.hidden=true;
-    const intro=el('div','reflection-intro'), dh=el('h3','',t('¿Dónde cambió algo para ti?','Where did something shift for you?'));dh.tabIndex=-1;
-    intro.append(dh,el('p','',t('Dibuja tu propia intensidad de 0 a 10. Ponles nombre a tres momentos. Si no pasaste por uno, déjalo en blanco. Este dibujo vive sólo en esta pestaña y se borra al recargar.','Plot your own intensity from 0 to 10. Name three moments. Leave any you missed blank. This sketch stays in this tab and disappears when you reload.')));
+    const intro=el('div','reflection-intro'), dh=el('h3','',leo?t('¿Qué sentiste con Leo?','How did it feel to be with Leo?'):t('¿Dónde cambió algo para ti?','Where did something shift for you?'));dh.tabIndex=-1;
+    intro.append(dh,el('p','',leo?t('Toca el dibujo para marcar qué tan intenso fue cada momento, de 0 a 10. Si quieres, escribe una palabra. Puedes dejar espacios en blanco. Todo se borra al salir o recargar.','Tap the graph to mark how intense each moment felt, from 0 to 10. Add a word if you like. Leave any blank. Your sketch disappears when you leave or reload.'):t('Dibuja tu propia intensidad de 0 a 10. Ponles nombre a tres momentos. Si no pasaste por uno, déjalo en blanco. Este dibujo vive sólo en esta pestaña y se borra al recargar.','Plot your own intensity from 0 to 10. Name three moments. Leave any you missed blank. This sketch stays in this tab and disappears when you reload.')));
     const sketch=el('div','sketch'), strokes=el('div','strokes'), fields=el('div','recall');const mem=[];
     const redraw=()=>{
       strokes.replaceChildren();const list=mem.map(r=>r.touched?Number(r.range.value):null);
@@ -117,14 +123,28 @@
         const p=el('span','ink',String(y));p.style.left=x/10+'%';p.style.top=(100-10*y)+'%';strokes.append(p)});
       const ln=document.createElementNS(SVG,'path');ln.setAttribute('d',path);ln.setAttribute('vector-effect','non-scaling-stroke');diagram.append(ln);strokes.prepend(diagram);
     };
+    function overlay(){
+      track.querySelectorAll('.mine,.minePin').forEach(x=>x.remove());
+      if(!mem.some(r=>r.touched))return;
+      const trace=strokes.querySelector('svg').cloneNode(true);
+      trace.setAttribute('class','trace mine');track.insertBefore(trace,dots[0]);
+      mem.forEach((row,i)=>{
+        if(!row.touched)return;
+        const pin=el('span','minePin');
+        pin.setAttribute('aria-hidden','true');pin.style.left=(i+.5)*100/n+'%';
+        pin.style.top=(100-10*Number(row.range.value))+'%';track.insertBefore(pin,dots[0])
+      })
+    }
     function mark(i,value){const r=mem[i];r.touched=true;r.range.value=Math.round(Math.max(0,Math.min(10,value)));r.out.textContent=r.range.value;redraw()}
     m.recall.forEach((place,i)=>{
       const group=el('div','recall-row');const cap=el('label','range-label',o(place)),r=el('input');r.type='range';r.min='0';r.max='10';r.step='1';r.value='5';r.setAttribute('aria-label',o(place)+' · '+t('intensidad','intensity'));
       const out=el('output','value','·'),words=el('input','feeling-input');words.type='text';words.autocomplete='off';words.spellcheck=false;words.maxLength=38;words.placeholder=t('Una palabra','One word');words.setAttribute('aria-label',o(place)+' · '+t('¿Qué sentiste?','What did you feel?'));
       cap.append(out,r);const row={range:r,out,touched:false,words};mem.push(row);r.oninput=()=>mark(i,r.value);r.onclick=()=>mark(i,r.value);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mark(i,r.value)}};
-      const skip=action(t('Omitir','Skip'),()=>{row.touched=false;r.value='5';out.textContent='·';words.value='';redraw()},'skip');
+      const skip=action(leo?t('Borrar','Clear'):t('Omitir','Skip'),()=>{row.touched=false;r.value='5';out.textContent='·';words.value='';redraw()},'skip');
+      if(leo)skip.setAttribute('aria-label',t('Borrar ','Clear ')+o(place));
       group.append(cap,words,skip);fields.append(group);
     });
+    if(leo&&carry)carry.notes.forEach(([used,value,note],i)=>{if(used)mark(i,value);mem[i].words.value=note});
     fields.style.setProperty('--sections',mem.length);sketch.append(strokes);
     const marks=el('div','marks');m.recall.forEach(p=>marks.append(el('span','',o(p))));sketch.append(marks);
     let held=false;
@@ -134,14 +154,48 @@
     strokes.onlostpointercapture=strokes.onpointercancel=()=>{held=false};
     const result=el('div','your-notes'); result.hidden=true;
     const reset=action(t('Borrar dibujo','Clear drawing'),()=>{mem.forEach(r=>{r.touched=false;r.out.textContent='·';r.range.value='5';r.words.value=''});redraw()},'draw');
-    const compare=action(t('Ver la intención','View design intent'),()=>mode(false,true),'ctrl hot');
-    const sketchnav=el('div','endlinks');sketchnav.append(compare,reset,a(o(m.url),t('Volver al juego','Back to the game'),'draw'));
+    const compare=action(leo?t('Ver la intención','See the design'):t('Ver la intención','View design intent'),()=>mode(false,true),'ctrl hot');
+    const sketchnav=el('div','endlinks');sketchnav.append(compare,reset,a(o(m.url),leo?back:t('Volver al juego','Back to the game'),'draw'));
+    if(leo){
+      sketchnav.append(credits.querySelector('.by').cloneNode(true));
+      intro.append(el('p','by',t('Después puedes compararlo con lo que imaginamos. Hay detalles de otras rutas.','Then compare it with what we imagined. You’ll see details from other paths.')));
+      // A reflection never leaves the document. Only language and the moment are part of the public link.
+      lang.onclick=e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        e.preventDefault();
+        const next=host.cloneNode(true);next.dataset.lang=english?'es':'en';
+        const dest=new URL(lang.href);
+        if(embedded)dest.searchParams.set('sesion','1');
+        try{history.replaceState(null,'',dest)}catch{}
+        document.documentElement.lang=english?'es-MX':'en-US';
+        document.title='Dyad · Leo · '+t('Player emotion curve','Curva emocional del jugador')+' · Moki Studio';
+        document.querySelector('#title').textContent=document.title;
+        const nav=document.querySelector('nav');
+        if(nav)for(const a of nav.querySelectorAll('a')){
+          if(a.href.includes('?juego=')){
+            const u=new URL(a.href);u.searchParams.set('lang',next.dataset.lang);a.href=u;
+            if(u.searchParams.get('juego')==='dyad')a.textContent=english?'Dyad · Clásica':'Dyad · Classic';
+          }else{a.textContent=english?'MOKI / Juegos':'MOKI / Games';a.href='/juegos/portal/'+(english?'':'en/')+'#juegos'}
+        }
+        scope.abort();observer?.disconnect();host.replaceWith(next);
+        boot(next,{active,blind:blindNow,notes:mem.map(r=>[r.touched,r.range.value,r.words.value])})
+      };
+      const shortcut=action(t('Ver la intención','See the design'),()=>mode(false,true),'draw early');
+      intro.append(shortcut);
+      if(embedded){
+        const resume=e=>{e.preventDefault();parent.postMessage({type:'dyad.04.resume',language:english?'en':'es'},location.origin)};
+        [game,extraLink,hello,sketchnav.querySelector('a')].forEach(a=>a.onclick=resume);
+        window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing&&host.isConnected)resume(e)}, {signal:scope.signal});
+      }
+    }
     debrief.append(intro,sketch,fields,sketchnav);
     function mode(blind,move){
+      blindNow=blind;
+      if(leo){status.hidden=blind;status.textContent='';if(!blind)overlay()}
       result.replaceChildren();
       const marked=mem.map((r,i)=>r.touched||r.words.value.trim()?o(m.recall[i])+' '+(r.touched?r.range.value+'/10':'')+(r.words.value.trim()?' · '+r.words.value.trim():''):null).filter(Boolean);
       if(!blind&&marked.length){
-        result.append(el('b','',t('Así lo viviste tú','Your own experience')));
+        result.append(el('b','',leo&&mem.some(r=>r.touched)?t('Tu recorrido en verde','Your journey in green'):t('Así lo viviste tú','Your own experience')));
         marked.forEach(s=>result.append(el('span','',s)));
         meta.append(result);result.hidden=false;
       }else result.hidden=true;
@@ -163,7 +217,7 @@
       const picture=proposal?points[0]:p;
       const url=picture.p.startsWith('/')?picture.p:appRoot+picture.p;
       if(image.getAttribute('src')!==url)image.src=url;
-      image.alt=proposal?o(m.extra[0]):o(p.v);art.textContent=id==='dyad'?(p.s? t('Fondo del juego · imagen fija','In-game still background'):t('Referencia visual · escena propuesta','Visual reference · proposed scene')):o(picture.art||m.art);
+      image.alt=proposal?o(m.extra[0]):o(p.v);art.textContent=leo?o(picture.art||m.art):id==='dyad'?(p.s? t('Fondo del juego · imagen fija','In-game still background'):t('Referencia visual · escena propuesta','Visual reference · proposed scene')):o(picture.art||m.art);
       num.textContent=proposal?'✳':String(active+1).padStart(2,'0');label.textContent=o(phase.n);
       test.textContent=p.s?o(m.playLabel):t('En diseño','In design');test.classList.toggle('draft',!p.s);
       title.textContent=o(p.e);index.textContent=proposal?'✳':(active+1)+' / '+n;
@@ -176,8 +230,9 @@
       game.href=about(L);extraLink.href=full?about(L):goFull();lang.href=goFull(1-L);
       if(move)center(true);
     }
-    root.append(head,display,debrief,status);root.style.visibility='hidden';css.onload=()=>{root.style.visibility='';center(false)};css.onerror=()=>{book.replaceChildren(el('slot'))};book.append(css,root);choose(active,false);mode(params.get('recuerdo')==='1',false);
-    if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>center(false)).observe(viewport);
+    root.append(head,display,debrief,status);root.style.visibility='hidden';css.onload=()=>{root.style.visibility='';center(false);if(leo&&carry)lang.focus({preventScroll:true})};css.onerror=()=>{book.replaceChildren(el('slot'))};book.append(css,root);choose(active,false);mode(blindNow,false);
+    const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(()=>center(false));
+    observer?.observe(viewport);
   }
   document.querySelectorAll('[data-moki-arc]').forEach(boot);
 })();
