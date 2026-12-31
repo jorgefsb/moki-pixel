@@ -32,7 +32,7 @@ section{grid-template-columns:1fr}article p{font-size:20px}section img{max-heigh
 <link rel="stylesheet" href="diario/cuaderno.css?v=3"><link rel="preload" as="style" href="/juegos/portal/recorrido/curva.css?v=3">
 <script>const chosen=new URLSearchParams(location.search).get('lang');let pref='es';try{pref=localStorage.getItem('moki-language')||'es'}catch{}const en=(chosen||pref)==='en';if(en){document.documentElement.lang='en-US';document.title='Dyad · The last frame — Moki Studio'}</script>
 <script defer src="/juegos/portal/recorrido/dyad.js?v=3"></script><script defer src="/juegos/portal/recorrido/curva.js?v=3"></script><script defer src="jugar/story.js?v=021c"></script><script defer src="jugar/cast/spans.js?v=021"></script><script defer src="diario/escena.js?v=3"></script>
-<link rel="stylesheet" href="moodboard/entrada.css?v=1">
+<link rel="stylesheet" href="moodboard/entrada.css?v=2"><script defer src="moodboard/cuadros.js?v=2"></script>
 </head><body>
 <header id="inicio"><a class="m-brand" href="/"><strong>MOK<i>I</i></strong></a><nav aria-label="Dyad"><a lang="es-MX" href="/juegos/portal/#juegos">Juegos</a><a lang="en-US" href="/juegos/portal/en/#juegos">Games</a><a href="#diario"><span lang="es-MX">Diario</span><span lang="en-US">Diary</span></a><a href="#curva"><span lang="es-MX">Curva<span class="desktop"> emocional</span></span><span lang="en-US"><span class="desktop">Emotion </span>Curve</span></a><a class="desktop" href="#historias"><span lang="es-MX">Historias</span><span lang="en-US">Stories</span></a><a href="#estudios"><span lang="es-MX">Arte</span><span lang="en-US">Art</span></a></nav><div class="langs"><a data-switch="en" href="?lang=en" lang="es-MX" aria-label="English">EN</a><a data-switch="es" href="?lang=es" lang="en-US" aria-label="Español">ES</a></div><a class="play quick" lang="es-MX" href="./jugar/?lang=es">Jugar</a><a class="play quick" lang="en-US" href="./jugar/?lang=en">Play</a></header>
 <main>
@@ -55,18 +55,106 @@ section{grid-template-columns:1fr}article p{font-size:20px}section img{max-heigh
 <section id="diario">
 <div class="press"><div class="content">
 <div class="strap"><span><img src="jugar/eco.svg" alt="Dyad"><b lang="es-MX">Diario de desarrollo</b><b lang="en-US">Development diary</b></span>
-<div class="jump"><a href="#curva" lang="es-MX">Curva emocional</a><a href="#curva" lang="en-US">Emotion curve</a>
+<div class="jump"><a href="#videos" lang="es-MX">Cortos</a><a href="#videos" lang="en-US">Shorts</a><a href="#sangre">Blood</a><a href="#comparativa">Moodboard</a><a href="#curva" lang="es-MX">Curva emocional</a><a href="#curva" lang="en-US">Emotion curve</a>
 <a href="#historias" lang="es-MX">Historias ↓</a><a href="#historias" lang="en-US">Stories ↓</a></div></div>
+<div class="takeNotes" id="mirada">
+<div class="journalIssue"><span lang="es-MX">31 dic 2026　 /　 Ensayo 02 · 3D</span><span lang="en-US">Dec 31, 2026　 /　 3D study · 02</span><a href="#videos"><span lang="es-MX">Ver los dos cortos ↓</span><span lang="en-US">Watch both shorts ↓</span></a></div>
+<div lang="es-MX"><h2>Me vio antes de sonreír.</h2><p class="dek">En la azotea, Inés está viendo una foto. Te acercas. Tarda un instante en voltear. En ese instante queremos que te den ganas de quedarte.</p></div>
+<div lang="en-US"><h2>She saw me before she smiled.</h2><p class="dek">On the rooftop, Inés is looking at a photograph. You walk over. There’s a beat before she turns. We want that beat to make you feel like staying.</p></div>
+<div class="takeCredit"><span lang="es-MX"><b>Ensayo 3D · Blood y WebGL 2</b>Basado en el GDD de Mihai Pohontu, en colaboración con Moki Studio.</span><span lang="en-US"><b>3D study · Blood and WebGL 2</b>Based on the game design document by Mihai Pohontu, in collaboration with Moki Studio.</span></div>
+<figure class="firstLook"><video id="ojosAB" poster="moodboard/ines-ab.jpg" src="moodboard/ines-ab.mp4" controls playsinline muted preload="none" aria-describedby="eyesCap" aria-label="Inés · 01 / 02"></video>
+<figcaption id="eyesCap"><span lang="es-MX">El mismo saludo, a la misma distancia. Izquierda, primer ensayo. Derecha, la nueva mirada. 3 s, sin audio.</span><span lang="en-US">Same greeting, same distance. First pass on the left, new gaze on the right. 3 seconds, silent.</span>
+<a href="moodboard/ines-ab.mp4" download="Dyad-Ines-AB.mp4"><span lang="es-MX">Descargar comparación ↓</span><span lang="en-US">Download comparison ↓</span></a></figcaption></figure>
+<div class="twoNotes">
+<div lang="es-MX"><h3>Primero nos salió una mueca.</h3><p>Levantamos la mejilla de Inés y se nos fue la boca de lado. La vimos cuadro por cuadro. Ahora primero se mueven los ojos, luego gira la cabeza y al final se asoma la sonrisa.</p><p>El pelo todavía parece esculpido. Y en la otra toma, cuando levanta la mano, nos preocupa que parezca un saludo. <strong>Prueba a verla sin sonido.</strong></p><a href="moodboard/?lang=es&amp;toma=ines&amp;v=2">Ver a Inés junto a la referencia ↗</a></div>
+<div lang="en-US"><h3>First we got a grimace.</h3><p>We lifted Inés’s cheek and pulled her mouth sideways. We went through the shot frame by frame. Now her eyes move first, her head follows and the smile comes last.</p><p>Her hair still looks sculpted. And in the other shot, we worry that her raised hand might look like a wave. <strong>Try watching with the sound off.</strong></p><a href="moodboard/?lang=en&amp;toma=ines&amp;v=2">See Inés and the reference side by side ↗</a></div>
+<figure class="badTake"><img loading="lazy" width="960" height="630" src="moodboard/mueca.jpg" alt="Inés"><figcaption lang="es-MX">Descartada · La comisura derecha subía de más.</figcaption><figcaption lang="en-US">Discarded take · One corner of her mouth lifted too far.</figcaption></figure></div>
+<div class="silentTest" id="silencio">
+<figure><video id="linea02" muted playsinline controls poster="moodboard/ines-limite-02.jpg" preload="none" src="moodboard/toma-ines-02.mp4" aria-describedby="gestureLabel"><track kind="captions" src="moodboard/linea-es.vtt" label="Español (México)" srclang="es-MX"><track kind="captions" src="moodboard/linea-en.vtt" label="English (US)" srclang="en-US"></video>
+<figcaption id="gestureLabel"><span lang="es-MX">Inés · 3.25 s. Empieza en silencio. Puedes activar el audio o los subtítulos.</span><span lang="en-US">Inés · 3.25 seconds. Starts muted. Turn on sound or captions anytime.</span></figcaption></figure>
+<div><div class="chapter"><span lang="es-MX">Tu turno　 /　 Justo antes del clic</span><span lang="en-US">Your turn　 /　 Just before the click</span></div>
+<h3><span lang="es-MX">¿Qué leíste en su cara?</span><span lang="en-US">What did you see in her face?</span></h3>
+<div class="sense"><button data-read="hello"><span lang="es-MX">Me está saludando</span><span lang="en-US">She’s saying hi</span></button><button data-read="stop"><span lang="es-MX">Me pide que pare</span><span lang="en-US">She wants me to stop</span></button><button data-read="maybe"><span lang="es-MX">Tengo duda</span><span lang="en-US">I’m not sure</span></button></div>
+<p class="onlyHere" lang="es-MX">Tu respuesta se queda aquí. No se guarda ni se manda.</p><p class="onlyHere" lang="en-US">Your answer stays on this page. We don’t save or send it.</p>
+<div class="reveal" aria-live="polite" aria-atomic="true"></div>
+<details><summary><span lang="es-MX">Leer la frase y la descripción</span><span lang="en-US">Read the line and description</span></summary>
+<p lang="es-MX">Inés se hace hacia atrás, levanta la palma y dice «Espera. Te pedí que no saliera mi cara». Es una línea del guion con voz sintética en español de México.</p><p lang="en-US">Inés leans back and raises her palm. “Wait. I asked you to keep my face out of it.” It’s a scripted line with a synthetic voice in Mexican Spanish.</p></details>
+</div></div>
+<div class="footLinks"><a lang="es-MX" class="play" href="jugar/?lang=es">Jugar La última foto · 0.2.1</a><a lang="en-US" class="play" href="jugar/?lang=en">Play The Last Frame · 0.2.1</a><button data-clip="silencio"><span lang="es-MX">Compartir la prueba</span><span lang="en-US">Share this test</span></button><span role="status"></span></div>
+<p class="onlyHere" lang="es-MX">Las tomas de 3D son del laboratorio de Dyad. La versión 0.2.1 usa imágenes fijas. Basado en el GDD de Mihai Pohontu, en colaboración con Moki Studio.</p>
+<p class="onlyHere" lang="en-US">The 3D footage comes from the Dyad lab. Version 0.2.1 uses still images. Based on the game design document by Mihai Pohontu, in collaboration with Moki Studio.</p>
+</div>
+<div id="fiesta" class="partyNotes">
+<div class="journalIssue"><span lang="es-MX">31 dic 2026　 /　 Ensayo 01 · Graduación</span><span lang="en-US">Dec 31, 2026　 /　 Study 01 · Graduation</span><a href="#comparativa"><span lang="es-MX">Moodboard completo ↓</span><span lang="en-US">Full moodboard ↓</span></a></div>
+<div lang="es-MX"><h2>La fiesta que te estaba esperando.</h2><p class="dek">Siete personas voltearon a vernos al mismo tiempo. Y eso que todavía ni sacábamos la cámara.</p></div>
+<div lang="en-US"><h2>The party that waited for you.</h2><p class="dek">Seven people turned to look at us at once. We hadn’t even taken out the camera.</p></div>
+<div class="splitShots">
+<figure><img loading="lazy" width="960" height="630" src="moodboard/patio-01.jpg" alt=""><figcaption lang="es-MX">01 · Todos parecían estar posando.</figcaption><figcaption lang="en-US">01 · Everyone seemed to be posing.</figcaption></figure>
+<figure><img loading="lazy" width="960" height="630" src="moodboard/patio-02.jpg" alt=""><figcaption lang="es-MX">02 · Inés te reconoce. Atrás siguen las pláticas.</figcaption><figcaption lang="en-US">02 · Inés recognizes you. The conversations behind her go on.</figcaption></figure>
+</div>
+<div class="partyCopy" lang="es-MX"><p>La primera versión nos dio pena ajena. En una fiesta de verdad, la gente ya está platicando cuando llegas. Dejamos que unos invitados nos dieran la espalda y acercamos la cámara a Inés.</p><p>Lo importante viene de la noche anterior. Si acabaste la salida con Leo, quien voltea es él. Si llegaste por tu cuenta, te toca decidir por dónde entrarle a la plática. La prueba es si puedes darte cuenta sin que aparezca un letrero.</p></div>
+<div class="partyCopy" lang="en-US"><p>That first version made us cringe. At a real party, people are already talking when you get there. We turned some guests away from us and moved the camera closer to Inés.</p><p>What matters happened the night before. If you ended the date with Leo, he’s the one who turns. If you came alone, it’s up to you to find a way into the conversation. We want you to notice without a label spelling it out.</p></div>
+<div class="footLinks"><a href="moodboard/?lang=es&amp;toma=patio&amp;v=2" lang="es-MX">Ver la referencia de la fiesta ↗</a><a href="moodboard/?lang=en&amp;toma=patio&amp;v=2" lang="en-US">Compare with the party concept ↗</a><button data-clip="fiesta"><span lang="es-MX">Compartir el antes y después</span><span lang="en-US">Share the comparison</span></button><span role="status"></span></div>
+</div>
+<div id="videos" class="filmNotes">
+<div class="journalIssue"><span lang="es-MX">Detrás de cámaras　 /　 Dos cortos</span><span lang="en-US">Behind the scenes　 /　 Two shorts</span><a href="#sangre"><span lang="es-MX">Qué hace Blood ↓</span><span lang="en-US">What Blood does ↓</span></a></div>
+<div class="takeCredit"><span lang="es-MX"><b>Laboratorio 3D de Dyad · Blood y WebGL 2</b>El primer corto incluye una imagen de referencia de Buzzy. La versión jugable 0.2.1 usa imágenes fijas.</span><span lang="en-US"><b>Dyad 3D lab · Blood and WebGL 2</b>The first short includes a concept image by Buzzy. The playable 0.2.1 release uses still images.</span></div>
+<div class="shortGrid">
+<div><h3 lang="es-MX">¿Quién te vio llegar?</h3><h3 lang="en-US">Who noticed you first?</h3><div lang="es-MX"><video playsinline controls preload="none" poster="moodboard/patio-es.jpg" src="moodboard/diario-patio-es.mp4" aria-label="Graduación"></video><p class="onlyHere">12 s · Sin audio, con arte conceptual</p><a href="moodboard/diario-patio-es.mp4" download>Descargar MP4 ↓</a></div><div lang="en-US"><video playsinline controls preload="none" poster="moodboard/patio-en.jpg" src="moodboard/diario-patio-en.mp4" aria-label="Graduation"></video><p class="onlyHere">12 s · Silent, includes concept art</p><a href="moodboard/diario-patio-en.mp4" download>Download MP4 ↓</a></div></div>
+<div><h3 lang="es-MX">¿Cuándo bajarías la cámara?</h3><h3 lang="en-US">When would you lower the camera?</h3><div lang="es-MX"><video playsinline controls preload="none" poster="moodboard/ines-es.jpg" src="moodboard/diario-ines-es.mp4" aria-label="La mano de Inés"><track kind="captions" srclang="es" label="Español" src="moodboard/diario-es.vtt"></video><p class="onlyHere">13 s · Voz en español, texto en pantalla</p><a href="moodboard/diario-ines-es.mp4" download>Descargar MP4 ↓</a></div><div lang="en-US"><video playsinline controls preload="none" poster="moodboard/ines-en.jpg" src="moodboard/diario-ines-en.mp4" aria-label="Inés’s hand"><track kind="captions" srclang="en" label="English" src="moodboard/diario-en.vtt"></video><p class="onlyHere">13 s · Spanish voice, English text</p><a href="moodboard/diario-ines-en.mp4" download>Download MP4 ↓</a></div></div>
+</div>
+<div class="takeCredit"><span lang="es-MX"><b>Ensayo 3D · Blood y WebGL 2</b>Basado en el GDD de Mihai Pohontu, en colaboración con Moki Studio.</span><span lang="en-US"><b>3D study · Blood and WebGL 2</b>Based on the game design document by Mihai Pohontu, in collaboration with Moki Studio.</span></div><div class="footLinks"><a class="play" lang="es-MX" href="jugar/?lang=es">Jugar la versión 0.2.1</a><a class="play" lang="en-US" href="jugar/?lang=en">Play version 0.2.1</a><a lang="es-MX" href="#silencio">Probar el gesto sin sonido ↑</a><a lang="en-US" href="#silencio">Try the silent gesture ↑</a><a lang="es-MX" href="#opinar">Dar mi opinión ↓</a><a lang="en-US" href="#opinar">Give feedback ↓</a></div>
+</div>
+
+<div id="sangre" class="labNotes">
+<div lang="es-MX"><div class="chapter">Del guion al gesto　　 /　　 31 dic 2026</div>
+<h3>¿Quién decide si Inés sonríe?</h3>
+<p>Imagina que la sacas en una foto después de que te pidió que no lo hicieras. Vuelves a levantar la cámara. ¿A quién le crees si oyes «espera» pero ves una sonrisa?</p>
+<details><summary>Lo que recuerda Blood</summary>
+<p>La noche anterior cuenta. En este ensayo, <a href="https://github.com/anomalyco/blood/blob/v0.0.28/skills/blood/SKILL.md">Blood 0.0.28</a> lleva la historia de la foto, elige la reacción y mueve la cara y el cuerpo de Inés. Compilamos esas reglas a WebAssembly. JavaScript conecta los controles y WebGL 2 dibuja la piel, el pelo y la luz.</p>
+<p>Hicimos dos tomas del mismo saludo y dos de la misma petición. En cada par mantuvimos la decisión y la cámara. Queríamos ver si la cara acompañaba lo que Inés ya había decidido. La voz que escuchas está grabada. Conversar en vivo con ella sigue pendiente.</p></details>
+<details><summary>Los segundos que nos cuesta una mirada</summary>
+<p>Al acercarnos a Inés quitamos detalle donde la cámara no lo ve. El saludo bajó de 188,507 a 149,147 triángulos. La fiesta subió de 324,043 a 353,635. Acercar a una invitada tiene un costo.</p>
+<p>En Chromium, sin aceleración de una tarjeta gráfica, un cuadro del saludo pasó de 753 a 640 ms. El patio empeoró de 555 a 1,056 ms. Al simular una pantalla vertical, el saludo pasó de 1,825 a 1,313 ms y el patio de 1,052 a 987 ms.</p>
+<p>Medianas de seis cuadros después de dos de calentamiento, con lectura de un píxel para esperar al render. SwiftShader, 480 × 315 y 390 × 844. Estos tiempos son del laboratorio. Para el video capturamos cuadro por cuadro a 24 por segundo. Falta medir la fluidez en un celular real.</p></details>
+<details><summary>Cómo revisamos el gesto y qué sigue fallando</summary>
+<p><a href="https://github.com/anomalyco/bloodshot">Bloodshot</a> detectó poco cambio en 61 de los 72 cuadros del saludo original y en 46 del segundo. En la toma de la mano seguimos en 30 de 78, igual que antes. Podemos medir movimiento. Saber si entendiste a Inés requiere verte jugar. La siguiente prueba es quitarle las palabras y ver en qué momento bajas la cámara.</p>
+<p>En esta vuelta usamos Moki Build in Public para mostrar los descartes, Moki Visual Polish para revisar el encuadre y Game Release del Gauntlet de Buen Gusto para separar lo comprobado de lo pendiente. Siguen pendientes el juicio externo y las partidas con público.</p></details>
+<details><summary>Qué nos sirvió de doce proyectos de código abierto</summary>
+<p>Probamos una idea del <a href="https://x.com/0xkense1/status/2135551285080240176" rel="noreferrer">primer hilo</a>. Antes de agregar efectos quitamos los letreros y repetimos el mismo plano. Así vimos la mueca. Del <a href="https://x.com/0xkense1/status/2138372457971200224" rel="noreferrer">segundo hilo</a> nos quedamos con esta lista para la siguiente toma.</p>
+<ul><li><a href="https://github.com/microsoft/playwright" rel="noreferrer">Playwright</a> ya recorre la página, cambia de idioma y reproduce los videos. Moki conserva su ruta de publicación en <a href="https://github.com/cloudflare/workers-sdk" rel="noreferrer">Cloudflare</a>.</li>
+<li>Las guías de <a href="https://github.com/CloudAI-X/threejs-skills" rel="noreferrer">Three.js</a> nos ayudaron a separar luz, material y movimiento. El ensayo usa WebGL directo. Antes de probar <a href="https://github.com/mrdoob/three.js" rel="noreferrer">Three.js</a> r188 con <a href="https://github.com/N8python/n8ao" rel="noreferrer">N8AO</a> hay que resolver la compatibilidad con <a href="https://github.com/pmndrs/postprocessing" rel="noreferrer">postprocessing</a> 6.39.6, que pide una versión anterior a r188.</li>
+<li>Para ropa y superficies probaríamos <a href="https://github.com/RodZill4/material-maker" rel="noreferrer">Material Maker</a>. Para mallas exportadas, <a href="https://github.com/zeux/meshoptimizer" rel="noreferrer">meshoptimizer</a>. Los recursos de <a href="https://github.com/Poly-Haven/polyhavenassets" rel="noreferrer">Poly Haven</a> y su complemento tienen licencias distintas.</li>
+<li>El <a href="https://github.com/ahujasid/mcp-for-blender" rel="noreferrer">puente de Blender</a>, los árboles de <a href="https://github.com/dgreenheck/ez-tree" rel="noreferrer">EZ Tree</a> y <a href="https://github.com/vitejs/vite" rel="noreferrer">Vite</a> pueden esperar. Primero queremos saber si la mano se entiende.</li></ul></details>
+</div>
+<div lang="en-US"><div class="chapter">From the script to her face　　 /　　 Dec 31, 2026</div>
+<h3>Who decides if Inés smiles?</h3>
+<p>Imagine taking a picture of Inés after she asked you to keep her out of it. You lift the camera again. You hear “wait” and see a smile. Which one do you trust?</p>
+<details><summary>What Blood remembers</summary>
+<p>Last night matters. In this study, <a href="https://github.com/anomalyco/blood/blob/v0.0.28/skills/blood/SKILL.md">Blood 0.0.28</a> keeps track of the photo, selects a reaction and moves Inés’s face and body. We compile those rules to WebAssembly. JavaScript connects the controls. WebGL 2 draws skin, hair and light.</p>
+<p>We shot two versions of the same greeting and two of the same request. Each pair uses the same decision and camera. We wanted her face to match what she’d already decided. Her voice is prerecorded. Live conversation is still on our list.</p></details>
+<details><summary>How long does a glance take?</summary>
+<p>We cut detail the camera can’t see up close. The greeting went from 188,507 triangles to 149,147. The courtyard went from 324,043 to 353,635. Bringing one guest closer comes at a cost.</p>
+<p>In Chromium using software rendering, a frame of the greeting went from 753 to 640 ms. The courtyard got slower, from 555 to 1,056 ms. In a simulated portrait viewport, the greeting went from 1,825 to 1,313 ms and the courtyard from 1,052 to 987 ms.</p>
+<p>Median of six frames after two warm-ups, with a one-pixel readback to wait for the draw. SwiftShader at 480 × 315 and 390 × 844. These are lab timings. We captured each frame individually and assembled the video at 24 frames per second. We still need to test on a physical phone.</p></details>
+<details><summary>How we checked the gesture and what’s still off</summary>
+<p><a href="https://github.com/anomalyco/bloodshot">Bloodshot</a> found little change in 61 of 72 frames of the first greeting and 46 of the second. The raised hand stayed at 30 out of 78 both times. We can measure movement. To find out if you understood her, we need to see you play. Next we want to find out when you lower the camera with the sound off.</p>
+<p>We used Moki Build in Public to show the outtakes, Moki Visual Polish for framing and the Game Release profile of Gauntlet de Buen Gusto to separate tested changes from open questions. External review and player sessions are still ahead.</p></details>
+<details><summary>What we took from twelve open source projects</summary>
+<p>We tried something from the <a href="https://x.com/0xkense1/status/2135551285080240176" rel="noreferrer">first thread</a>. Before adding effects, we hid the labels and repeated the shot. That’s when we saw the grimace. The <a href="https://x.com/0xkense1/status/2138372457971200224" rel="noreferrer">second thread</a> got us thinking about the next take.</p>
+<ul><li><a href="https://github.com/microsoft/playwright" rel="noreferrer">Playwright</a> already opens the page, switches languages and plays the clips. Moki uses its existing <a href="https://github.com/cloudflare/workers-sdk" rel="noreferrer">Cloudflare</a> release process.</li>
+<li>These <a href="https://github.com/CloudAI-X/threejs-skills" rel="noreferrer">Three.js guides</a> helped us separate lighting, materials and movement. Our study uses WebGL directly. Before testing <a href="https://github.com/mrdoob/three.js" rel="noreferrer">Three.js</a> r188 with <a href="https://github.com/N8python/n8ao" rel="noreferrer">N8AO</a>, we’d have to resolve a version mismatch. <a href="https://github.com/pmndrs/postprocessing" rel="noreferrer">postprocessing</a> 6.39.6 requires an earlier release.</li>
+<li>We’d try <a href="https://github.com/RodZill4/material-maker" rel="noreferrer">Material Maker</a> for fabrics and surfaces and <a href="https://github.com/zeux/meshoptimizer" rel="noreferrer">meshoptimizer</a> for exported meshes. <a href="https://github.com/Poly-Haven/polyhavenassets" rel="noreferrer">Poly Haven</a> assets and the add-on have different licenses.</li>
+<li>The <a href="https://github.com/ahujasid/mcp-for-blender" rel="noreferrer">Blender bridge</a>, <a href="https://github.com/dgreenheck/ez-tree" rel="noreferrer">EZ Tree</a> and <a href="https://github.com/vitejs/vite" rel="noreferrer">Vite</a> can wait. First we want to see if the hand makes sense.</li></ul></details></div>
+</div>
 <div id="comparativa">
 <div class="mbShots"><a href="moodboard/?lang=es&amp;toma=patio" lang="es-MX"><span><b>Referencia · Buzzy</b></span><span><b>Prototipo 3D · Blood</b></span></a><a href="moodboard/?lang=en&amp;toma=patio" lang="en-US"><span><b>Reference · Buzzy</b></span><span><b>3D prototype · Blood</b></span></a></div>
-<div lang="es-MX"><small>31 dic 2026 · Laboratorio 3D · Primera vuelta</small>
-<h3>¿Por qué todos me están viendo?</h3><p>Queríamos que alguien te reconociera en una fiesta. Nos salió una fila de siete personas posando para la foto. Abrimos el juego, tapamos los nombres y pusimos la escena junto a la referencia.</p>
-<p>Al volver a verla, fíjate en las manos de Inés y en quién sigue platicando cuando llegas.</p>
+<div lang="es-MX"><small>31 dic 2026 · Laboratorio 3D · Segunda vuelta</small>
+<h3>Lo que imaginamos y lo que salió.</h3><p>En la referencia, un salón lleno de pláticas. En nuestro patio, una invitada que te busca con la mirada.</p><p>Entra a las 19 comparaciones. Puedes cambiar de vuelta en la fiesta, el saludo y el gesto de Inés. Fíjate en lo que hacen los dedos cuando pide que pares.</p>
 <a class="play" href="moodboard/?lang=es">Abrir el moodboard　↗</a>
 <a href="moodboard/?lang=es&amp;toma=gesto">Comparar en movimiento</a></div>
-<div lang="en-US"><small>Dec 31, 2026 · 3D lab · First pass</small>
-<h3>Why is everybody looking at me?</h3><p>We wanted someone to recognize you at a party. We got seven people posing for a picture. We opened the game, hid the names and set the shot next to our reference.</p>
-<p>Look at Inés’s hands and see who keeps talking when you walk in.</p>
+<div lang="en-US"><small>Dec 31, 2026 · 3D lab · Second pass</small>
+<h3>What we pictured and what we got.</h3><p>In the reference, a room full of conversations. In our courtyard, a guest looking for you.</p><p>Explore all 19 pairs. Switch between passes for the party, the greeting and Inés’s raised hand. Watch what her fingers do when she asks you to stop.</p>
 <a class="play" href="moodboard/?lang=en">Open the moodboard　↗</a>
 <a href="moodboard/?lang=en&amp;toma=gesto">Compare in motion</a></div>
 </div>
@@ -81,7 +169,7 @@ section{grid-template-columns:1fr}article p{font-size:20px}section img{max-heigh
 <p class="words" role="status" id="avisoj"><span lang="es-MX">Preparando la escena…</span><span lang="en-US">Preparing the scene…</span></p>
 </div></div></div></div>
 <div class="content">
-<div class="feedback">
+<div class="feedback" id="opinar">
 <p lang="es-MX"><strong>¿Su reacción te tomó por sorpresa?</strong>¿Qué creíste que iba a pasar cuando elegiste?<span>Tu comentario en GitHub será público. Evita datos personales.</span></p>
 <p lang="en-US"><strong>Did her reaction surprise you?</strong>What did you expect when you made your choice?<span>Comments on GitHub are public. Leave out personal details.</span></p>
 <div class="aside"><a href="https://github.com/jorgefsb/moki-pixel/issues/new?title=Dyad%20%C2%B7%20La%20foto%20del%20s%C3%A1bado&body=Pens%C3%A9%20que%20iba%20a%20pasar%20%E2%80%A6%0ALo%20que%20pas%C3%B3%20fue%20%E2%80%A6%0AMe%20hizo%20sentir%20%E2%80%A6" lang="es-MX" rel="noreferrer" target="_blank">Contarlo en GitHub ↗</a>

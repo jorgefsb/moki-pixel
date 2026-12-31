@@ -166,3 +166,5 @@ dialog .matte{height:calc(100dvh - 87px);aspect-ratio:unset;overflow:auto}
 }
 
 @media (min-width:1101px) and (max-height:831px){.lede{margin-top:22px;margin-bottom:11px}h1{font-size:clamp(40px,4.8vw,72px)}header{min-height:66px}.toolbar{padding-bottom:9px}.duo{margin-top:14px}.wide .matte{aspect-ratio:1.85}.side p{font-size:16px}}
+
+.retake-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:14px}.retake-row a{color:#f4c598;font-size:15px;line-height:1.4;text-underline-offset:5px;padding-block:12px}.retake-row button{font-size:15px;min-height:46px;border:1px solid #edd3aa61;color:#ffeacf;padding:11px 17px;border-radius:32px}
