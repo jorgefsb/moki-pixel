@@ -182,3 +182,5 @@ dialog::backdrop{background:#06090bb8;backdrop-filter:blur(9px)}
 @media(max-height:360px) and (orientation:landscape){.cameraData,.film{font-size:9px}}
 #try{pointer-events:auto}
 .brand:disabled{opacity:1}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}

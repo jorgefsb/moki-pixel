@@ -26,6 +26,8 @@ html[lang^=es] [lang=en],html[lang=en] [lang=es]{display:none}
 @media(max-width:730px){header{gap:12px;font-size:14px}nav{gap:14px}article{min-height:79svh;padding-bottom:7vw;background:linear-gradient(0deg,#0d1114 5%,#0d1114e9 32%,transparent 60%),url(./jugar/img/galeria.webp) 50% top/auto min(105vw,64svh) no-repeat,#0d1114}
 section{grid-template-columns:1fr}article p{font-size:20px}section img{max-height:54vh}footer{text-align:left}.links{gap:14px}small{letter-spacing:.1em}}
 .studies{display:grid;gap:22px}.studies a,.studies img{display:block;width:100%;height:auto;aspect-ratio:auto;max-height:none}.studies a{border-radius:6px;overflow:hidden}.studies a:hover{outline:1px solid var(--gold)}.studies figcaption{margin-top:6px}#estudios{padding-block:clamp(34px,5vw,68px);gap:36px;grid-template-columns:1fr 1.35fr}@media(max-width:730px){#estudios{grid-template-columns:1fr;gap:12px}}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 </style>
 <script>const en=new URLSearchParams(location.search).get('lang')==='en';if(en){document.documentElement.lang='en';document.title='Dyad · The last frame — Moki Studio'}</script>
 </head><body>
@@ -44,8 +46,8 @@ section{grid-template-columns:1fr}article p{font-size:20px}section img{max-heigh
 <section id="idea" style="padding-block:clamp(34px,5vw,70px)">
 <div lang="es"><small>La idea de Dyad</small><h2>Una vida. Muchas posibilidades de amar.</h2><p>«El otro no es un acertijo que resolver. Es un sistema con el cual encontrarte. Y tú también».</p></div>
 <div lang="en"><small>The idea behind Dyad</small><h2>One life. Many ways to love.</h2><p>“The other person is not a puzzle to solve. They are a system for you to encounter. And so are you.”</p></div>
-<div lang="es"><p>Los dos puntos de Echo se acercan sin fundirse. Cada persona conserva su identidad, incluso cuando sus historias se entrelazan.</p><p>Inés y Leo tienen sus propios planes. Pueden reírse contigo, pedir que bajes la cámara o proponerte un encuentro distinto. A veces entender a alguien significa dejarle espacio.</p></div>
-<div lang="en"><p>The two dots in Echo draw close and remain distinct. Each person keeps their identity even as their stories intersect.</p><p>Inés and Leo have their own plans. They can laugh with you, ask you to lower the camera or suggest a different date. Sometimes understanding a person means giving them space.</p></div>
+<div lang="es"><p>Una conversación, una mirada o un silencio pueden cambiar la relación entre dos personas. Los dos puntos de Echo se acercan sin fundirse. Cada persona conserva su identidad, incluso cuando sus historias se entrelazan.</p><p>Inés y Leo tienen sus propios planes. Pueden reírse contigo, pedir que bajes la cámara o proponerte un encuentro distinto. A veces entender a alguien significa dejarle espacio.</p></div>
+<div lang="en"><p>A conversation, a glance or a pause can change the connection between two people. The two dots in Echo draw close and remain distinct. Each person keeps their identity even as their stories intersect.</p><p>Inés and Leo have their own plans. They can laugh with you, ask you to lower the camera or suggest a different date. Sometimes understanding a person means giving them space.</p></div>
 </section>
 <section id="diario">
 <div lang="es"><small>30 dic 2026 · CDMX · v0.2</small><h2>De una tarjeta a una mirada.</h2><p>¿Qué cambia si puedes acercarte a una persona antes de decidir qué decir?</p><p>En la primera prueba elegías frases sobre una ilustración. Ahora entras en una escena y puedes descubrir un detalle en la pared, compartirlo o guardártelo. Prueba a cambiar una sola decisión cuando llegue el sábado.</p></div>
@@ -59,6 +61,7 @@ section{grid-template-columns:1fr}article p{font-size:20px}section img{max-heigh
 <div class="studies">
 <figure><a href="jugar/img/concept-museo.webp"><img loading="lazy" alt="Museo · Museum" src="jugar/img/concept-museo.webp"></a><figcaption lang="es">01 · Museo, voz e interfaz ↗</figcaption><figcaption lang="en">01 · Museum, voice and interface ↗</figcaption></figure>
 <figure><a href="jugar/img/concept-cafe.webp"><img loading="lazy" alt="Cafetería y graduación · Café and graduation" src="jugar/img/concept-cafe.webp"></a><figcaption lang="es">02 · Café y graduación en dos estilos ↗</figcaption><figcaption lang="en">02 · Café and graduation in two styles ↗</figcaption></figure>
+<figure><video controls muted playsinline preload="none" poster="jugar/img/encuentro.webp" src="jugar/img/encuentro.mp4" style="display:block;width:100%;height:auto;aspect-ratio:960/544;border-radius:6px" aria-label="Mirada en el museo / A glance at the museum"></video><figcaption lang="es">03 · Un cruce de miradas en el museo. Concepto de Buzzy con MAGI-2, 4 s, sin sonido. <a href="jugar/img/encuentro.mp4">Ver clip ↗</a></figcaption><figcaption lang="en">03 · A glance across the museum. Silent Buzzy concept using MAGI-2, 4 s. <a href="jugar/img/encuentro.mp4">Watch clip ↗</a></figcaption></figure>
 </div>
 </section>
 </main>
