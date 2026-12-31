@@ -35,6 +35,12 @@ const RETAKES={
       "ines-02.jpg",
       "Los ojos se mueven primero. La mejilla y la comisura ya no suben juntas. El pelo todavía parece tallado y el cuello pierde volumen al girar.|The eyes move first. The cheek and the corner of the mouth now move separately. The hair still looks carved and the neck loses volume as she turns.",
       "¿Te vio antes de sonreír?|Did she see you before she smiled?"
+    ],
+    [
+      "ines-03.jpg",
+      "En la misma toma, Inés afloja la sonrisa y tarda un instante en apartar la mirada. El borde del párpado y el cuello todavía cortan la luz.|In the same shot, Inés lets her smile fade and holds your gaze for a beat. The eyelids and neck still catch the light too sharply.",
+      "¿Se quedó un segundo más?|Did she linger for a second?",
+      3
     ]
   ],
   "gesto": [
@@ -42,6 +48,28 @@ const RETAKES={
       "ines-limite-02.jpg",
       "La misma frase, el mismo encuadre. Inés levanta la mano, se echa hacia atrás y aparta la mirada. El movimiento de los dedos todavía es escaso.|Same line, same framing. Inés raises her hand, draws back and looks away. Her fingers still barely move.",
       "¿Cuándo bajarías la cámara?|When would you lower the camera?"
+    ],
+    [
+      "ines-limite-03.jpg",
+      "Inés abre la mano y luego la baja. El rostro se queda un momento en silencio. La palma se ve más naranja que la mejilla.|Inés opens her hand, then lowers it. Her expression lingers. Her palm looks more orange than her cheek.",
+      "Antes de que hable, ¿qué harías?|Before she speaks, what would you do?",
+      3
+    ]
+  ],
+  "pausa": [
+    [
+      "leo-limite-03.jpg",
+      "El codo de Leo se aleja de la camisa. Ahora se ven los dedos. Todavía mira por encima de nosotros y la mano recibe demasiada luz.|Leo moves his elbow away from his shirt. We can see his fingers now. He still looks past us, and too much light falls on his hand.",
+      "Leo pidió quedar fuera de la foto.|Leo asked to stay out of the photo.",
+      3
+    ]
+  ],
+  "movil": [
+    [
+      "limite-movil-03-@.jpg",
+      "Ahora el primer botón baja la cámara. Leo conserva su límite y te queda una foto. Captura de navegador con pantalla móvil emulada.|The first button now lowers the camera. Leo’s boundary holds, and you still have one shot. Browser capture on an emulated phone screen.",
+      "Levantar la mano cambia la decisión.|A raised hand changes the decision.",
+      3
     ]
   ]
 };
