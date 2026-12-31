@@ -1,0 +1,20 @@
+/* Exclusivo del catálogo. La foto original también es la reserva sin red. */
+.cat .carta .foto img { transform:none }
+.cat .carta .foto video { object-position:50% 50%; pointer-events:none; transition:opacity .24s }
+.cat .carta.b .foto video { object-position:50% 32% }
+.cat .carta.mj .foto video { object-position:2% 60% }
+.cat .carta.prox .foto video { object-position:54% 52% }
+.cat #dyad .foto img { display:block; aspect-ratio:16/9 }
+.cat #dyad .foto video { object-fit:contain; background:#090b10 }
+@media (prefers-reduced-motion:no-preference) {
+  .cat .carta.en-marcha:not(.viva) .foto img { animation:portada-viva 4s ease-in-out infinite alternate }
+  @keyframes portada-viva {
+    0% { transform:scale(1.01) translateX(.2%) }
+    46% { transform:scale(1.09) translateX(-2%) }
+    100% { transform:scale(1.12) translate(2%,1%) }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .cat .carta .foto :is(img,video) { transition:none; animation:none; transform:none }
+  .cat .carta .foto video { display:none }
+}
