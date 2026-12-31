@@ -1,0 +1,13 @@
+#comparativa{display:grid;grid-template-columns:1.23fr 1fr;gap:clamp(24px,4vw,76px);padding:clamp(30px,5vw,78px) 0;align-items:center;border-bottom:1px solid var(--line)}
+#comparativa .mbShots a{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-decoration:none}
+#comparativa span{position:relative;background:center center/cover no-repeat url('patio-01.jpg');display:block;aspect-ratio:1.04}
+#comparativa span:first-child{background-image:url('../jugar/img/concept-cafe.webp');background-size:auto 284%;background-position:17.7% 92.3%}
+#comparativa b{position:absolute;display:inline-block;padding:7px 9px;color:#fff4dc;background:#171412ed;bottom:0;font-size:clamp(11px,.96vw,14px);font-weight:400}
+#diario #comparativa h3{font-size:clamp(34px,3vw,51px);margin:9px 0 15px}
+#diario #comparativa p{font-size:clamp(16px,1.15vw,19px);line-height:1.45;margin:0 0 11px}
+#diario #comparativa div>a:not(.mbShots a){margin:12px 14px 0 0;display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+#diario #comparativa .play{background:var(--gold);padding:12px 18px}
+#diario #comparativa a:hover b{color:var(--gold)}
+#diario #comparativa .mbShots a[lang^=en],#diario #comparativa .mbShots a[lang^=es]{display:none}
+html[lang^=en] #diario #comparativa .mbShots a[lang^=en],html[lang^=es] #diario #comparativa .mbShots a[lang^=es]{display:grid}
+@media(max-width:900px){#comparativa{grid-template-columns:1fr}#comparativa span{aspect-ratio:1.35}#comparativa span:first-child{background-position:13.5% 92.3%}}
