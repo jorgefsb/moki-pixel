@@ -28,9 +28,9 @@
     const L=english?1:0,t=(es,en)=>english?en:es,o=p=>p[L];
     const m=data,points=m.points,n=points.length,id=m.id;
     const scope=new AbortController();
-    const leo=id==='dyad'&&m.edition==='dyad-leo', embedded=leo&&params.get('sesion')==='1'&&parent!==window;
+    const study=id==='dyad'&&m.edition==='dyad-s1', leo=study||(id==='dyad'&&m.edition==='dyad-leo'), embedded=leo&&params.get('sesion')==='1'&&parent!==window;
     const hasCoda=!leo,total=n+Number(hasCoda);
-    const back=t('Volver a Leo','Back to Leo');
+    const back=study?t('Volver al ensayo','Back to S1'):t('Volver a Leo','Back to Leo');
     let blindNow=carry?.blind??(leo||params.get('recuerdo')==='1');
     const book=host.attachShadow({mode:'open'}), css=el('link');css.rel='stylesheet';css.href=appRoot+'curva.css?v=3';
     if(leo)css.href=appRoot+'leo.css?v=04a';
@@ -112,7 +112,7 @@
     },'draw');credits.append(send);
     display.append(hero,panel,meta,prompt,credits);
     const debrief=el('div','reflect');debrief.hidden=true;
-    const intro=el('div','reflection-intro'), dh=el('h3','',leo?t('¿Qué sentiste con Leo?','How did it feel to be with Leo?'):t('¿Dónde cambió algo para ti?','Where did something shift for you?'));dh.tabIndex=-1;
+    const intro=el('div','reflection-intro'), dh=el('h3','',study?t('¿Qué sentiste en la azotea?','How did it feel on the rooftop?'):leo?t('¿Qué sentiste con Leo?','How did it feel to be with Leo?'):t('¿Dónde cambió algo para ti?','Where did something shift for you?'));dh.tabIndex=-1;
     intro.append(dh,el('p','',leo?t('Toca el dibujo para marcar qué tan intenso fue cada momento, de 0 a 10. Si quieres, escribe una palabra. Puedes dejar espacios en blanco. Todo se borra al salir o recargar.','Tap the graph to mark how intense each moment felt, from 0 to 10. Add a word if you like. Leave any blank. Your sketch disappears when you leave or reload.'):t('Dibuja tu propia intensidad de 0 a 10. Ponles nombre a tres momentos. Si no pasaste por uno, déjalo en blanco. Este dibujo vive sólo en esta pestaña y se borra al recargar.','Plot your own intensity from 0 to 10. Name three moments. Leave any you missed blank. This sketch stays in this tab and disappears when you reload.')));
     const sketch=el('div','sketch'), strokes=el('div','strokes'), fields=el('div','recall');const mem=[];
     const redraw=()=>{
@@ -168,7 +168,7 @@
         if(embedded)dest.searchParams.set('sesion','1');
         try{history.replaceState(null,'',dest)}catch{}
         document.documentElement.lang=english?'es-MX':'en-US';
-        document.title='Dyad · Leo · '+t('Player emotion curve','Curva emocional del jugador')+' · Moki Studio';
+        document.title=m.game+' · '+t('Player emotion curve','Curva emocional del jugador')+' · Moki Studio';
         document.querySelector('#title').textContent=document.title;
         const nav=document.querySelector('nav');
         if(nav)for(const a of nav.querySelectorAll('a')){
@@ -183,7 +183,7 @@
       const shortcut=action(t('Ver la intención','See the design'),()=>mode(false,true),'draw early');
       intro.append(shortcut);
       if(embedded){
-        const resume=e=>{e.preventDefault();parent.postMessage({type:'dyad.04.resume',language:english?'en':'es'},location.origin)};
+        const resume=e=>{e.preventDefault();parent.postMessage({type:study?'dyad.s1.resume':'dyad.04.resume',language:english?'en':'es'},location.origin)};
         [game,extraLink,hello,sketchnav.querySelector('a')].forEach(a=>a.onclick=resume);
         window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing&&host.isConnected)resume(e)}, {signal:scope.signal});
       }
