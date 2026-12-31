@@ -72,3 +72,10 @@ html[lang^=es] #diario .partyCopy[lang^=en],html[lang^=en] #diario .partyCopy[la
 @media(orientation:landscape) and (max-height:555px){
 #diario .shortGrid video{max-width:48svh;max-height:85svh}
 }
+
+#diario .takeCredit{max-width:72ch;color:#e6dccd;font:400 clamp(15px,1.1vw,19px)/1.5 Inter,sans-serif;margin:18px 0 23px}
+#diario .takeCredit b{display:block;font-weight:600;color:#efc98d;margin-bottom:4px}
+#diario :is(.takeNotes,.filmNotes,.partyNotes,.labNotes,.silentTest,#opinar){scroll-margin-top:20px}
+#diario #videos .footLinks a{min-height:44px;display:inline-flex;align-items:center}
+#diario #videos .footLinks a[lang^=en],#diario #videos .footLinks a[lang^=es]{display:none}
+html[lang^=en] #diario #videos .footLinks a[lang^=en],html[lang^=es] #diario #videos .footLinks a[lang^=es]{display:inline-flex}
