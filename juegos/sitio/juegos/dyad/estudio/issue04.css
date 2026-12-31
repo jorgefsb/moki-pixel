@@ -1,0 +1,148 @@
+/* Dyad · La azotea. Styles scoped to the journal and its cover. */
+html[lang^=es] #laboratorio [lang^=en],html[lang^=en] #laboratorio [lang^=es]{display:none!important}
+main>article{min-height:clamp(608px,79svh,1020px);padding-block:clamp(48px,6vw,105px);background:linear-gradient(90deg,#080c12f2,#070d14cf 17%,#0b101762 46%,transparent 68%),linear-gradient(0deg,#080d12e3,transparent 45%),url(galeria04.jpg) 50% 45%/cover #16191d}
+main>article h1 img{display:block;width:min(27vw,360px);height:auto;aspect-ratio:auto}
+main>article h1{margin-block:15px 28px}
+main>article p{max-width:28ch;font:400 clamp(26px,2.6vw,41px)/1.13 Georgia,serif;letter-spacing:-.018em;margin-bottom:.6em;text-shadow:0 2px 16px #030609cc}
+main>article .credit{font:400 clamp(14px,1.1vw,17px)/1.35 Inter,system-ui,sans-serif;max-width:46ch;letter-spacing:0;color:#f5edda;margin-bottom:1.7em}
+main>article .links{font-size:15px;max-width:680px;gap:10px 22px}
+main>article .links a{display:inline-flex;align-items:center;min-height:44px}
+main>article .still{font-size:14px;line-height:1.46;color:#dcd4cb;display:block;max-width:56ch;margin-top:14px}
+#diario .issue04{--space04:clamp(45px,6.2vw,98px);--spread04:clamp(32px,4.9vw,82px);--page04:#121b1d;--rule04:#f1f4ed35;--warm04:#f2cea1;--teal04:#9bdfd2;min-width:0}
+#diario .issue04 :is(figure,p,h3,h2,div,span,button){min-width:0}
+#diario .issue04 figure{margin:0;align-self:start;max-width:none;justify-self:stretch}
+#diario .issue04 :is(img,video){display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;border:0;object-fit:contain}
+#diario .issue04 video{background:#090e0f;aspect-ratio:16/9}
+#diario .issue04 .motors04 video{aspect-ratio:1872/696}
+#diario .issue04 figcaption,#diario .issue04 .credit04{font:400 14px/1.5 Inter,system-ui,sans-serif;letter-spacing:0;color:#c6ccc7;max-width:72ch;margin:12px 0 0}
+#diario .issue04 h2{font:400 clamp(43px,4.8vw,79px)/1.02 Georgia,serif;letter-spacing:-.04em;margin:17px 0 22px;text-wrap:balance;color:#fff3e1}
+#diario .issue04 h3{margin:11px 0 15px}
+#diario .issue04 p{font-size:clamp(16px,1.29vw,20px);line-height:1.52}
+#diario .issue04 small{font:600 clamp(11px,.91vw,14px)/1.45 Inter,system-ui,sans-serif;letter-spacing:.085em;color:var(--warm04)}
+#diario .issue04 .links04{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:20px}
+#diario .issue04 a:not(.still04){font-size:clamp(14px,1.04vw,16px);display:inline-flex;align-items:center;min-height:44px;line-height:1.4}
+#diario .issue04 .play{padding:14px 23px}
+#diario .issue04 .still04{display:block;text-decoration:none;cursor:zoom-in}
+#diario .issue04 .still04:hover{outline:1px solid var(--warm04);outline-offset:4px}
+#diario .issue04>.drop04,#diario .issue04>div[id]{padding-block:var(--space04);scroll-margin-top:20px;border-bottom:1px solid var(--rule04)}
+#diario .issue04>.drop04,#diario .issue04 :is(.fork04,.motors04){display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:var(--spread04);align-items:center}
+#diario .issue04>.drop04 figure,#diario .issue04 .motors04 figure{align-self:center}
+#diario .issue04>.drop04 figure .links04{margin-top:3px}
+#diario .issue04 .head04,#diario .issue04 .editions04{display:grid;align-items:center;grid-template-columns:1.1fr 1fr;gap:var(--spread04)}
+#diario .issue04 .head04 p:last-child{margin-bottom:0}
+#diario .issue04 .guide04,#diario .issue04 .steps04{display:flex;align-items:center;justify-content:space-between;gap:8px 23px;flex-wrap:wrap;margin-top:30px}
+#diario .issue04 .guide04{font-size:14px;color:var(--teal04);border-top:1px solid var(--rule04);padding-top:19px}
+#diario .issue04 .guide04 span+span{color:#d2c8b9;font-size:13px}
+#diario .issue04 .graph04{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:clamp(138px,12vw,199px);isolation:isolate;margin:15px 0 26px}
+#diario .issue04 .graph04 svg{position:absolute;inset:0 0 33px;z-index:-1;width:100%;height:calc(100% - 33px);overflow:visible;pointer-events:none}
+#diario .issue04 .graph04 button{position:relative;display:block;color:#ded6cd;border-bottom:1px solid #cdd8d338;font-size:clamp(13px,1.14vw,18px);font-weight:500}
+#diario .issue04 .graph04 button span{position:absolute;bottom:8px;left:0;right:0}
+#diario .issue04 .graph04 button:before{content:'';display:block;position:absolute;top:0;left:50%;height:calc(100% - 33px);border-left:1px dashed #ecdfcf2a}
+#diario .issue04 .graph04 button i{position:absolute;inset:0 0 32px;display:block}
+#diario .issue04 .graph04 button i:after{position:absolute;content:'';left:50%;top:var(--y);width:12px;height:12px;border-radius:50%;border:2px solid #102326;background:#ffe3bb;transform:translate(-50%,-50%)}
+#diario .issue04 .graph04 button:hover,#diario .issue04 .graph04 button[aria-pressed=true]{color:#ffcf8e;border-bottom:2px solid var(--gold);background:linear-gradient(0deg,#ffddad0d,transparent)}
+#diario .issue04 .graph04 button[aria-pressed=true] i:after{width:17px;height:17px;border:3px solid #fff5e4;background:#f96e53;box-shadow:0 0 0 7px #ff775529}
+#diario .issue04 .take04{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(22px,3.6vw,61px);align-items:center}
+#diario .issue04 .take04 figure{align-self:center}
+#diario .issue04 .take04 img{aspect-ratio:16/9;background:#0c1013;object-fit:cover}
+#diario .issue04 .voice04{font:italic clamp(20px,1.8vw,28px)/1.22 Georgia,serif;color:var(--teal04);margin:20px 0 0}
+#diario .issue04 .steps04{justify-content:flex-start;margin-top:14px}
+#diario .issue04 .steps04>span{display:inline-flex;margin-left:auto;gap:18px;align-items:center}
+#diario .issue04 .steps04 b{font-size:13px;letter-spacing:.11em;font-variant-numeric:tabular-nums;color:var(--teal04)}
+#diario .issue04 .steps04 button{font:400 24px/1 Inter,system-ui,sans-serif;display:grid;place-items:center;border:1px solid #c1d5d381;width:49px;height:49px;border-radius:100%}
+#diario .issue04 .steps04 button:hover{border-color:var(--warm04);color:var(--warm04)}
+#diario .issue04 .paper04{border-top:1px solid var(--rule04);padding:0;margin-top:31px;background:transparent}
+#diario .issue04 .paper04+.paper04{margin-top:0}
+#diario .issue04 .paper04 summary{font:400 clamp(23px,2vw,34px)/1.2 Georgia,serif;letter-spacing:-.017em;display:flex;list-style:none;justify-content:space-between;gap:26px;color:var(--warm04);padding:23px 0}
+#diario .issue04 .paper04 summary::-webkit-details-marker{display:none}
+#diario .issue04 .paper04 summary:after{content:'+'}
+#diario .issue04 .paper04[open] summary:after{content:'−'}
+#diario .issue04 :is(.columns04,.reference04,.couplet04){display:grid;gap:clamp(23px,3.4vw,60px);grid-template-columns:repeat(3,minmax(0,1fr));margin:30px 0 13px}
+#diario .issue04 .paper04 :is(.columns04,.couplet04){margin:0 0 25px}
+#diario .issue04 :is(.columns04,.couplet04) h3{font-size:clamp(26px,2.05vw,33px);color:var(--teal04)}
+#diario .issue04 :is(.columns04,.couplet04) p{font-size:clamp(16px,1.14vw,18px)}
+#diario .issue04 :is(.reference04,.couplet04){grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,41px)}
+#diario .issue04 .reference04 img{aspect-ratio:16/9;object-fit:cover}
+#diario .issue04 .fork04{grid-template-columns:1fr 1.13fr}
+#diario .issue04 .fork04 figure{align-self:center}
+#diario .issue04 .fork04 .hint04{font-size:15px;color:var(--teal04)}
+#diario .issue04 .frame04{position:relative;isolation:isolate;display:grid;align-items:end;background:#0c1116;overflow:hidden}
+#diario .issue04 .frame04>div{grid-area:1/1;z-index:1;position:relative;padding:26px;background:linear-gradient(0deg,#080e14fb,#080e14d9 54%,transparent);padding-top:88px}
+#diario .issue04 .frame04 img{grid-area:1/1;aspect-ratio:1.32/1;object-fit:cover;align-self:stretch;height:100%;object-position:center 36%}
+#diario .issue04 .frame04 span{display:block;color:var(--warm04);font:600 12px/1.45 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#diario .issue04 .frame04 p{margin:10px 0 0;font:400 clamp(22px,2vw,34px)/1.15 Georgia,serif;color:#fff2df;text-wrap:pretty}
+#diario .issue04 .answers04{display:flex;flex-direction:column}
+#diario .issue04 .answers04 button{min-height:51px;padding:10px 3px;color:#ffcc94;display:flex;gap:20px;align-items:center;text-align:left;justify-content:space-between;border-top:1px solid var(--rule04)}
+#diario .issue04 .answers04 button:not(.again04):after{content:'↗'}
+#diario .issue04 .answers04 button:hover{color:#fff;background:#d5eae10a}
+#diario .issue04 .answers04 .again04{color:var(--teal04)}
+#diario .issue04 .archive04 h2{max-width:20ch}
+#diario .issue04 .motors04{border-top:1px solid var(--rule04);padding-top:var(--space04)}
+#diario .issue04 .credit04{margin-top:30px}
+#diario .issue04 .editions04>div+div{border-bottom:1px solid var(--rule04)}
+#diario .issue04 .editions04>div+div a{display:flex;justify-content:space-between;min-height:61px;border-top:1px solid var(--rule04);gap:20px;padding-block:12px;text-decoration:none}
+#diario .issue04 .editions04>div+div b{font-size:14px;color:var(--warm04)}
+#diario .issue04 [hidden]{display:none!important}
+@media(max-width:1070px){
+  body>header nav{gap:17px}
+  body>header nav .desktop{display:none}
+  #diario .issue04 .take04{grid-template-columns:1.1fr 1fr}
+  #diario .issue04 .graph04 button span{font-size:13px}
+  #diario .issue04 .frame04>div{padding:80px 20px 18px}
+  main>article .links{max-width:498px}
+}
+@media(max-width:870px){
+  #diario .issue04>.drop04,#diario .issue04 :is(.take04,.fork04,.head04,.editions04,.motors04){grid-template-columns:minmax(0,1fr);gap:18px}
+  #diario .issue04 .head04{gap:0}
+  #diario .issue04 h2{max-width:19ch}
+  #diario .issue04 .columns04{grid-template-columns:minmax(0,1fr);gap:3px}
+  #diario .issue04 p{max-width:63ch}
+  #diario .issue04 .steps04{gap:0 16px}
+  #diario .issue04 .steps04 span{order:-1;flex-basis:100%;margin-bottom:10px}
+  #diario .issue04>.drop04 figure .links04{margin-top:0}
+  #diario .issue04 .frame04 img{aspect-ratio:1.65}
+  main>article{background-position:center,center,65% 48%}
+}
+@media(max-width:730px){
+  main>article{padding:clamp(232px,66vw,374px) var(--gap) 34px;min-height:auto;background:linear-gradient(0deg,#101518 3%,#101518f5 10%,#1015188f 25%,transparent 54%) 50% top/100% calc(min(88vw,510px) + 3px) no-repeat,url(galeria04.jpg) 76% top/auto min(88vw,510px) no-repeat,#101518}
+  main>article .credit{font-size:14px;margin-bottom:17px}
+  main>article h1 img{width:min(58vw,270px)}
+  main>article h1{margin-block:7px 16px}
+  main>article .links{column-gap:19px;row-gap:6px}
+  main>article .still{margin-top:10px;font-size:13px;max-width:39ch}
+  main>article .links a.play{padding:12px 21px}
+  main>article small{font-size:11px;letter-spacing:.1em}
+  #diario .issue04 .steps04{justify-content:space-between}
+  #diario .issue04 .steps04 span{justify-content:space-between;max-width:300px;margin-inline:auto}
+  #diario .issue04 .graph04{height:127px;margin-block:10px 12px}
+  #diario .issue04 .graph04 button span{position:absolute;bottom:9px;font-size:0}
+  #diario .issue04 .graph04 button span:before{content:counter(mark,decimal-leading-zero);font:600 13px/1 Inter,system-ui,sans-serif}
+  #diario .issue04 .graph04{counter-reset:mark}
+  #diario .issue04 .graph04 button{counter-increment:mark}
+  #diario .issue04 .graph04 button[aria-pressed=true] span:before{color:var(--warm04)}
+  #diario .issue04 .guide04{margin-top:10px;padding-top:16px;line-height:1.25;font-size:13px}
+  #diario .issue04 .guide04 span+span{font-size:12px}
+  #diario .issue04 .moment04{color:var(--teal04);margin:0 0 16px;font:italic 23px/1.15 Georgia,serif}
+  #diario .issue04 .take04 figcaption{font-size:12px;margin:6px 0 0}
+  #diario .issue04 .script04 h3{margin:6px 0 14px}
+  #diario .issue04 .frame04 img{aspect-ratio:1.1/1}
+  #diario .issue04 .frame04 p{font-size:21px}
+  #diario .issue04 .frame04>div{padding:85px 15px 17px}
+  #diario .issue04 :is(.reference04,.couplet04){grid-template-columns:1fr;gap:22px}
+  #diario .issue04 .paper04 summary{padding:18px 0}
+  #diario .issue04 .editions04>div+div a{font-size:15px}
+}
+@media(min-width:731px){#diario .issue04 .moment04{display:none}}
+@media(max-width:439px){
+  body>header nav{gap:9px;font-size:14px}
+  body>header nav>a[href="#estudios"]{display:none}
+  #diario .issue04 .graph04 button i:after{width:11px;height:11px}
+  #diario .issue04 .graph04 button[aria-pressed=true] i:after{width:14px;height:14px}
+  #diario .issue04 h2{font-size:39px}
+  #diario .issue04 .frame04 p{font-size:20px}
+  #diario .issue04 .frame04>div{padding-top:124px}
+  #diario .issue04 .frame04 img{height:100%;width:100%;aspect-ratio:1/1.12;object-position:65% 30%}
+  #diario .issue04 .frame04 span{font-size:11px}
+  #diario .issue04 .links04{gap:1px 19px}
+}
+@media(max-width:359px){body>header nav{gap:6px;font-size:13px}main>article .links{gap:5px 13px}main>article .links a{font-size:14px}main>article .links a.play{padding:12px 16px}}
