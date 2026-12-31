@@ -268,8 +268,40 @@ function getNotebook(){
  const advisor=f.opening?(k?T('«Siempre graba ruido. Quizá necesita un poco de silencio al salir del trabajo».','“He records noise all day. Maybe he likes a little quiet after work.”'):T('«Creo que Inés hace bromas cuando le da pena. Pero pregúntale a ella».','“I think Inés jokes when she’s shy. Ask her, though.”')):T('«Fíjate en lo que miran antes de decir algo».','“Notice what they’re looking at before you speak.”');
  return '<small>'+T('Cuaderno de campo','Field notes')+'</small><h2>'+T('Mi libreta','My notebook')+'</h2><p>'+T('Quiero construir un vínculo duradero. Hoy me basta descubrir si queremos volver a vernos.','I want to build a lasting bond. Tonight I want to find out whether we’d like to meet again.')+'</p><h3>'+T('Lo que observé','What I noticed')+'</h3><ul>'+records.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+(!records.length?'<p>'+T('Todavía no he hablado con nadie.','I haven’t met anyone yet.')+'</p>':'')+'<h3>'+T('Lo que Vera imagina','Vera’s guess')+'</h3><p>'+advisor+'</p><p class="faint">'+(storage?T('Partida guardada aquí. Se conservan decisiones, nunca tu voz ni tus frases.','Saved here. Only choices are kept, never your audio or your words.'):T('Esta partida dura hasta que cierres la pestaña.','This session will last until the tab closes.'))+'</p>';
 }
+// The curve is a same-origin reader. Keep this WebGL instance, its Blood memory and any draft alive.
+function openArc(e){
+ if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+ e.preventDefault();
+ const dialog=by('sheet'), url=new URL(e.currentTarget.href);
+ url.searchParams.set('sesion','1');
+ dialog.dataset.reader='leo';
+ const frame=document.createElement('iframe');
+ frame.title=T('Curva emocional de Leo','Leo’s emotion curve');
+ frame.allow="microphone 'none'; camera 'none'";
+ frame.referrerPolicy='no-referrer';frame.id='curveReader';
+ const close=by('close');close.setAttribute('aria-label',T('Volver a Leo','Back to Leo'));
+ frame.src=url;by('inside').replaceChildren(frame);dialog.scrollTop=0;
+ const fromReader=ev=>{
+  if(ev.origin!==location.origin||ev.source!==frame.contentWindow||ev.data?.type!=='dyad.04.resume'||!dialog.open||!frame.isConnected)return;
+  const next=ev.data.language;
+  if((next==='es'||next==='en')&&lang!==next){
+    const draftBefore=input.value;
+    lang=next;if(!ASR().ready(voiceLang))voiceLang=lang;
+    save();
+    try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}
+    render(false);input.value=draftBefore;if(!by('talk').hidden)draft(true)
+  }
+  closeDialog()
+ };
+ window.addEventListener('message',fromReader);
+ dialog.addEventListener('close',()=>{
+   window.removeEventListener('message',fromReader);
+   frame.remove();delete dialog.dataset.reader;close.setAttribute('aria-label',T('Cerrar','Close'))
+ },{once:true});
+ close.focus({preventScroll:true})
+}
 function settings(){
- showDialog('<small>Dyad · Moki Studio</small><h2>'+T('Leo en la azotea','Leo on the roof')+'</h2><p>'+T('Arrastra para cambiar el ángulo o usa las flechas. En la galería habla, escribe o elige qué decir. La graduación se juega con decisiones escritas.','Drag or use the arrow keys to change your view. Speak, type or choose a line at the gallery. The graduation uses written choices.')+'</p><div class="opts"><button id="lang">'+T('Play in English','Jugar en español')+'</button><button id="notebook">'+T('Mi libreta','My notebook')+'</button><button id="configureVoice">'+T('Ajustes de voz','Voice settings')+'</button><button id="motion"></button><button id="again">'+T('Empezar otra noche','Start another night')+'</button><a href="../3d/?lang='+lang+'">'+T('Conocer a Inés · 3D 0.3','Meet Inés · 3D 0.3')+'</a><a href="../jugar/?lang='+lang+'">'+T('Versión clásica 0.2.1','Classic version 0.2.1')+'</a><a href="../?lang='+lang+'#diseno">'+T('El diseño de Dyad','The design of Dyad')+'</a><a href="/juegos/portal/'+(lang==='en'?'en/':'')+'#juegos">'+T('Salir a Moki Studio','Back to Moki Studio')+'</a></div><p class="faint">'+T('Experimento en desarrollo · 0.4. Leo tiene voz sintética en español de México. Hay 56 réplicas grabadas. El micrófono necesita tu permiso. Revisa lo que entendió y toca Enviar. La interpretación ocurre en tu dispositivo. Blood decide las respuestas del guion, los recuerdos y las consecuencias. La conversación es limitada.','Work in progress · 0.4. Leo speaks in a synthetic Mexican Spanish voice with US English subtitles. There are 56 recorded lines. The mic is optional. Check the transcript and tap Send. Your words are interpreted on this device. Blood selects scripted replies and resolves memories and choices. Conversation is limited.')+'</p><p class="faint">'+T('Basado en el GDD de Mihai Pohontu, en colaboración con Moki Studio.','Based on the game design document by Mihai Pohontu, in collaboration with Moki Studio.')+'</p>');
+ showDialog('<small>Dyad · Moki Studio</small><h2>'+T('Leo en la azotea','Leo on the roof')+'</h2><p>'+T('Arrastra para cambiar el ángulo o usa las flechas. En la galería habla, escribe o elige qué decir. La graduación se juega con decisiones escritas.','Drag or use the arrow keys to change your view. Speak, type or choose a line at the gallery. The graduation uses written choices.')+'</p><div class="opts"><button id="lang">'+T('Play in English','Jugar en español')+'</button><button id="notebook">'+T('Mi libreta','My notebook')+'</button><a id="openArc" href="/juegos/portal/recorrido/?juego=dyad-leo&amp;lang='+lang+'&amp;recuerdo=1#curva">'+T('Curva emocional de Leo','Leo’s emotion curve')+'</a><button id="configureVoice">'+T('Ajustes de voz','Voice settings')+'</button><button id="motion"></button><button id="again">'+T('Empezar otra noche','Start another night')+'</button><a href="../3d/?lang='+lang+'">'+T('Conocer a Inés · 3D 0.3','Meet Inés · 3D 0.3')+'</a><a href="../jugar/?lang='+lang+'">'+T('Versión clásica 0.2.1','Classic version 0.2.1')+'</a><a href="../?lang='+lang+'#diseno">'+T('El diseño de Dyad','The design of Dyad')+'</a><a href="/juegos/portal/'+(lang==='en'?'en/':'')+'#juegos">'+T('Salir a Moki Studio','Back to Moki Studio')+'</a></div><p class="faint">'+T('Experimento en desarrollo · 0.4. Leo tiene voz sintética en español de México. Hay 56 réplicas grabadas. El micrófono necesita tu permiso. Revisa lo que entendió y toca Enviar. La interpretación ocurre en tu dispositivo. Blood decide las respuestas del guion, los recuerdos y las consecuencias. La conversación es limitada.','Work in progress · 0.4. Leo speaks in a synthetic Mexican Spanish voice with US English subtitles. There are 56 recorded lines. The mic is optional. Check the transcript and tap Send. Your words are interpreted on this device. Blood selects scripted replies and resolves memories and choices. Conversation is limited.')+'</p><p class="faint">'+T('Basado en el GDD de Mihai Pohontu, en colaboración con Moki Studio.','Based on the game design document by Mihai Pohontu, in collaboration with Moki Studio.')+'</p>');
  const motionButton=by('motion');
  const motionInfo=()=>{
   motionButton.disabled=studio.systemStill;
@@ -282,6 +314,7 @@ function settings(){
   motionInfo();closeDialog();
   toast(on?T('Animación activa. Puedes pausarla en el menú.','Animation on. Pause it in the menu.'):T('Movimiento reducido.','Motion reduced.'))
  };
+ by('openArc').onclick=openArc;
  by('lang').onclick=()=>{closeDialog();lang=lang==='es'?'en':'es';if(!ASR().ready(voiceLang))voiceLang=lang;save();try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}render(false)};
  by('configureVoice').onclick=()=>{if(by('talk').hidden){toast(T('Elige a alguien antes de preparar el micrófono.','Choose a guest first.'));closeDialog();return}offerMic()};
  by('notebook').onclick=()=>showDialog(getNotebook());
