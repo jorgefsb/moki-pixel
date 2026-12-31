@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0d10">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Dyad — La última foto en 3D · Moki Studio</title>
+<style>@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<link rel="icon" href="iris.svg">
+<link rel="preload" as="fetch" href="engine.wasm?v=030" crossorigin="anonymous">
+<link href="stage.css?v=030" rel="stylesheet">
+<script defer src="intent.js?v=030"></script>
+<script defer src="voice.js?v=030"></script>
+<script defer src="story.js?v=030"></script>
+<script defer src="../jugar/cast/spans.js?v=021"></script>
+<script defer src="theater.js?v=030"></script>
+<script defer src="voices-of-the-patio.js?v=030"></script>
+<script defer src="hall.js?v=030"></script>
+<script defer src="game.js?v=030"></script>
+</head>
+<body>
+<main id="world" data-scene="lobby">
+  <canvas id="stage" role="img" aria-label="Galería al anochecer"></canvas>
+  <div id="gallery" hidden>
+    <div id="spots"></div>
+    <nav id="wander" aria-label="Recorrer">
+      <button data-move="left"><span>↶</span></button>
+      <button data-move="down"><span>↓</span></button>
+      <button data-move="up"><span>↑</span></button>
+      <button data-move="right"><span>↷</span></button>
+      <button data-move="reset"><span>◎</span></button>
+    </nav>
+  </div>
+  <div id="shade"></div>
+  <div id="photopaper" hidden><img alt="" id="print"><span id="signature"></span></div>
+  <header>
+    <button class="brand" id="brand" disabled aria-label="Dyad · Moki Studio"><picture><img src="eco.svg" alt="Dyad" width="340" height="123"></picture></button>
+    <div class="where" id="where"></div>
+    <nav id="tools" hidden>
+      <button id="sound" class="ico"></button>
+      <button id="journal" class="ico"></button>
+      <button id="menu" class="ico"></button>
+    </nav>
+  </header>
+  <div id="viewfinder" hidden></div>
+  <div id="speechfx" aria-hidden="true"></div>
+  <section id="bottom">
+    <div id="line" aria-live="polite" aria-atomic="true">
+      <div id="kicker"><span id="speaker"></span><button id="hear" type="button" hidden></button></div><h1 id="heading" tabindex="-1">Dyad</h1>
+      <div id="bodyline">Abriendo la galería 3D…</div>
+    </div>
+    <div id="modeBar" hidden><button id="mode" type="button"></button></div>
+    <div id="talk" hidden>
+      <div id="prompt"><span id="caption" role="status"></span><button type="button" id="correct" hidden></button><button type="button" id="recover" hidden></button></div>
+      <div id="composer">
+        <button id="mic" type="button"></button>
+        <form id="chat" autocomplete="off">
+          <textarea rows="1" id="words" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" maxlength="260" enterkeyhint="send"></textarea>
+          <button id="send" type="submit"></button>
+        </form>
+      </div>
+    </div>
+    <div id="moves"></div>
+  </section>
+  <div id="lab">Experimento en desarrollo · 3D 0.3</div>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Activa JavaScript para entrar a Dyad. Enable JavaScript to play.</noscript>
+</main>
+<dialog id="sheet"><button id="close" autofocus aria-label="Cerrar">×</button><div id="inside"></div></dialog>
+</body></html>
