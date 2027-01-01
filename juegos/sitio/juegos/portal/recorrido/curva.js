@@ -28,7 +28,7 @@
     const L=english?1:0,t=(es,en)=>english?en:es,o=p=>p[L];
     const m=data,points=m.points,n=points.length,id=m.id;
     const scope=new AbortController();
-    const study=id==='dyad'&&m.edition==='dyad-s1', leo=study||(id==='dyad'&&m.edition==='dyad-leo'), embedded=leo&&params.get('sesion')==='1'&&parent!==window;
+    const study=id==='dyad'&&m.edition==='dyad-s1', current=id==='dyad'&&m.edition==='dyad-leo-050', leo=current||study||(id==='dyad'&&m.edition==='dyad-leo'), embedded=leo&&params.get('sesion')==='1'&&parent!==window;
     const hasCoda=!leo,total=n+Number(hasCoda);
     const back=study?t('Volver al ensayo','Back to S1'):t('Volver a Leo','Back to Leo');
     let blindNow=carry?.blind??(leo||params.get('recuerdo')==='1');
@@ -79,7 +79,7 @@
       dot.append(el('i'),el('span','',o(p.e)));
       const area=phases.find(z=>z.k===p.k);
       dot.setAttribute('aria-label',(i+1)+' · '+o(area.n)+' · '+o(p.e)+(i===n?'':' · '+t('Intensidad ','Intensity ')+p.i+'/10')+(p.s?'':t(' · Idea',' · Proposal')));
-      dot.setAttribute('aria-pressed','false');dot.tabIndex=-1;dots.push(dot);track.append(dot);
+      if(p.route)dot.setAttribute('aria-label',dot.getAttribute('aria-label')+' · '+o(p.route));dot.setAttribute('aria-pressed','false');dot.tabIndex=-1;dots.push(dot);track.append(dot);
       dot.onkeydown=e=>{const v={ArrowLeft:active-1,ArrowRight:active+1,Home:0,End:total-1}[e.key];if(v==null)return;e.preventDefault();choose(v,true);dots[active].focus({preventScroll:true})};
     });
     rail.append(track);viewport.append(rail);const flow=el('div','flow');flow.append(el('span','',o(m.end)),el('span','',o(m.to)));const hint=el('div','scroll-tip',t('Desliza la curva y toca un punto','Slide along the curve and tap a dot'));hint.append(el('b','','↔'));hint.hidden=true;panel.append(hint,viewport,flow);
@@ -105,9 +105,9 @@
     const credits=el('div','endlinks');
     let hello=a(o(m.url),leo?back:t('Jugar ','Play ')+m.game+' ↗','ctrl hot');credits.append(hello);
     if(id==='dyad')credits.append(el('span','by',t('Basado en el GDD de Mihai Pohontu, en colaboración con Moki Studio.','Based on the game design document by Mihai Pohontu, in collaboration with Moki Studio.')));
-    const send=action(t('Copiar este momento','Copy this moment'),async()=>{
-      const target=new URL(goFull(),location.origin);
-      try{await navigator.clipboard.writeText(target.href);send.textContent=t('Enlace copiado','Link copied');setTimeout(()=>send.textContent=t('Copiar este momento','Copy this moment'),2400)}
+    const send=action(embedded&&current?t('Copiar curva general','Copy sample curve'):t('Copiar este momento','Copy this moment'),async()=>{
+      const target=new URL(embedded&&current?goFull(L,0):goFull(),location.origin);
+      try{await navigator.clipboard.writeText(target.href);send.textContent=t('Enlace copiado','Link copied');setTimeout(()=>send.textContent=embedded&&current?t('Copiar curva general','Copy sample curve'):t('Copiar este momento','Copy this moment'),2400)}
       catch{const link=el('input','copylink');link.readOnly=true;link.value=target.href;link.setAttribute('aria-label',t('Liga al momento','Link to moment'));send.replaceWith(link);link.select();}
     },'draw');credits.append(send);
     display.append(hero,panel,meta,prompt,credits);
@@ -183,7 +183,7 @@
       const shortcut=action(t('Ver la intención','See the design'),()=>mode(false,true),'draw early');
       intro.append(shortcut);
       if(embedded){
-        const resume=e=>{e.preventDefault();parent.postMessage({type:study?'dyad.s1.resume':'dyad.04.resume',language:english?'en':'es'},location.origin)};
+        const resume=e=>{e.preventDefault();parent.postMessage({type:current?'dyad.05.resume':study?'dyad.s1.resume':'dyad.04.resume',language:english?'en':'es'},location.origin)};
         [game,extraLink,hello,sketchnav.querySelector('a')].forEach(a=>a.onclick=resume);
         window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing&&host.isConnected)resume(e)}, {signal:scope.signal});
       }
@@ -219,7 +219,7 @@
       if(image.getAttribute('src')!==url)image.src=url;
       image.alt=proposal?o(m.extra[0]):o(p.v);art.textContent=leo?o(picture.art||m.art):id==='dyad'?(p.s? t('Fondo del juego · imagen fija','In-game still background'):t('Referencia visual · escena propuesta','Visual reference · proposed scene')):o(picture.art||m.art);
       num.textContent=proposal?'✳':String(active+1).padStart(2,'0');label.textContent=o(phase.n);
-      test.textContent=p.s?o(m.playLabel):t('En diseño','In design');test.classList.toggle('draft',!p.s);
+      test.textContent=p.s?o(p.route||m.playLabel):t('En diseño','In design');test.classList.toggle('draft',!p.s);
       title.textContent=o(p.e);index.textContent=proposal?'✳':(active+1)+' / '+n;
       facts.hidden=proposal;other.hidden=!proposal;
       if(!proposal)for(const [key,value] of lines)value.textContent=o(p[key]);

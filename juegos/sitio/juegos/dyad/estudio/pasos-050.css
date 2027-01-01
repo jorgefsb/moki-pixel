@@ -1,0 +1,62 @@
+/* Dyad 0.5 · Moki Studio · GDD de Mihai Pohontu. */
+main>article{background:linear-gradient(90deg,#071012ef,#071012bb 21%,#07101255 44%,transparent 60%),linear-gradient(0deg,#080d12f2,transparent 47%),url(leo-050.jpg) 50% 27%/cover #14191c}
+main>article>div{position:relative}
+main>article .credit{max-width:39ch}
+main>article .links a:not(.play){text-shadow:0 1px 3px #000,0 0 9px #080d12}
+main>article .still{max-width:50ch}
+#diario [data-moki50]{scroll-margin-top:22px}
+#diario [data-moki50] .spread50,#diario [data-moki50] .pair50,#diario [data-moki50] .trio50{display:grid;gap:clamp(16px,2.3vw,37px);grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#diario [data-moki50] .spread50{align-items:center;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(21px,3.4vw,54px)}
+#diario [data-moki50] .spread50 figure{align-self:center}
+#diario [data-moki50] .trio50{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,24px)}
+#diario [data-moki50] .issue50 :is(.pair50,.trio50){margin:23px 0 30px}
+#diario [data-moki50] .issue50 h2{max-width:21ch}
+#diario [data-moki50] .issue50 .lead50{font:normal clamp(21px,2vw,31px)/1.25 Georgia,serif;color:#fbebd7;max-width:38ch;letter-spacing:-.012em}
+#diario [data-moki50] .issue50 .links04 a.play{padding:13px 20px;line-height:1.3;justify-content:center;text-align:center;color:#0d1518;max-width:100%}
+#diario [data-moki50] .issue50 p.credit04{margin-top:18px;font-size:14px}
+#diario [data-moki50] .issue50 .wide50{max-width:76ch}
+#diario [data-moki50] .issue50 video{aspect-ratio:8/5;max-width:100%}
+#diario [data-moki50] .issue50 video.duo50{aspect-ratio:16/5}
+#diario [data-moki50] .issue50 .still04{display:block}
+#diario [data-moki50] .issue50 .still04 img{aspect-ratio:8/5;width:100%;object-fit:contain;background:#080d12}
+#diario [data-moki50] .issue50 .trio50 img{aspect-ratio:20/13}
+#diario [data-moki50] .issue50 h3{font:400 clamp(24px,2.2vw,37px)/1.14 Georgia,serif;margin:35px 0 17px;letter-spacing:-.016em;color:#fff1dd}
+#diario [data-moki50] .issue50 .result50{margin-bottom:24px}
+#diario [data-moki50] .issue50 .result50 h3{margin-top:0}
+#diario [data-moki50] .fold50{border-top:1px solid #8d9c9260;margin-top:clamp(27px,3.4vw,52px)}
+#diario [data-moki50] summary{display:flex;align-items:center;justify-content:space-between;list-style:none;color:#ffcf99;cursor:pointer;min-height:58px;gap:13px;padding:15px 0 7px;font-weight:600;line-height:1.45;font-size:clamp(16px,1.56vw,22px)}
+#diario [data-moki50] summary::after{content:'+';font-size:27px;line-height:1;font-weight:400}
+#diario [data-moki50] summary:focus-visible{outline:2px solid #ffecd0;outline-offset:4px}
+#diario [data-moki50] summary::-webkit-details-marker{display:none}
+#diario [data-moki50] [open]>summary{margin-bottom:23px}
+#diario [data-moki50] [open]>summary::after{content:'−'}
+#diario [data-moki50] .issue50 .end50{margin-top:26px;max-width:62ch}
+#diario :is(#cuaderno-leo,#tres-motores){border-bottom:1px solid #f5eee330;margin-bottom:var(--space04);padding-bottom:var(--space04)}
+#diario [data-moki50] .page50{list-style:none;font-family:Georgia,serif;padding:0;margin:4px 0}
+#diario [data-moki50] .page50 li{border-top:1px solid #ffeede40}
+#diario [data-moki50] .page50 li:last-of-type{border-bottom:1px solid #ffeede40}
+#diario [data-moki50] .page50 a{display:flex;align-items:baseline;text-decoration:none;padding:18px 0;line-height:1.16;width:100%;font-size:clamp(21px,1.8vw,29px);gap:clamp(12px,1.6vw,22px);color:#efede4}
+#diario [data-moki50] .page50 a:hover span{color:#ffcd92}
+#diario [data-moki50] .page50 a b{font:500 13px/1.3 Inter,system-ui,sans-serif;color:#9bdfd2;letter-spacing:.08em}
+#diario [data-moki50] .page50 a em{display:block;font:400 14px/1.4 Inter,system-ui,sans-serif;color:#c6ccc7;margin-top:6px}
+@media(max-width:1070px){
+  main>article{background-position:center,center,58% 30%;padding-block:55px}
+  main>article p{max-width:23ch}
+  main>article .credit{max-width:31ch}
+  main>article .links{max-width:41vw}
+}
+@media(max-width:870px){
+  #diario [data-moki50] .issue50 .spread50{grid-template-columns:minmax(0,1fr);gap:24px}
+  main>article .links{max-width:45vw}
+}
+@media(max-width:730px){
+  main>article{padding:clamp(218px,65vw,374px) var(--gap) 34px;min-height:auto;background:linear-gradient(0deg,#101518 1%,#101518fd 9%,#10151864 27%,transparent 50%) 50% top/100% calc(min(88vw,510px) + 3px) no-repeat,url(leo-050.jpg) 66% top/auto min(88vw,510px) no-repeat,#101518}
+  main>article .links,main>article .credit{max-width:100%}
+  main>article p{max-width:26ch}
+}
+@media(max-width:570px){
+  #diario [data-moki50] .issue50 :is(.pair50,.trio50){grid-template-columns:minmax(0,1fr);gap:21px}
+  #diario [data-moki50] .fold50{margin-top:20px}
+  #diario [data-moki50] .issue50 .duo50{min-height:146px}
+  #diario [data-moki50] .issue50 figcaption{margin-top:8px}
+}
