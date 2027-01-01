@@ -1,0 +1,37 @@
+name: Prueba de moki-reto
+# Sólo la copia de prueba del reto semanal: Worker moki-reto-prueba en workers.dev, sin ruta en el sitio,
+# con sus propios datos inventados. No toca moki-juegos, moki-voces, moki-landing ni el dominio.
+# Only the weekly challenge's test copy. It never runs on main and never touches the live site.
+on:
+  pull_request: { paths: ['moki-reto/**', '.github/workflows/reto-prueba.yml'] }
+permissions: { contents: read }
+concurrency: { group: prueba-reto, cancel-in-progress: false }
+jobs:
+  prueba:
+    # Sólo ramas de este repo: un fork nunca recibe la llave.
+    if: github.event.pull_request.head.repo.full_name == 'jorgefsb/moki-pixel'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Sin rutas en el sitio
+        working-directory: moki-reto
+        run: |
+          if grep -q '"routes"' wrangler.jsonc; then echo "La copia de prueba no lleva rutas"; exit 1; fi
+          grep -q '"PRUEBA": "1"' wrangler.jsonc
+      - name: Subir la copia de prueba
+        working-directory: moki-reto
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy
+      - name: La prueba abre y no deja correos reales
+        run: |
+          B=https://moki-reto-prueba.jorgefsb.workers.dev
+          for i in 1 2 3 4 5 6 7 8 9 10; do c=$(curl -s -o /dev/null -w '%{http_code}' "$B/juegos/portal/reto/prueba/"); [ "$c" = 200 ] && break; sleep 6; done
+          echo "$c pagina"; [ "$c" = 200 ]
+          curl -s "$B/juegos/portal/reto/tabla?juego=moki-jump" | grep -q '"top"'
+          r=$(curl -s -H "origin: $B" -H 'content-type: application/json' -d '{"correo":"alguien@gmail.com","idioma":"es","permiso":true}' "$B/juegos/portal/reto/lista")
+          echo "$r"; case "$r" in *prueba*) ;; *) exit 1;; esac
+          curl -sI "$B/juegos/portal/reto/prueba/" | grep -qi 'x-robots-tag: noindex'
