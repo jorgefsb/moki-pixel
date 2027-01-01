@@ -88,9 +88,66 @@ html[lang^=es] #diario .strap .jump a[lang^=es],html[lang^=en] #diario .strap .j
 <section id="diario">
 <div class="press"><div class="content">
 <div class="strap"><span><img src="jugar/eco.svg" alt="Dyad"><b lang="es-MX">Diario de desarrollo</b><b lang="en-US">Development diary</b></span>
-<div class="jump"><a href="#bajar-la-camara" lang="es-MX">La promesa · 0.5</a><a href="#bajar-la-camara" lang="en-US">The promise · 0.5</a><a href="#pruebas-leo" lang="es-MX">La mano de Leo</a><a href="#pruebas-leo" lang="en-US">Leo’s hand</a><a href="#leo-en-movimiento" lang="es-MX">Dos motores · 10 s</a><a href="#leo-en-movimiento" lang="en-US">Two engines · 10s</a><a href="#laboratorio" lang="es-MX">La azotea</a><a href="#laboratorio" lang="en-US">The roof</a><a href="#diseno" lang="es-MX">GDD ilustrado</a><a href="#diseno" lang="en-US">Visual GDD</a><a href="#sabado" lang="es-MX">Decide tú</a><a href="#sabado" lang="en-US">Your choice</a><a href="#motores" lang="es-MX">Arte y motores</a><a href="#motores" lang="en-US">Art and engines</a><a href="#ediciones" lang="es-MX">Versiones</a><a href="#ediciones" lang="en-US">Versions</a><a href="#comparativa">Moodboard</a><a href="#curva" lang="es-MX">Curva emocional</a><a href="#curva" lang="en-US">Emotion curve</a>
+<div class="jump"><a href="#mirada-de-leo" lang="es-MX">La mirada de Leo</a><a href="#mirada-de-leo" lang="en-US">Leo’s gaze</a><a href="#bajar-la-camara" lang="es-MX">La promesa · 0.5</a><a href="#bajar-la-camara" lang="en-US">The promise · 0.5</a><a href="#pruebas-leo" lang="es-MX">La mano de Leo</a><a href="#pruebas-leo" lang="en-US">Leo’s hand</a><a href="#leo-en-movimiento" lang="es-MX">Dos motores · 10 s</a><a href="#leo-en-movimiento" lang="en-US">Two engines · 10s</a><a href="#laboratorio" lang="es-MX">La azotea</a><a href="#laboratorio" lang="en-US">The roof</a><a href="#diseno" lang="es-MX">GDD ilustrado</a><a href="#diseno" lang="en-US">Visual GDD</a><a href="#sabado" lang="es-MX">Decide tú</a><a href="#sabado" lang="en-US">Your choice</a><a href="#motores" lang="es-MX">Arte y motores</a><a href="#motores" lang="en-US">Art and engines</a><a href="#ediciones" lang="es-MX">Versiones</a><a href="#ediciones" lang="en-US">Versions</a><a href="#comparativa">Moodboard</a><a href="#curva" lang="es-MX">Curva emocional</a><a href="#curva" lang="en-US">Emotion curve</a>
 <a href="#historias" lang="es-MX">Historias ↓</a><a href="#historias" lang="en-US">Stories ↓</a></div></div>
 <div class="issue04" id="laboratorio">
+<div id="mirada-de-leo" data-moki50>
+<div lang="es-MX" class="issue50">
+ <div class="spread50">
+  <div>
+   <small>1 de enero de 2027　/　Diario　/　La mirada de Leo</small>
+   <h2>Te queda una foto.</h2>
+   <p class="lead50">Leo está frente a ti. Si levantas la cámara y lo enfocas, ¿qué haces en cuanto se mueve?</p>
+   <p>Prueba primero en silencio. Cuando termine la escena, piensa qué sentiste y en qué momento decidiste qué hacer. Luego abre los videos.</p>
+   <div class="links04"><a class="play" href="leo/mirada?lang=es&amp;ensayo=foto">Probar en el visor ↗</a><a href="leo/mirada?lang=es">Jugar desde el inicio ↗</a></div>
+   <p class="credit04">El ensayo del visor no guarda cambios. La partida completa se guarda por separado. <a href="leo/azotea?lang=es">Volver a la 0.5</a>.</p>
+   <p class="credit04">Dyad, basado en el GDD de Mihai Pohontu, en colaboración con Moki Studio.</p>
+  </div>
+  <figure><a class="still04" href="estudio/mirada-visor.webp"><img alt="Leo está frente a la cámara. Al fondo se ve la cúpula desde la azotea." loading="lazy" width="1440" height="900" src="estudio/mirada-visor.webp"></a><figcaption>Leo en la azotea. Captura del personaje en 3D sin interfaz, en Three.js.</figcaption></figure>
+ </div>
+ <details class="fold50"><summary>Ver qué cambió en los ojos de Leo</summary>
+  <h3>El parpadeo duraba un instante. La línea negra se quedaba.</h3>
+  <p class="wide50">Pensábamos que a Leo le faltaba luz en la mirada. Al aclarar el ojo, el blanco se volvió demasiado intenso. Esa fue la prueba B. La descartamos. Al detenernos justo cuando cerraba los ojos vimos la línea negra. Los bordes de los párpados no se tocaban bien.</p>
+  <figure><video style="aspect-ratio:1200/504;width:100%;height:auto" width="1200" height="504" poster="estudio/mirada-ac-es.webp" aria-label="Original y ajuste de párpados en Godot. Seis segundos sin audio." controls playsinline preload="none" src="estudio/mirada-ac-es.mp4"></video><figcaption><b>Godot · 6 s · Sin audio.</b> A la izquierda, el original. A la derecha, C acerca los párpados y ajusta el reflejo en la córnea. Pausa cuando los cierra. <a href="estudio/mirada-ac-es.mp4">Abrir video ↗</a></figcaption></figure>
+  <div class="pair50">
+   <figure><a class="still04" href="estudio/mirada-antes.webp"><img alt="En la versión inicial queda una franja oscura sobre el ojo cerrado." width="1440" height="900" loading="lazy" src="estudio/mirada-antes.webp"></a><figcaption>Three.js · Antes. Leo baja la mirada en el café.</figcaption></figure>
+   <figure><a class="still04" href="estudio/mirada-despues.webp"><img alt="Con el nuevo cierre se ve el pliegue de piel donde antes se abría una franja negra." width="1440" height="900" loading="lazy" src="estudio/mirada-despues.webp"></a><figcaption>Three.js · Después. Misma cámara y mismo instante.</figcaption></figure>
+  </div>
+  <h3>¿Qué cambia si movemos la escena a Godot?</h3>
+  <p class="wide50">Usamos la misma actuación original en los dos motores. Al cambiar de motor, la línea seguía ahí. Corregimos el cierre en Godot y llevamos el ajuste a Three.js. La decisión, la pausa y lo que recuerda Leo se conservan.</p>
+  <figure><video style="aspect-ratio:1920/824;width:100%;height:auto" width="1920" height="824" poster="estudio/mirada-motores-es.webp" aria-label="Leo en Three.js y Godot sin el ajuste, ocho segundos sin audio." controls playsinline preload="none" src="estudio/mirada-motores-es.mp4"></video><figcaption><b>Misma actuación antes del ajuste · 8 s.</b> Three.js a la izquierda y Godot a la derecha. En ambos videos tomamos 24 muestras por segundo de animación. Esto permite comparar el gesto. La velocidad en tu dispositivo puede variar. <a href="estudio/mirada-motores-es.mp4">Abrir video ↗</a></figcaption></figure>
+  <p class="wide50">Todavía se ven bordes duros en el pelo y la camisa. La siguiente prueba es con personas que llegan por primera vez, sin explicarles qué quisimos contar.</p>
+  <div class="links04"><a href="leo/azotea?lang=es&amp;ensayo=foto">Probar el original</a><a href="leo/mirada?lang=es&amp;ensayo=foto">Probar el ajuste</a></div>
+ </details>
+</div>
+<div lang="en-US" class="issue50">
+ <div class="spread50">
+  <div>
+   <small>January 1, 2027　/　Dev diary　/　Leo’s gaze</small>
+   <h2>One frame left.</h2>
+   <p class="lead50">Leo is right there. If you raise the camera and focus on him, what do you do the moment he moves?</p>
+   <p>Try it with the sound off first. What did you feel? When did you decide what to do? Watch the clips after you play.</p>
+   <div class="links04"><a class="play" href="leo/mirada?lang=en&amp;ensayo=foto">Try the viewfinder ↗</a><a href="leo/mirada?lang=en">Play from the start ↗</a></div>
+   <p class="credit04">Practice leaves your save untouched. This edition has its own save for the full chapter. <a href="leo/azotea?lang=en">Back to 0.5</a>.</p>
+   <p class="credit04">Dyad, based on Mihai Pohontu’s GDD, in collaboration with Moki Studio.</p>
+  </div>
+  <figure><a class="still04" href="estudio/mirada-visor.webp"><img alt="Leo faces the camera on the roof with the dome behind him." loading="lazy" width="1440" height="900" src="estudio/mirada-visor.webp"></a><figcaption>Leo on the roof. Three.js capture of the 3D character with the interface hidden.</figcaption></figure>
+ </div>
+ <details class="fold50"><summary>See what changed in Leo’s eyes</summary>
+  <h3>The blink was brief. The black line lingered.</h3>
+  <p class="wide50">We thought Leo needed more light in his eyes. In our second try, B, the whites stood out too much. We dropped that version. When we stopped on a blink, we saw the black line. The edges of the lids didn’t quite meet.</p>
+  <figure><video style="aspect-ratio:1200/504;width:100%;height:auto" width="1200" height="504" poster="estudio/mirada-ac-en.webp" aria-label="Original and revised eyelids in Godot. Six silent seconds." controls playsinline preload="none" src="estudio/mirada-ac-en.mp4"></video><figcaption><b>Godot · 6 sec · Silent.</b> Original on the left. On the right, C brings the lids together and adjusts the reflection on the cornea. Pause as his eyes close. <a href="estudio/mirada-ac-en.mp4">Open video ↗</a></figcaption></figure>
+  <div class="pair50">
+   <figure><a class="still04" href="estudio/mirada-antes.webp"><img alt="A dark strip across Leo’s closed eye in the original version." width="1440" height="900" loading="lazy" src="estudio/mirada-antes.webp"></a><figcaption>Three.js · Before. Leo looks down at the café.</figcaption></figure>
+   <figure><a class="still04" href="estudio/mirada-despues.webp"><img alt="A crease in the eyelid where the dark gap used to be." width="1440" height="900" loading="lazy" src="estudio/mirada-despues.webp"></a><figcaption>Three.js · After. Same camera, same instant.</figcaption></figure>
+  </div>
+  <h3>What happens when we move the scene to Godot?</h3>
+  <p class="wide50">We used the same original performance in both engines. The line was there in both. We adjusted the blink in Godot and brought the fix over to Three.js. The choice, the pause, and what Leo remembers all stay the same.</p>
+  <figure><video style="aspect-ratio:1920/824;width:100%;height:auto" width="1920" height="824" poster="estudio/mirada-motores-en.webp" aria-label="Leo in Three.js and Godot before the update. Eight silent seconds." controls playsinline preload="none" src="estudio/mirada-motores-en.mp4"></video><figcaption><b>Same performance before the update · 8 sec.</b> Three.js on the left, Godot on the right. Both clips use 24 samples per second of animation to line up the gesture. Playback speed on your device may vary. <a href="estudio/mirada-motores-en.mp4">Open video ↗</a></figcaption></figure>
+  <p class="wide50">The edges of his hair and shirt still look sharp. Next we’ll watch first-time players try the scene without telling them what we intended.</p>
+  <div class="links04"><a href="leo/azotea?lang=en&amp;ensayo=foto">Try the original</a><a href="leo/mirada?lang=en&amp;ensayo=foto">Try the update</a></div>
+ </details>
+</div></div>
 <div id="bajar-la-camara" data-moki50><div lang="es-MX" class="issue50">
  <div class="spread50">
  <div><small>1 de enero de 2027　/　Diario　/　Experimento 0.5</small><h2>¿Para quién era la foto?</h2><p class="lead50">Leo te pidió una copia. El sábado, a las 5:54, Vera te ofrece la última pared de su exposición. Abre a las seis.</p><p>Prueba antes de abrir los desenlaces. El ensayo arranca en el visor, sin voz, y deja intacta tu partida.</p>
