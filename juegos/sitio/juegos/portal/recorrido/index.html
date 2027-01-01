@@ -16,16 +16,16 @@
 <nav aria-label="Moki Studio"></nav>
 <script>
 'use strict';
-const q=new URLSearchParams(location.search), en=q.get('lang')==='en', gameNames={'la-lampara':'Enfold','dyad':'Dyad','dyad-leo':'Dyad · Leo','dyad-s1':'Dyad · S1','moki-jump':'Moki Jump','between-two':'Between Two'}, game=Object.hasOwn(gameNames,q.get('juego'))?q.get('juego'):'la-lampara';
+const q=new URLSearchParams(location.search), en=q.get('lang')==='en', gameNames={'la-lampara':'Enfold','dyad':'Dyad','dyad-leo-050':'Dyad · Leo 0.5','dyad-leo':'Dyad · Leo 0.4','dyad-s1':'Dyad · S1','moki-jump':'Moki Jump','between-two':'Between Two'}, game=Object.hasOwn(gameNames,q.get('juego'))?q.get('juego'):'la-lampara';
 document.documentElement.lang=en?'en-US':'es-MX';
 document.title=gameNames[game]+' · '+(en?'Player emotion curve':'Curva emocional del jugador')+' · Moki Studio';
 document.querySelector('#title').textContent=document.title;
-const nav=document.querySelector('nav'), s1=game==='dyad-s1', leo=game==='dyad-leo'||s1;
+const nav=document.querySelector('nav'), s1=game==='dyad-s1', current=game==='dyad-leo-050', leo=current||game==='dyad-leo'||s1;
 if(leo&&q.get('sesion')==='1'&&window.self!==window.top)nav.remove();
 for(const [key,title] of [['','MOKI / '+(en?'Games':'Juegos')],...Object.entries(gameNames)]){
-  if(key==='dyad-s1'&&!game.startsWith('dyad'))continue;
+  if((key==='dyad-s1'||key==='dyad-leo-050')&&!game.startsWith('dyad'))continue;
   const a=document.createElement('a');a.href=key?'?juego='+key+'&lang='+(en?'en':'es')+'#curva':'/juegos/portal/'+(en?'en/':'')+'#juegos';
   if(key===game)a.setAttribute('aria-current','page');a.textContent=key==='dyad'&&leo?(en?'Dyad · Classic':'Dyad · Clásica'):title;nav.append(a)
 }
-const s=document.createElement('script');s.src=game+'.js?v='+(s1?'s1a':leo?'04a':'3');s.onload=()=>{const js=document.createElement('script');js.src='curva.js?v='+(s1?'s1a':leo?'04a':'3');document.body.append(js)};document.head.append(s)
+const s=document.createElement('script');s.src=game+'.js?v='+(current?'05b':s1?'s1a':leo?'04a':'3');s.onload=()=>{const js=document.createElement('script');js.src='curva.js?v='+(current?'05b':s1?'s1a':leo?'04a':'3');document.body.append(js)};document.head.append(s)
 </script></body></html>
