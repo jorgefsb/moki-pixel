@@ -1,0 +1,53 @@
+/* Dyad · Encuentros. All images come from the chapter, with the HUD hidden. */
+main>article.encuentro.cine07{position:relative;display:block;min-height:min(88svh,980px);background:linear-gradient(90deg,#100f1afb 1%,#181222ef 24%,#100d18cc 40%,#0f0c1736 63%,transparent 80%),linear-gradient(0deg,#100e18 0%,transparent 36%),url(ines.webp) 70% 35% / cover #100f1a;padding-block:clamp(34px,4vw,68px) clamp(22px,3vw,52px)}
+main>article.cine07 h1{line-height:.66;margin:14px 0 20px}
+main>article.cine07 h1 img{width:clamp(145px,15vw,222px);height:auto}
+main>article.cine07 .hook07{font:400 clamp(36px,4vw,71px)/1.02 Georgia,serif;letter-spacing:-.04em;color:#fff5e1;margin:5px 0 23px;max-width:16ch;text-wrap:balance}
+main>article.cine07 .lead07{margin:0 0 clamp(22px,3vw,46px);font-size:16px;gap:9px 26px}
+main>article.cine07 .lead07>*{min-height:44px;display:inline-flex;align-items:center}
+main>article.cine07 .play{font-size:17px;letter-spacing:0;background:#ffd29a;padding:14px 23px}
+main>article.cine07 .play:hover{background:#fff3d8}
+main>article.cine07 p.promise{font-family:Georgia,serif;font-size:clamp(21px,1.7vw,29px);line-height:1.21;font-style:italic;max-width:min(42vw,38ch);margin:0 0 10px;letter-spacing:-.01em}
+main>article.cine07 p:is(.mex,.aim,.credit){max-width:min(42vw,52ch);font-size:clamp(15px,1.1vw,19px);line-height:1.52;margin:0 0 15px}
+main>article.cine07 p.credit{color:#e7cbae;font-size:15px;margin-bottom:6px}
+main>article.cine07 .map07{font-size:14px;gap:6px 22px;color:#ffd696}
+main>article.cine07 .map07 a{display:inline-flex;align-items:center;min-height:44px}
+#diario .strap .jump{flex-wrap:wrap;gap:5px 24px;align-items:center}
+#diario .strap .jump a{padding:9px 0;min-height:40px}
+#diario #encuentros{padding-top:clamp(35px,4.5vw,74px);border-bottom:1px solid #ffffff38;padding-bottom:clamp(38px,5vw,88px);margin-bottom:38px;scroll-margin-top:20px}
+#diario #encuentros h2{font-size:clamp(40px,4.5vw,78px);line-height:1.02;max-width:17ch;margin:20px 0 26px;color:#fff1dc}
+#diario #encuentros h3{font-size:clamp(28px,2.75vw,48px);margin:20px 0 15px;line-height:1.13}
+#diario #encuentros :is(img,video){height:auto;display:block;aspect-ratio:16/9;width:100%;max-height:none;border-radius:8px;background:#100e19;object-fit:cover}
+#diario #encuentros img[width="1440"]{aspect-ratio:8/5}
+#diario #encuentros figcaption{margin:14px 0 0;line-height:1.55;color:#d9cebe;max-width:64ch}
+#diario #encuentros .big07{font:400 clamp(22px,1.83vw,31px)/1.37 Georgia,serif;color:#ffe0bb;max-width:38ch}
+#diario #encuentros .spread07{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:clamp(24px,5vw,86px);align-items:center}
+#diario #encuentros .planes07{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,42px);margin:clamp(34px,4.6vw,74px) 0 19px}
+#diario #encuentros .planes07 figcaption{font-size:clamp(16px,1.15vw,19px);max-width:45ch;text-wrap:pretty}
+#diario #encuentros .planes07 b{display:block;font:400 clamp(25px,2.1vw,34px)/1.15 Georgia,serif;letter-spacing:-.027em;margin:8px 0;color:#fff2d8}
+#diario #encuentros small{font:600 12px/1.4 Inter,system-ui,sans-serif;color:#ffd199;letter-spacing:.12em;text-transform:uppercase}
+#diario #encuentros .row07{display:flex;align-items:center;flex-wrap:wrap;gap:8px 23px}
+#diario #encuentros .row07 a{display:inline-flex;min-height:44px;align-items:center}
+#diario #encuentros .meta07{font-size:14px;color:#e9be89;margin-bottom:24px}
+#diario #encuentros details{display:block;border-block-start:1px solid #f0d4ba4d;margin:0;padding:0}
+#diario #encuentros details[open]{padding-bottom:32px}
+#diario #encuentros summary{display:flex;justify-content:space-between;align-items:center;gap:14px;font:400 clamp(23px,2.05vw,34px)/1.23 Georgia,serif;color:#ffe0b1;padding:22px 0;list-style:none}
+#diario #encuentros summary::-webkit-details-marker{display:none}
+#diario #encuentros summary:after{content:"+";font:400 28px/1 Inter,system-ui,sans-serif}
+#diario #encuentros details[open]>summary:after{content:"−"}
+#diario #encuentros details .spread07{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;margin-block:4px 15px}
+#diario #encuentros details p{font-size:clamp(16px,1.17vw,19px);max-width:70ch}
+@media(max-width:1080px){main>article.cine07 .hook07{font-size:clamp(34px,4.45vw,51px);max-width:44vw}main>article.encuentro.cine07{background-position:center,center,71% center}}
+@media(max-width:860px){#diario #encuentros .spread07,#diario #encuentros details .spread07{grid-template-columns:minmax(0,1fr);gap:22px}#diario #encuentros .planes07{grid-template-columns:minmax(0,1fr);gap:30px}}
+@media(max-width:730px){
+main>article.encuentro.cine07{padding-top:min(58vw,340px);min-height:auto;padding-bottom:28px;background:linear-gradient(0deg,#100f1a 1%,#100f1a97 18%,transparent 43%) center top/100% min(79vw,447px) no-repeat,url(ines.webp) 84% top/auto min(79vw,447px) no-repeat,#100f1a}
+main>article.cine07 h1{margin:14px 0 13px}
+main>article.cine07 .hook07{max-width:18ch;font-size:clamp(30px,7.6vw,44px);margin:10px 0 14px}
+main>article.cine07 p:is(.promise,.mex,.aim,.credit){max-width:100%}
+main>article.cine07 .lead07{font-size:15px;gap:5px 17px}
+main>article.cine07 .lead07 .play{font-size:16px;padding:14px 19px}
+main>article.cine07 .map07{font-size:15px;gap:2px 18px}
+#diario .strap .jump{flex-wrap:nowrap;overflow-x:auto;min-width:0;max-width:100%;white-space:nowrap}
+#diario .strap .jump a:first-of-type{display:inline-flex}
+#diario #encuentros .row07{font-size:15px;gap:7px 16px}
+}
