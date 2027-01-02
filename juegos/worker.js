@@ -1,13 +1,14 @@
 // Portal de juegos de Moki Studio. Sólo atiende las rutas de wrangler.jsonc.
 // Moki Jump (/juegos/un-salto-mas/), la bitácora, /pixel y /hd siguen en sus propios Workers.
+import { favoritos } from './favoritos.js';
 import MENU_PRUEBA from './menu-de-prueba.json';
 const SITIO = 'https://moki.jorgesuarez.com.mx';
 const JUEGOS = [
-  { id: 'juegos-todos', es: 'Todos los juegos', en: 'All games', href: '/juegos/portal/', actualizado: '2026-12-24' },
+  { id: 'juegos-todos', es: 'Todos los juegos', en: 'All games', href: '/juegos/portal/', actualizado: '2027-01-01' },
   { id: 'juegos-between-two', es: 'Between Two', en: 'Between Two', href: '/juegos/between-two/', actualizado: '2026-12-25' },
   { id: 'juegos-moki-jump', es: 'Moki Jump', en: 'Moki Jump', href: '/juegos/moki-jump/' },
   { id: 'juegos-la-lampara', es: 'Enfold', en: 'Enfold', href: '/juegos/la-lampara/', actualizado: '2026-12-25' },
-  { id: 'juegos-dyad', es: 'Dyad', en: 'Dyad', href: '/juegos/dyad/', actualizado: '2026-12-30' },
+  { id: 'juegos-dyad', es: 'Dyad', en: 'Dyad', href: '/juegos/dyad/', actualizado: '2027-01-01' },
 ];
 
 // El menú de todo el sitio sale de /menu.json. Aquí sólo se le suman las páginas de juegos:
@@ -34,6 +35,7 @@ async function menu(request) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/juegos/portal/favoritos') return favoritos(request,env);
     if (url.pathname === '/menu.json') return menu(request);
     const esVideo = url.pathname.endsWith('.mp4');
     const pide = new Headers(request.headers);
