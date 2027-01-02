@@ -33,19 +33,34 @@ async function menu(request) {
   return new Response(cuerpo, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' } });
 }
 
+// Dos páginas que no viven aquí cargan su hoja de estilo por estas direcciones: la portada (moki-landing) y la
+// galería (moki-galeria). Sale el original tal cual, más su acomodo (sitio/juegos/portal/ajustes/).
+// Si el acomodo no abre, sale sólo el original.
+const AJUSTES = { '/refinements.css': 'portada.css', '/galeria/galeria.css': 'galeria.css' };
+async function estilos(request, env, ruta) {
+  // La galería entra por ruta del mismo dominio y desde aquí sólo se alcanza con su conexión directa.
+  const res = ruta.startsWith('/galeria/') ? await env.GALERIA.fetch(SITIO + ruta) : await fetch(SITIO + ruta);
+  if (!res.ok || request.method !== 'GET') return res;
+  const original = await res.text();
+  const ajuste = await env.ASSETS.fetch(new URL('/juegos/portal/ajustes/' + AJUSTES[ruta], request.url)).then((r) => (r.ok ? r.text() : ''), () => '');
+  return new Response(original + '\n' + ajuste, { headers: { 'content-type': 'text/css; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/juegos/dyad/encuentros/conteo') return conteo(request,env);
     if (url.pathname === '/juegos/portal/favoritos') return favoritos(request,env);
     if (url.pathname === '/menu.json') return menu(request);
+    if (AJUSTES[url.pathname]) return estilos(request, env, url.pathname);
     const esVideo = url.pathname.endsWith('.mp4');
     const pide = new Headers(request.headers);
     pide.delete('Range');
     const res = await env.ASSETS.fetch(esVideo ? new Request(request, { headers: pide }) : request);
     // En la dirección de prueba (workers.dev) lo que no es del portal viene del sitio de verdad.
+    // La portada, la galería y lo que cargan se entregan desde aquí para verlas completas con el acomodo nuevo.
     if (res.status === 404 && url.hostname.endsWith('.workers.dev')) {
-      return /^\/(menu\.(js|css)|favicon\.ico)$/.test(url.pathname) ? fetch(SITIO + url.pathname) : Response.redirect(SITIO + url.pathname + url.search, 302);
+      return /^\/($|assets\/|galeria\/|[^/]+\.(js|css|json|ico)$)/.test(url.pathname) ? fetch(SITIO + url.pathname) : Response.redirect(SITIO + url.pathname + url.search, 302);
     }
     if (!esVideo || res.status !== 200 || request.method !== 'GET') return res;
     // Safari sólo reproduce video si el servidor entrega pedazos (206).

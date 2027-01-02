@@ -1,0 +1,29 @@
+
+/* Galería · acomodo de la foto de portada para que Moki salga completo en cualquier ventana.
+   Lo suma juegos/worker.js al final de /galeria/galeria.css. No cambia la foto ni a Moki. */
+@media (max-width: 719px) {
+  /* Celular: la foto entera arriba y el texto abajo. */
+  .hero { min-height: 0; padding-top: 52vw; }
+  .hero-image { inset: 0 0 auto; height: auto; aspect-ratio: 16 / 9; object-position: center; }
+  .hero::after { background: linear-gradient(180deg, transparent 34vw, #0a0a0af2 56vw, #0a0a0a); }
+  .hero-copy { padding-block: 1rem 2.5rem; }
+}
+@media (min-width: 1245px) {
+  /* De aquí en adelante la banda ya no crece de alto: la foto va entera y se funde a la izquierda. */
+  .hero-image {
+    inset: 0 max(0px, 50vw - 820px) 0 auto; width: auto; max-width: none; aspect-ratio: 16 / 9; object-position: center;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%);
+  }
+}
+@media (min-width: 1680px) {
+  .hero-image {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 34%, #000 78%, transparent);
+  }
+}
+@media (min-width: 720px) and (max-width: 1023px) {
+  /* Ventana mediana: el menú no cabía junto al nombre y se cortaba arriba. Va en su propio renglón. */
+  :root { --header-height: 106px; }
+  .site-bar { grid-template-columns: 1fr auto; grid-template-rows: 54px auto; gap: 0; }
+  .site-bar nav { grid-area: 2 / 1 / auto / -1; justify-content: flex-start; }
+  .hud__right { grid-area: 1 / 2; }
+}
