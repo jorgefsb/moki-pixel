@@ -89,3 +89,10 @@
 #juegos #votar .bot.p::before{content:none}
 #juegos .elegir:disabled{cursor:progress}
 @media(max-height:820px) and (min-width:900px){#juegos{padding-top:clamp(22px,3.6vh,36px)}#juegos .cabina{margin-bottom:25px}#juegos h1{font-size:clamp(46px,4.6vw,64px);margin-top:9px}}
+
+#juegos .extras{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#juegos .cabina .leer-notas{font:600 16px/1.35 Inter,sans-serif;display:inline-flex;min-height:44px;align-items:center;color:var(--papel);text-underline-offset:5px;text-decoration-color:#efb596ab;white-space:nowrap}
+#juegos .cabina .leer-notas:hover{color:var(--mandarina)}
+@media (max-width:1020px) and (min-width:750px){#juegos .extras{flex-direction:column-reverse;row-gap:0;align-items:flex-end}}
+@media (max-width:749px){#juegos .extras{justify-content:flex-start;gap:0 25px;margin-top:7px}#juegos .cabina .extras .abrir-votos{margin-top:0}}
+@media (max-width:360px){#juegos .cabina .leer-notas,#juegos .cabina .extras .abrir-votos{font-size:14px}#juegos .extras{column-gap:17px}}
