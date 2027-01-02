@@ -38,8 +38,8 @@
     const status=el('span','sr');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
     let active=carry?.active??(safeInt(params.get('momento'),1,total)-1), hasAgency=points.every(x=>Number.isFinite(x.o));
     const head=el('div','arc-head');
-    const goFull=(language=L,i=active,mode='')=>appRoot+'?juego='+(leo?m.edition:id)+'&lang='+(language?'en':'es')+'&momento='+(i+1)+mode+'#curva';
-    const about=(lang)=>leo?m.url[lang]:'/juegos/'+id+'/'+(lang&&id!=='dyad'?'en/':'')+'?lang='+(lang?'en':'es')+'&momento='+(active+1)+'#curva';
+    const goFull=(language=L,i=active,mode='')=>appRoot+'?juego='+(leo||m.edition==='dyad-encuentros'?m.edition:id)+'&lang='+(language?'en':'es')+'&momento='+(i+1)+mode+'#curva';
+    const about=(lang)=>m.edition==='dyad-encuentros'?'/juegos/dyad/?lang='+(lang?'en':'es')+'#encuentros':leo?m.url[lang]:'/juegos/'+id+'/'+(lang&&id!=='dyad'?'en/':'')+'?lang='+(lang?'en':'es')+'&momento='+(active+1)+'#curva';
     const game=a(about(L),m.game,'name');if(leo)game.title=back;head.append(game);
     const sub=el('div','descriptor');sub.append(el('b','',t('Curva emocional del jugador','Player emotion curve')),el('span','',t('Toca el hilo para recorrer la historia.','Tap the thread to follow the story.')));head.append(sub);
     const kit=el('div','tools');
@@ -112,6 +112,12 @@
     },'draw');credits.append(send);
     display.append(hero,panel,meta,prompt,credits);
     const debrief=el('div','reflect');debrief.hidden=true;
+    if(m.edition==='dyad-encuentros') {
+      const message=el('p','by','The other person is not a puzzle to solve. They are a system to encounter. And so are you.');
+      message.lang='en';
+      credits.append(message);
+      if(!english)credits.append(el('p','by','La otra persona no es un acertijo por resolver. Es un sistema con el que te encuentras. Y tú también.'));
+    }
     const intro=el('div','reflection-intro'), dh=el('h3','',study?t('¿Qué sentiste en la azotea?','How did it feel on the rooftop?'):leo?t('¿Qué sentiste con Leo?','How did it feel to be with Leo?'):t('¿Dónde cambió algo para ti?','Where did something shift for you?'));dh.tabIndex=-1;
     intro.append(dh,el('p','',leo?t('Toca el dibujo para marcar qué tan intenso fue cada momento, de 0 a 10. Si quieres, escribe una palabra. Puedes dejar espacios en blanco. Todo se borra al salir o recargar.','Tap the graph to mark how intense each moment felt, from 0 to 10. Add a word if you like. Leave any blank. Your sketch disappears when you leave or reload.'):t('Dibuja tu propia intensidad de 0 a 10. Ponles nombre a tres momentos. Si no pasaste por uno, déjalo en blanco. Este dibujo vive sólo en esta pestaña y se borra al recargar.','Plot your own intensity from 0 to 10. Name three moments. Leave any you missed blank. This sketch stays in this tab and disappears when you reload.')));
     const sketch=el('div','sketch'), strokes=el('div','strokes'), fields=el('div','recall');const mem=[];
@@ -217,7 +223,7 @@
       const picture=proposal?points[0]:p;
       const url=picture.p.startsWith('/')?picture.p:appRoot+picture.p;
       if(image.getAttribute('src')!==url)image.src=url;
-      image.alt=proposal?o(m.extra[0]):o(p.v);art.textContent=leo?o(picture.art||m.art):id==='dyad'?(p.s? t('Fondo del juego · imagen fija','In-game still background'):t('Referencia visual · escena propuesta','Visual reference · proposed scene')):o(picture.art||m.art);
+      image.alt=proposal?o(m.extra[0]):o(p.v);art.textContent=leo||m.edition==='dyad-encuentros'?o(picture.art||m.art):id==='dyad'?(p.s? t('Fondo del juego · imagen fija','In-game still background'):t('Referencia visual · escena propuesta','Visual reference · proposed scene')):o(picture.art||m.art);
       num.textContent=proposal?'✳':String(active+1).padStart(2,'0');label.textContent=o(phase.n);
       test.textContent=p.s?o(p.route||m.playLabel):t('En diseño','In design');test.classList.toggle('draft',!p.s);
       title.textContent=o(p.e);index.textContent=proposal?'✳':(active+1)+' / '+n;
