@@ -1,4 +1,5 @@
 // node --test juegos/tests/dyad-conteo.mjs · Node 22.13+ · sin servicios externos
+import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
@@ -76,4 +77,19 @@ test('Opt-in aggregate has no identifying fields. Closed labels, same origin, on
  assert.equal((await read({now:tomorrow,search:'?dias=1'})).totales.length,12);
  assert.equal((await read({now:tomorrow,search:'?dias=28'})).totales.length,13);
  assert.equal((await read({now:tomorrow+28*86400000,search:'?dias=28'})).totales.length,0);
+});
+
+test('Dyad · catalog images and Play use the same labeled destination in both languages', () => {
+  for (const [file, lang] of [['index.html', 'es'], ['portal/index.html', 'es'], ['portal/en/index.html', 'en']]) {
+    const html = readFileSync(new URL('../sitio/juegos/' + file, import.meta.url), 'utf8');
+    const links = Array.from(html.matchAll(/<a\b[^>]*\bhref="(\/juegos\/dyad\/encuentros\/\?[^"]+)"[^>]*>/g));
+    assert.equal(links.length, 2, file);
+    assert.equal(links.filter(([tag]) => tag.includes('class="foto"')).length, 1);
+    assert.equal(links.filter(([tag]) => tag.includes('class="bot p"')).length, 1);
+    for (const [, raw] of links) {
+      const target = new URL(raw.replaceAll('&amp;', '&'), origin);
+      assert.equal(target.origin, origin);
+      assert.deepEqual([...target.searchParams], [['ref', 'portal'], ['pieza', 'tresgolpes'], ['lang', lang]]);
+    }
+  }
 });
