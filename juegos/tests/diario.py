@@ -41,7 +41,7 @@ def check(lang):
     html = local_path(page).read_text('utf-8')
     refs = References()
     refs.feed(html)
-    assert {'por-fecha', 'taller', 'la-foto', 'prueba', 'partidas', 't-echo', 't-lower'} <= refs.ids
+    assert {'por-fecha', 'taller', 'la-foto', 'prueba', 'partidas', 't-echo', 't-lower', 'taza'} <= refs.ids
     assert quote in html and 'Mihai Pohontu' in html
     assert 'data-idioma="' + ('es' if lang == 'en' else 'en') + '"' in html
     dates = []
