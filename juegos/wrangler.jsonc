@@ -4,6 +4,7 @@
   "compatibility_date": "2026-10-01",
   // Clase existente en moki-landing. Cada contador usa su propio objeto. Sin migración.
   "durable_objects": { "bindings": [{ "name":"FAVORITOS", "class_name":"Partidas", "script_name":"moki-landing" }] },
+  "services": [{ "binding": "GALERIA", "service": "moki-galeria" }],
   "assets": { "directory": "./sitio", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "run_worker_first": ["/juegos/*.mp4", "/juegos/portal/favoritos", "/juegos/dyad/encuentros/conteo"] },
   // Rutas exactas a propósito: /juegos/* taparía /juegos/un-salto-mas/.
   "routes": [
@@ -20,8 +21,9 @@
     { "pattern": "moki.jorgesuarez.com.mx/juegos/dyad/*", "zone_name": "jorgesuarez.com.mx" },
     // El menú de todo el sitio: el Worker lee el original y sólo le suma las páginas de juegos.
     { "pattern": "moki.jorgesuarez.com.mx/menu.json", "zone_name": "jorgesuarez.com.mx" },
-    // La hoja de estilo de la portada: el original de moki-landing más el acomodo para cualquier ventana.
-    { "pattern": "moki.jorgesuarez.com.mx/refinements.css", "zone_name": "jorgesuarez.com.mx" }
+    // Las hojas de estilo de la portada y de la galería: el original de cada una más el acomodo para cualquier ventana.
+    { "pattern": "moki.jorgesuarez.com.mx/refinements.css", "zone_name": "jorgesuarez.com.mx" },
+    { "pattern": "moki.jorgesuarez.com.mx/galeria/galeria.css", "zone_name": "jorgesuarez.com.mx" }
   ],
   "workers_dev": true,
   "preview_urls": true
