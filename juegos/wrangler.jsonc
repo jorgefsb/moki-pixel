@@ -2,7 +2,9 @@
   "name": "moki-juegos",
   "main": "worker.js",
   "compatibility_date": "2026-10-01",
-  "assets": { "directory": "./sitio", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "run_worker_first": ["/juegos/*.mp4"] },
+  // Clase existente en moki-landing. Favoritos usa su propio objeto. Sin migración.
+  "durable_objects": { "bindings": [{ "name":"FAVORITOS", "class_name":"Partidas", "script_name":"moki-landing" }] },
+  "assets": { "directory": "./sitio", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "run_worker_first": ["/juegos/*.mp4", "/juegos/portal/favoritos"] },
   // Rutas exactas a propósito: /juegos/* taparía /juegos/un-salto-mas/.
   "routes": [
     { "pattern": "moki.jorgesuarez.com.mx/juegos", "zone_name": "jorgesuarez.com.mx" },
