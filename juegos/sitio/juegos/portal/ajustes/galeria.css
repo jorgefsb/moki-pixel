@@ -20,3 +20,10 @@
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 34%, #000 78%, transparent);
   }
 }
+@media (min-width: 720px) and (max-width: 1023px) {
+  /* Ventana mediana: el menú no cabía junto al nombre y se cortaba arriba. Va en su propio renglón. */
+  :root { --header-height: 106px; }
+  .site-bar { grid-template-columns: 1fr auto; grid-template-rows: 54px auto; gap: 0; }
+  .site-bar nav { grid-area: 2 / 1 / auto / -1; justify-content: flex-start; }
+  .hud__right { grid-area: 1 / 2; }
+}
