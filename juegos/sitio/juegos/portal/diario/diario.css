@@ -168,3 +168,21 @@
  .diarios .acciones a:not(.bot){font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.diarios *{scroll-behavior:auto!important;transition:none!important}.partitura i.ya{box-shadow:none}}
+
+/* Keep the same scene visible when the before and after images are compared. */
+#taza{border-top:1px solid var(--linea);margin-top:clamp(36px,6vw,76px)}
+.diarios #titulo-taza{font:400 clamp(40px,4.56vw,65px)/1.01 var(--serif);color:var(--letra);letter-spacing:-.039em;margin:21px 0 17px;text-wrap:balance}
+#taza .acciones{margin-top:24px}
+#taza .par img{width:100%;height:auto;display:block}
+#taza .par a{display:block}
+#taza .par figure{margin:0;min-width:0}
+#taza .par b{display:block}
+#taza .encabezado h3{margin-bottom:14px}
+#taza .lectura{align-items:start}
+#taza .enlaces{gap:9px 24px;margin-top:18px}
+#taza .encabezado p{max-width:37ch}
+#taza .lectura>div+div p.nota{font-size:15px}
+#taza .encabezado>span{display:block;line-height:1.6;letter-spacing:.09em}
+#taza .encabezado>span time{white-space:nowrap}
+#taza .par a:focus-visible{outline:3px solid #ff945f;outline-offset:7px}
+@media(max-width:640px){#taza .par{gap:27px}#taza .lectura{gap:22px}.diarios #titulo-taza{margin-top:13px}}

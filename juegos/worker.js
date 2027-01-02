@@ -1,5 +1,6 @@
 // Portal de juegos de Moki Studio. Sólo atiende las rutas de wrangler.jsonc.
 // Moki Jump (/juegos/un-salto-mas/), la bitácora, /pixel y /hd siguen en sus propios Workers.
+import { conteo } from './dyad-conteo.js';
 import { favoritos } from './favoritos.js';
 import MENU_PRUEBA from './menu-de-prueba.json';
 const SITIO = 'https://moki.jorgesuarez.com.mx';
@@ -45,6 +46,7 @@ async function estilos(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/juegos/dyad/encuentros/conteo') return conteo(request,env);
     if (url.pathname === '/juegos/portal/favoritos') return favoritos(request,env);
     if (url.pathname === '/menu.json') return menu(request);
     if (url.pathname === '/refinements.css') return estilos(request, env);
